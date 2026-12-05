@@ -570,8 +570,9 @@ export interface CoreRequest {
   body?: unknown;
   bodyKind?: "json" | "form" | "multipart" | "text" | "binary";
   /** Per-field wire encoding (the media type's `encoding`): a multipart
-   * part's Content-Type, or the delimiter of an unexploded form array. */
-  bodyEncoding?: Record<string, { contentType?: string; delimiter?: string }>;
+   * part's Content-Type; for a form, the delimiter of an unexploded array,
+   * or deepObject, which indexes every array. */
+  bodyEncoding?: Record<string, { contentType?: string; delimiter?: string; deepObject?: boolean }>;
   /** Multipart fields that must hold a Blob or File (or an array of them). */
   fileFields?: string[];
   /** Status matcher -> generated error class ("404", "4XX", "default"). */

@@ -3006,6 +3006,14 @@ export interface RetryTuning {
   max_delay_ms?: number;
   /** Also retry non-idempotent methods (POST/PATCH). */
   retry_non_idempotent?: boolean;
+  /**
+   * Header the API reads an idempotency key from, such as Idempotency-Key. POST and PATCH
+   * operations that do not declare an idempotency key parameter send a new UUID in this header on
+   * each call, reuse it on every retry, and are retried like idempotent operations. Set it only
+   * when the API deduplicates requests on this header; otherwise a retried write can run twice. An
+   * empty string under operations turns it off for that operation.
+   */
+  idempotency_header?: string;
   /** Shorthand for max_retries 0. */
   disabled?: boolean;
   operations?: Record<string, RetryTuning>;
@@ -4453,6 +4461,14 @@ export interface RetryTuningResponse {
   max_delay_ms?: number;
   /** Also retry non-idempotent methods (POST/PATCH). */
   retry_non_idempotent?: boolean;
+  /**
+   * Header the API reads an idempotency key from, such as Idempotency-Key. POST and PATCH
+   * operations that do not declare an idempotency key parameter send a new UUID in this header on
+   * each call, reuse it on every retry, and are retried like idempotent operations. Set it only
+   * when the API deduplicates requests on this header; otherwise a retried write can run twice. An
+   * empty string under operations turns it off for that operation.
+   */
+  idempotency_header?: string;
   /** Shorthand for max_retries 0. */
   disabled?: boolean;
   operations?: Record<string, RetryTuningResponse>;
