@@ -21,6 +21,11 @@ Free includes one saved Project, all selected Targets, and the first 25 operatio
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.projects.create({ name: "Parcel API", spec: { source: { type: "url", url: { url: "https://api.parcel.example/openapi.json" } } }, targets: [{ name: "Parcel CLI", type: "cli", deliveries: [{ type: "repository", repository: { provider: "github", identifier: "parcel-example/parcel-client", module_path: "github.com/parcel-example/parcel-client", publish_on_merge: false } }] }] });
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `idempotencyKey` | header | `string` | no | Identifies one logical write for 24 hours. The key is scoped to the authenticated organization and operation; generation without an organization uses a hashed network identity. Retrying the same method, path, query, If-Match header, and JSON body replays the original response. Reusing the key with changed intent returns 409. After expiry the key starts a new write. |
@@ -37,6 +42,12 @@ List Projects
 `GET /projects`
 
 Safety: **read** · Authentication: **required**
+
+```ts
+for await (const item of client.projects.list()) {
+  console.log(item);
+}
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -55,6 +66,11 @@ Get a Project
 Returns the Project's settings and Spec ID. List its Targets separately to retrieve Target configuration and Deliveries.
 
 Safety: **read** · Authentication: **required**
+
+```ts
+const result = await client.projects.get("prj_4f8k2m7x9q1v6b3n");
+console.log(result);
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -79,6 +95,11 @@ See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writ
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.projects.update("prj_4f8k2m7x9q1v6b3n", { auto_generate: false });
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `projectId` | path | `ProjectId` | yes | — |
@@ -100,6 +121,11 @@ See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writ
 
 Safety: **destructive** · Authentication: **required**
 
+```ts
+const result = await client.projects.delete("prj_4f8k2m7x9q1v6b3n");
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `projectId` | path | `ProjectId` | yes | — |
@@ -120,6 +146,11 @@ If the package already matches a destination and no Draft is open, delivery crea
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.projects.generate("prj_4f8k2m7x9q1v6b3n");
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `projectId` | path | `ProjectId` | yes | — |
@@ -139,6 +170,11 @@ Get a Spec
 `GET /specs/{spec_id}`
 
 Safety: **read** · Authentication: **required**
+
+```ts
+const result = await client.specs.get("spec_2p8m4q7k1v9d6h3c");
+console.log(result);
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -165,6 +201,11 @@ See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writ
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.specs.update("spec_2p8m4q7k1v9d6h3c", { source: { type: "url", url: { url: "https://api.parcel.example/openapi.json" } } });
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `specId` | path | `SpecId` | yes | — |
@@ -186,6 +227,11 @@ Fetches the configured source now and creates a new Spec Revision only when its 
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.specs.refresh("spec_2p8m4q7k1v9d6h3c");
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `specId` | path | `SpecId` | yes | — |
@@ -206,6 +252,12 @@ Lists Spec Revisions, newest first. Source content is not included; list a revis
 
 Safety: **read** · Authentication: **required**
 
+```ts
+for await (const item of client.specRevisions.list()) {
+  console.log(item);
+}
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `limit` | query | `number` | no | Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits representing an integer from 1 to 100. Empty, malformed, or out-of-range values return 400 input_invalid. List query parameters must appear only once; repeated or unrecognized parameters return 400 query_param_invalid. |
@@ -225,6 +277,11 @@ Returns metadata for a saved Spec Revision with a Diagnostics summary. Pass `inc
 
 Safety: **read** · Authentication: **required**
 
+```ts
+const result = await client.specRevisions.get("srev_6m1q8v4k2p9d7h3c");
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `specRevisionId` | path | `SpecRevisionId` | yes | — |
@@ -243,6 +300,12 @@ List a Spec Revision's files
 Lists the captured source files and the resolved document Typeship generated from, ordered by path. Read content with getFile.
 
 Safety: **read** · Authentication: **required**
+
+```ts
+for await (const item of client.specRevisions.listFiles("srev_6m1q8v4k2p9d7h3c")) {
+  console.log(item);
+}
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -265,6 +328,11 @@ Creates a Target with its own configuration, Deliveries, and release history. Mu
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.targets.create({ project_id: "prj_4f8k2m7x9q1v6b3n", name: "Parcel CLI", type: "cli", config: { cli: { command_name: "parcel" } }, deliveries: [{ type: "repository", repository: { provider: "github", identifier: "parcel-example/parcel-client", module_path: "github.com/parcel-example/parcel-client", publish_on_merge: false } }] });
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `idempotencyKey` | header | `string` | no | Identifies one logical write for 24 hours. The key is scoped to the authenticated organization and operation; generation without an organization uses a hashed network identity. Retrying the same method, path, query, If-Match header, and JSON body replays the original response. Reusing the key with changed intent returns 409. After expiry the key starts a new write. |
@@ -282,6 +350,12 @@ List Targets
 
 Safety: **read** · Authentication: **required**
 
+```ts
+for await (const item of client.targets.list()) {
+  console.log(item);
+}
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `limit` | query | `number` | no | Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits representing an integer from 1 to 100. Empty, malformed, or out-of-range values return 400 input_invalid. List query parameters must appear only once; repeated or unrecognized parameters return 400 query_param_invalid. |
@@ -298,6 +372,11 @@ Get a Target
 `GET /targets/{target_id}`
 
 Safety: **read** · Authentication: **required**
+
+```ts
+const result = await client.targets.get("tgt_5m8q2v7k1p9d4h6c");
+console.log(result);
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -323,6 +402,11 @@ See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writ
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.targets.update("tgt_5m8q2v7k1p9d4h6c", { status: "disabled" });
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `targetId` | path | `TargetId` | yes | — |
@@ -345,6 +429,11 @@ See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writ
 
 Safety: **destructive** · Authentication: **required**
 
+```ts
+const result = await client.targets.delete("tgt_5m8q2v7k1p9d4h6c");
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `targetId` | path | `TargetId` | yes | — |
@@ -362,6 +451,11 @@ Adopt a package release
 Checks the repository tag, package metadata, and registry artifact, then records the package as an Imported latest release. Opens the first Typeship Draft at the next major version; review it to establish the baseline for preserving existing code.
 
 Safety: **write** · Authentication: **required**
+
+```ts
+const result = await client.targets.adopt("tgt_5m8q2v7k1p9d4h6c", { version: "1.0.0", tag: "v1.0.0" });
+console.log(result);
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -389,6 +483,11 @@ A `502 follow_up_failed` means the Delivery was saved, but retiring an obsolete 
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.deliveries.create({ target_id: "tgt_5m8q2v7k1p9d4h6c", type: "repository", repository: { provider: "github", identifier: "parcel-example/parcel-client", module_path: "github.com/parcel-example/parcel-client", publish_on_merge: false } });
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `idempotencyKey` | header | `string` | no | Identifies one logical write for 24 hours. The key is scoped to the authenticated organization and operation; generation without an organization uses a hashed network identity. Retrying the same method, path, query, If-Match header, and JSON body replays the original response. Reusing the key with changed intent returns 409. After expiry the key starts a new write. |
@@ -405,6 +504,12 @@ List Deliveries
 `GET /deliveries`
 
 Safety: **read** · Authentication: **required**
+
+```ts
+for await (const item of client.deliveries.list()) {
+  console.log(item);
+}
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -424,6 +529,11 @@ Get a Delivery
 Returns the configured repository or hosted MCP Delivery for a Target. A Delivery in another organization returns 404 resource_not_found.
 
 Safety: **read** · Authentication: **required**
+
+```ts
+const result = await client.deliveries.get("dlv_4q8m2v7k1p9d5h6c");
+console.log(result);
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -448,6 +558,11 @@ See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writ
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.deliveries.update("dlv_4q8m2v7k1p9d5h6c", { repository: { provider: "github", identifier: "parcel-example/parcel-client", module_path: "github.com/parcel-example/parcel-client", publish_on_merge: true } });
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `deliveryId` | path | `DeliveryId` | yes | — |
@@ -471,6 +586,11 @@ See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writ
 
 Safety: **destructive** · Authentication: **required**
 
+```ts
+const result = await client.deliveries.delete("dlv_4q8m2v7k1p9d5h6c");
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `deliveryId` | path | `DeliveryId` | yes | — |
@@ -491,6 +611,11 @@ Returns the status of that Generation. `queued` and `running` mean generation is
 
 Safety: **read** · Authentication: **required**
 
+```ts
+const result = await client.generations.get("gen_7h2p5d9c3m8w1k6q");
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `generationId` | path | `GenerationId` | yes | — |
@@ -505,6 +630,12 @@ List Generations
 `GET /generations`
 
 Safety: **read** · Authentication: **required**
+
+```ts
+for await (const item of client.generations.list()) {
+  console.log(item);
+}
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -527,6 +658,12 @@ Lists the generated package's files, ordered by path. Read content with getFile.
 
 Safety: **read** · Authentication: **required**
 
+```ts
+for await (const item of client.generations.listFiles("gen_7h2p5d9c3m8w1k6q")) {
+  console.log(item);
+}
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `generationId` | path | `GenerationId` | yes | — |
@@ -548,6 +685,12 @@ Lists open and merged Drafts, newest first. Each Target has one open Draft; each
 
 Safety: **read** · Authentication: **required**
 
+```ts
+for await (const item of client.drafts.list()) {
+  console.log(item);
+}
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `limit` | query | `number` | no | Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits representing an integer from 1 to 100. Empty, malformed, or out-of-range values return 400 input_invalid. List query parameters must appear only once; repeated or unrecognized parameters return 400 query_param_invalid. |
@@ -567,6 +710,11 @@ Get a Draft
 Returns the Draft's status. An open Draft also reports its typed reason when action is required, next version and its source, compatibility and version assessment, blocking errors, checks, and conflict counts. The response carries an `ETag`; send it in `If-Match` when updating the Draft to avoid changing a newer version selection.
 
 Safety: **read** · Authentication: **required**
+
+```ts
+const result = await client.drafts.get("drf_3q7m1v8k2p5d9h4c");
+console.log(result);
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -591,6 +739,11 @@ See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writ
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.drafts.update("drf_3q7m1v8k2p5d9h4c", { version_next: "1.1.0" });
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `draftId` | path | `DraftId` | yes | — |
@@ -612,6 +765,12 @@ Lists the Draft's files that differ from the last merged package or need a confl
 Returns `409 resource_changed` while Typeship is carrying the Draft's latest commit forward (status working), or when the Draft changes between pages.
 
 Safety: **read** · Authentication: **required**
+
+```ts
+for await (const item of client.drafts.listFiles("drf_3q7m1v8k2p5d9h4c")) {
+  console.log(item);
+}
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -635,6 +794,11 @@ Conflict decisions are saved together and can be replaced until applied. Choosin
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.drafts.resolve("drf_3q7m1v8k2p5d9h4c", { expected_head_sha: "0123456789abcdef0123456789abcdef01234567", resolutions: [{ path: "src/index.ts", keep: "content", mode: "100644", content: "export { ParcelClient } from \"./client.js\";\nexport type { Shipment, Label } from \"./types.js\";\nexport { createParcelClient } from \"./helper.js\";\n" }] });
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `draftId` | path | `DraftId` | yes | — |
@@ -653,6 +817,11 @@ Recover a Draft's history
 When the Draft has status `action_required` and reason `history_rewritten`, review affected files with `listDraftFiles` and `filter=history`, then approve with the Draft's `history_recovery` revisions. Approval saves the recovery without changing Git and returns the Draft; the next generation rebuilds it from the rewritten default branch. The previous Draft branch stays available, and overlapping code comes back as conflicts to resolve. A rewritten Draft branch alone needs no approval.
 
 Safety: **write** · Authentication: **required**
+
+```ts
+const result = await client.drafts.recover("drf_3q7m1v8k2p5d9h4c", { expected_default_sha: "89abcdef0123456789abcdef0123456789abcdef", expected_head_sha: "0123456789abcdef0123456789abcdef01234567" });
+console.log(result);
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -673,6 +842,12 @@ List Releases
 
 Safety: **read** · Authentication: **required**
 
+```ts
+for await (const item of client.releases.list()) {
+  console.log(item);
+}
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `limit` | query | `number` | no | Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits representing an integer from 1 to 100. Empty, malformed, or out-of-range values return 400 input_invalid. List query parameters must appear only once; repeated or unrecognized parameters return 400 query_param_invalid. |
@@ -689,6 +864,11 @@ Get a Release
 `GET /releases/{release_id}`
 
 Safety: **read** · Authentication: **required**
+
+```ts
+const result = await client.releases.get("rel_7m2q8v4k1p9d5h6c");
+console.log(result);
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -711,6 +891,11 @@ A `409 publication_not_retryable` means no Publication is queued or failed. A `5
 
 Safety: **write** · Authentication: **required**
 
+```ts
+const result = await client.releases.retry("rel_7m2q8v4k1p9d5h6c");
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `releaseId` | path | `ReleaseId` | yes | — |
@@ -730,6 +915,11 @@ Get a File
 Returns one bounded chunk of an immutable file: at most 24 KiB, as UTF-8 text or, for binary bytes, base64. When next_cursor is not null, repeat the request with cursor and concatenate the chunks in order. A file ID always returns the same bytes.
 
 Safety: **read** · Authentication: **required**
+
+```ts
+const result = await client.files.get("file_4k8m2v7q1p9d5h6c");
+console.log(result);
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -759,6 +949,11 @@ An anonymous URL request without source headers may return `claim.url`. Sign in 
 
 Safety: **write** · Authentication: **optional**
 
+```ts
+const result = await client.packages.generate({ spec: { url: "https://typeship.dev/examples/petstore/openapi.yaml" }, target: { type: "cli" } });
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `idempotencyKey` | header | `string` | no | Identifies one logical write for 24 hours. The key is scoped to the authenticated organization and operation; generation without an organization uses a hashed network identity. Retrying the same method, path, query, If-Match header, and JSON body replays the original response. Reusing the key with changed intent returns 409. After expiry the key starts a new write. |
@@ -780,6 +975,11 @@ The local MCP server saves this binary response to disk. On a hosted MCP connect
 
 Safety: **read** · Authentication: **none**
 
+```ts
+const result = await client.packages.download({ token: "parcel_download_example_token_1234567890123" });
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `token` | query | `string` | yes | Private download token from download.url in the generation result. |
@@ -799,6 +999,11 @@ Returns the organization associated with your credential. The Typeship CLI uses 
 
 Safety: **read** · Authentication: **required**
 
+```ts
+const result = await client.organization.get();
+console.log(result);
+```
+
 Returns: `Organization`
 Errors: `UnauthorizedError` (401), `ForbiddenError` (403), `RateLimitError` (429), `ServerError` (500)
 
@@ -813,6 +1018,12 @@ List API keys
 Lists key metadata and the last four characters of each key. Full keys are not returned. Create keys in the Console.
 
 Safety: **read** · Authentication: **required**
+
+```ts
+for await (const item of client.apiKeys.list()) {
+  console.log(item);
+}
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -833,6 +1044,11 @@ Returns the key summary and its ETag for conditional revocation.
 
 Safety: **read** · Authentication: **required**
 
+```ts
+const result = await client.apiKeys.get("apikey_2nY8mR6pQ4vK9cH3");
+console.log(result);
+```
+
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `apiKeyId` | path | `string` | yes | — |
@@ -852,6 +1068,11 @@ With OAuth, members can revoke their own keys; organization admins can revoke an
 See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag and If-Match.
 
 Safety: **write** · Authentication: **required**
+
+```ts
+const result = await client.apiKeys.revoke("apikey_2nY8mR6pQ4vK9cH3");
+console.log(result);
+```
 
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |

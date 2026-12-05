@@ -72,7 +72,12 @@ await page.getNextPage();
 
 ## Response metadata
 
-Paginated pages expose `page.response` with status, headers, request id, and raw body. For other successful calls, use `onResponse` to observe HTTP metadata. HTTP and response-parse errors expose response metadata on `error.response`.
+Call `.withResponse()` on any non-paginated call for the payload together with the response's status, headers, request id, and raw body. Paginated pages expose the same metadata as `page.response`. HTTP and response-parse errors expose it on `error.response`.
+
+```ts
+const { data, response } = await client.organization.get().withResponse();
+console.log(response.status, response.requestId, data);
+```
 
 ## Configuration
 

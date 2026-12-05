@@ -132,6 +132,55 @@ export function unwrap<T, E>(result: ApiResult<T, E>): T {
   throw new Error(String(result.error));
 }
 
+/**
+ * What an SDK method returns: a real Promise of the payload (so `await`,
+ * `.then`, and `instanceof Promise` work as for any async function), plus
+ * `withResponse()` for the payload and the response's status, headers,
+ * request id, and raw body. Failures reject with the same typed error
+ * either way.
+ */
+export class ApiPromise<T> extends Promise<T> {
+  private readonly result: Promise<ApiResult<T, unknown>>;
+  private data?: Promise<T>;
+
+  // no parameter properties: this file also runs under strip-only TS
+  constructor(result: Promise<ApiResult<T, unknown>>) {
+    // The base promise is a placeholder; then/catch/finally read `result`.
+    super((resolve) => resolve(undefined as T));
+    this.result = result;
+  }
+
+  /** Derived promises (from then/catch/finally) are plain Promises. */
+  static override get [Symbol.species](): PromiseConstructor {
+    return Promise;
+  }
+
+  /** The payload and the metadata of the response that carried it. */
+  async withResponse(): Promise<{ data: T; response: ResponseMeta }> {
+    const result = await this.result;
+    return { data: unwrap(result), response: (result as { response: ResponseMeta }).response };
+  }
+
+  private payload(): Promise<T> {
+    return (this.data ??= this.result.then(unwrap));
+  }
+
+  override then<R1 = T, R2 = never>(
+    onfulfilled?: ((value: T) => R1 | PromiseLike<R1>) | null,
+    onrejected?: ((reason: unknown) => R2 | PromiseLike<R2>) | null,
+  ): Promise<R1 | R2> {
+    return this.payload().then(onfulfilled, onrejected);
+  }
+
+  override catch<R = never>(onrejected?: ((reason: unknown) => R | PromiseLike<R>) | null): Promise<T | R> {
+    return this.payload().catch(onrejected);
+  }
+
+  override finally(onfinally?: (() => void) | null): Promise<T> {
+    return this.payload().finally(onfinally);
+  }
+}
+
 /** Adapter for generated CLI and MCP entry points that consume result objects. */
 export async function asApiResult<T>(call: PromiseLike<T>): Promise<{ ok: boolean; data?: T; error?: unknown; response?: ResponseMeta }> {
   try {
@@ -519,7 +568,19 @@ function transportFailureMessage(method: string, url: string, cause: unknown): s
       detail += ": " + node.message;
     }
   }
-  return method + " " + url + " failed: " + detail;
+  return method + " " + redactUrl(url) + " failed: " + detail.replace(URL_IN_TEXT, redactUrl);
+}
+
+/** A URL can carry credentials (userinfo, or query parameters such as
+ * api_key or a signature), so messages show it without userinfo and with
+ * every query value replaced. */
+const URL_IN_TEXT = /[a-z][a-z0-9+.-]*:\/\/[^\s<>'"]+/gi;
+function redactUrl(url: string): string {
+  const [, head = "", query = ""] = /^([^?#]*)(?:\?([^#]*))?/.exec(url) ?? [];
+  const values = query.split("&").filter(Boolean)
+    .map((pair) => (pair.includes("=") ? pair.slice(0, pair.indexOf("=") + 1) : "") + "[REDACTED]")
+    .join("&");
+  return head.replace(/^([a-z][a-z0-9+.-]*:\/\/)[^/]*@/i, "$1") + (values ? "?" + values : "");
 }
 
 /** Why a request failed in transit, as TransportError's `code`: the
@@ -840,7 +901,7 @@ export class HttpCore {
           path: req.path,
           durationMs: Date.now() - attemptStarted,
           attempt: attempt + 1,
-          error: cause instanceof Error ? cause.message : String(cause),
+          error: (cause instanceof Error ? cause.message : String(cause)).replace(URL_IN_TEXT, redactUrl),
         });
         if (attempt < maxRetries && retryAllowed && !req.options?.signal?.aborted) {
           if (autoIdempotencyKey) original = { error: new TransportError(transportFailureMessage(req.method, this.config.baseUrl.replace(/\/+$/, "") + req.path, cause), cause, undefined, transportFailure(cause)) as unknown as E };
@@ -992,9 +1053,10 @@ export class HttpCore {
     return refreshable;
   }
 
-  /** SDK-facing call: resolve to the payload or throw its typed error. */
-  async requestData<T, E>(req: CoreRequest): Promise<T> {
-    return unwrap(await this.request<T, E>(req));
+  /** SDK-facing call: resolve to the payload or throw its typed error, with
+   * `.withResponse()` for the response metadata alongside it. */
+  requestData<T, E>(req: CoreRequest): ApiPromise<T> {
+    return new ApiPromise<T>(this.request<T, E>(req));
   }
 
   private async send(

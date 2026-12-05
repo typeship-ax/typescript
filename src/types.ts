@@ -2570,6 +2570,40 @@ export interface ReadmeBehavior {
 }
 
 /**
+ * Names to use instead of the ones generation derives, in every generated SDK, CLI, and MCP server.
+ * Applied after every naming rule, so a chosen name stays the same when the Spec's other names or
+ * Typeship's naming rules change. Each language writes a name in its own case:
+ * `customers.balance_transactions.list` is `client.customers.balanceTransactions.list()` in
+ * TypeScript and `client.customers.balance_transactions.list()` in Python. Keys that match nothing,
+ * and names that would give two operations the same method, are reported as generation warnings and
+ * leave the derived name in place. In a PATCH, a supplied object replaces the stored one whole.
+ */
+export interface NamingConfig {
+  /**
+   * The resource path and method of each operation, keyed by operationId or "METHOD /path": `{"GET
+   * /v1/customers/{customer}/balance_transactions": "customers.balance_transactions.list"}`.
+   * Missing resources are created.
+   */
+  operations?: Record<string, string>;
+  /**
+   * New paths for generated resources, keyed by the generated path as the API reference shows it:
+   * `{"chatCompletions": "chat.completions"}`. A resource moves with its sub-resources and keeps
+   * its method names. Applied before operations.
+   */
+  resources?: Record<string, string>;
+  /**
+   * Model names keyed by the schema's name in components.schemas: `{"customer": "Customer"}`. A
+   * chosen name is used exactly as written in every language.
+   */
+  models?: Record<string, string>;
+  /**
+   * The client class name, such as `ParcelClient`. Used exactly as written in TypeScript and
+   * Python; Go clients are always named Client.
+   */
+  client?: string | null;
+}
+
+/**
  * Published-package metadata the API spec does not own. Repository is derived from each
  * destination.
  */
@@ -2598,9 +2632,10 @@ export interface PackageBehavior {
 
 /**
  * Everything Typeship needs beyond the Spec, in one object: generation customization (globals,
- * retries, pagination, readme) and how the generated tooling behaves (cli, mcp, package, docs_url).
- * Plain configuration. Typeship never requires vendor extensions inside the Spec itself. One-shot
- * generation also accepts GraphQL settings here; stored projects keep those settings on their Spec.
+ * retries, pagination, naming, readme) and how the generated tooling behaves (cli, mcp, package,
+ * docs_url). Plain configuration. Typeship never requires vendor extensions inside the Spec itself.
+ * One-shot generation also accepts GraphQL settings here; stored projects keep those settings on
+ * their Spec.
  */
 export interface Config {
   /**
@@ -2625,6 +2660,7 @@ export interface Config {
    * reported as generation warnings.
    */
   pagination?: Record<string, PaginationRule | boolean>;
+  naming?: NamingConfig;
   graphql?: GraphqlSettings;
   auth?: AuthenticationConfig;
   cli?: CliBehavior;
@@ -2669,6 +2705,7 @@ export interface ConfigRead {
    * reported as generation warnings.
    */
   pagination?: Record<string, PaginationRuleRead | boolean>;
+  naming?: NamingConfig;
   graphql?: GraphqlSettingsRead;
   auth?: AuthenticationConfig;
   cli?: CliBehavior;
@@ -2718,6 +2755,7 @@ export interface ProjectConfig {
    * reported as generation warnings.
    */
   pagination?: Record<string, PaginationRule | boolean>;
+  naming?: NamingConfig;
   auth?: AuthenticationConfig;
   cli?: CliBehavior;
   mcp?: McpBehavior;
@@ -2761,6 +2799,7 @@ export interface ProjectConfigRead {
    * reported as generation warnings.
    */
   pagination?: Record<string, PaginationRuleRead | boolean>;
+  naming?: NamingConfig;
   auth?: AuthenticationConfig;
   cli?: CliBehavior;
   mcp?: McpBehaviorRead;
@@ -2808,6 +2847,7 @@ export interface TargetConfig {
    * reported as generation warnings.
    */
   pagination?: Record<string, PaginationRule | boolean>;
+  naming?: NamingConfig;
   auth?: TargetAuthenticationConfig;
   cli?: TargetCliBehavior;
   mcp?: McpBehavior;
@@ -2851,6 +2891,7 @@ export interface TargetConfigRead {
    * reported as generation warnings.
    */
   pagination?: Record<string, PaginationRuleRead | boolean>;
+  naming?: NamingConfig;
   auth?: TargetAuthenticationConfig;
   cli?: TargetCliBehavior;
   mcp?: McpBehaviorRead;
@@ -4173,6 +4214,7 @@ export interface ProjectConfigResponse {
    * reported as generation warnings.
    */
   pagination?: Record<string, PaginationRuleResponse | boolean>;
+  naming?: NamingConfigResponse;
   auth?: AuthenticationConfigResponse;
   cli?: CliBehaviorResponse;
   mcp?: McpBehaviorResponse;
@@ -4216,6 +4258,7 @@ export interface ProjectConfigResponseRead {
    * reported as generation warnings.
    */
   pagination?: Record<string, PaginationRuleResponseRead | boolean>;
+  naming?: NamingConfigResponse;
   auth?: AuthenticationConfigResponse;
   cli?: CliBehaviorResponse;
   mcp?: McpBehaviorResponseRead;
@@ -4263,6 +4306,7 @@ export interface TargetConfigResponse {
    * reported as generation warnings.
    */
   pagination?: Record<string, PaginationRuleResponse | boolean>;
+  naming?: NamingConfigResponse;
   auth?: TargetAuthenticationConfigResponse;
   cli?: TargetCliBehaviorResponse;
   mcp?: McpBehaviorResponse;
@@ -4306,6 +4350,7 @@ export interface TargetConfigResponseRead {
    * reported as generation warnings.
    */
   pagination?: Record<string, PaginationRuleResponseRead | boolean>;
+  naming?: NamingConfigResponse;
   auth?: TargetAuthenticationConfigResponse;
   cli?: TargetCliBehaviorResponse;
   mcp?: McpBehaviorResponseRead;
@@ -4472,6 +4517,40 @@ export interface RetryTuningResponse {
   /** Shorthand for max_retries 0. */
   disabled?: boolean;
   operations?: Record<string, RetryTuningResponse>;
+}
+
+/**
+ * Names to use instead of the ones generation derives, in every generated SDK, CLI, and MCP server.
+ * Applied after every naming rule, so a chosen name stays the same when the Spec's other names or
+ * Typeship's naming rules change. Each language writes a name in its own case:
+ * `customers.balance_transactions.list` is `client.customers.balanceTransactions.list()` in
+ * TypeScript and `client.customers.balance_transactions.list()` in Python. Keys that match nothing,
+ * and names that would give two operations the same method, are reported as generation warnings and
+ * leave the derived name in place. In a PATCH, a supplied object replaces the stored one whole.
+ */
+export interface NamingConfigResponse {
+  /**
+   * The resource path and method of each operation, keyed by operationId or "METHOD /path": `{"GET
+   * /v1/customers/{customer}/balance_transactions": "customers.balance_transactions.list"}`.
+   * Missing resources are created.
+   */
+  operations?: Record<string, string>;
+  /**
+   * New paths for generated resources, keyed by the generated path as the API reference shows it:
+   * `{"chatCompletions": "chat.completions"}`. A resource moves with its sub-resources and keeps
+   * its method names. Applied before operations.
+   */
+  resources?: Record<string, string>;
+  /**
+   * Model names keyed by the schema's name in components.schemas: `{"customer": "Customer"}`. A
+   * chosen name is used exactly as written in every language.
+   */
+  models?: Record<string, string>;
+  /**
+   * The client class name, such as `ParcelClient`. Used exactly as written in TypeScript and
+   * Python; Go clients are always named Client.
+   */
+  client?: string | null;
 }
 
 export interface PaginationRuleResponse {
