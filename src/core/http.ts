@@ -132,6 +132,55 @@ export function unwrap<T, E>(result: ApiResult<T, E>): T {
   throw new Error(String(result.error));
 }
 
+/**
+ * What an SDK method returns: a real Promise of the payload (so `await`,
+ * `.then`, and `instanceof Promise` work as for any async function), plus
+ * `withResponse()` for the payload and the response's status, headers,
+ * request id, and raw body. Failures reject with the same typed error
+ * either way.
+ */
+export class ApiPromise<T> extends Promise<T> {
+  private readonly result: Promise<ApiResult<T, unknown>>;
+  private data?: Promise<T>;
+
+  // no parameter properties: this file also runs under strip-only TS
+  constructor(result: Promise<ApiResult<T, unknown>>) {
+    // The base promise is a placeholder; then/catch/finally read `result`.
+    super((resolve) => resolve(undefined as T));
+    this.result = result;
+  }
+
+  /** Derived promises (from then/catch/finally) are plain Promises. */
+  static override get [Symbol.species](): PromiseConstructor {
+    return Promise;
+  }
+
+  /** The payload and the metadata of the response that carried it. */
+  async withResponse(): Promise<{ data: T; response: ResponseMeta }> {
+    const result = await this.result;
+    return { data: unwrap(result), response: (result as { response: ResponseMeta }).response };
+  }
+
+  private payload(): Promise<T> {
+    return (this.data ??= this.result.then(unwrap));
+  }
+
+  override then<R1 = T, R2 = never>(
+    onfulfilled?: ((value: T) => R1 | PromiseLike<R1>) | null,
+    onrejected?: ((reason: unknown) => R2 | PromiseLike<R2>) | null,
+  ): Promise<R1 | R2> {
+    return this.payload().then(onfulfilled, onrejected);
+  }
+
+  override catch<R = never>(onrejected?: ((reason: unknown) => R | PromiseLike<R>) | null): Promise<T | R> {
+    return this.payload().catch(onrejected);
+  }
+
+  override finally(onfinally?: (() => void) | null): Promise<T> {
+    return this.payload().finally(onfinally);
+  }
+}
+
 /** Adapter for generated CLI and MCP entry points that consume result objects. */
 export async function asApiResult<T>(call: PromiseLike<T>): Promise<{ ok: boolean; data?: T; error?: unknown; response?: ResponseMeta }> {
   try {
@@ -519,7 +568,19 @@ function transportFailureMessage(method: string, url: string, cause: unknown): s
       detail += ": " + node.message;
     }
   }
-  return method + " " + url + " failed: " + detail;
+  return method + " " + redactUrl(url) + " failed: " + detail.replace(URL_IN_TEXT, redactUrl);
+}
+
+/** A URL can carry credentials (userinfo, or query parameters such as
+ * api_key or a signature), so messages show it without userinfo and with
+ * every query value replaced. */
+const URL_IN_TEXT = /[a-z][a-z0-9+.-]*:\/\/[^\s<>'"]+/gi;
+function redactUrl(url: string): string {
+  const [, head = "", query = ""] = /^([^?#]*)(?:\?([^#]*))?/.exec(url) ?? [];
+  const values = query.split("&").filter(Boolean)
+    .map((pair) => (pair.includes("=") ? pair.slice(0, pair.indexOf("=") + 1) : "") + "[REDACTED]")
+    .join("&");
+  return head.replace(/^([a-z][a-z0-9+.-]*:\/\/)[^/]*@/i, "$1") + (values ? "?" + values : "");
 }
 
 /** Why a request failed in transit, as TransportError's `code`: the
@@ -566,12 +627,18 @@ export interface CoreRequest {
    * path and query. */
   url?: string;
   query?: Record<string, unknown>;
+  /** Query parameters whose arrays are indexed (expand[0]=a), from
+   * `style: deepObject`; other top-level arrays repeat the key. */
+  deepObjectQuery?: string[];
   headers?: Record<string, string | undefined>;
   body?: unknown;
   bodyKind?: "json" | "form" | "multipart" | "text" | "binary";
   /** Per-field wire encoding (the media type's `encoding`): a multipart
-   * part's Content-Type, or the delimiter of an unexploded form array. */
-  bodyEncoding?: Record<string, { contentType?: string; delimiter?: string }>;
+   * part's Content-Type; for a form, the delimiter of an unexploded array,
+   * or deepObject, which indexes every array. */
+  bodyEncoding?: Record<string, { contentType?: string; delimiter?: string; deepObject?: boolean }>;
+  /** A binary body's declared media type, sent as its Content-Type. */
+  contentType?: string;
   /** Multipart fields that must hold a Blob or File (or an array of them). */
   fileFields?: string[];
   /** Status matcher -> generated error class ("404", "4XX", "default"). */
@@ -839,7 +906,7 @@ export class HttpCore {
           path: req.path,
           durationMs: Date.now() - attemptStarted,
           attempt: attempt + 1,
-          error: cause instanceof Error ? cause.message : String(cause),
+          error: (cause instanceof Error ? cause.message : String(cause)).replace(URL_IN_TEXT, redactUrl),
         });
         if (attempt < maxRetries && retryAllowed && !req.options?.signal?.aborted) {
           if (autoIdempotencyKey) original = { error: new TransportError(transportFailureMessage(req.method, this.config.baseUrl.replace(/\/+$/, "") + req.path, cause), cause, undefined, transportFailure(cause)) as unknown as E };
@@ -888,10 +955,11 @@ export class HttpCore {
         req.options?.onResponse?.(responseMeta);
         let responseData: unknown = data;
         // Checked before validation: a failure body rarely matches the
-        // success schema, and the failure is the news.
-        if (req.failureFlag && data && typeof data === "object" && !Array.isArray(data)
-            && (data as Record<string, unknown>)[req.failureFlag] === false) {
-          const payloadError = new PayloadError(data, responseMeta) as unknown as E;
+        // success schema, and the failure is the news. A GraphQL operation's
+        // flag sits on the field it asked for, not on the envelope.
+        if (req.failureFlag && responseData && typeof responseData === "object" && !Array.isArray(responseData)
+            && (responseData as Record<string, unknown>)[req.failureFlag] === false) {
+          const payloadError = new PayloadError(responseData, responseMeta) as unknown as E;
           await this.config.onError?.(payloadError, { method: req.method, path: req.path });
           return { ok: false, error: payloadError, response: responseMeta };
         }
@@ -991,9 +1059,10 @@ export class HttpCore {
     return refreshable;
   }
 
-  /** SDK-facing call: resolve to the payload or throw its typed error. */
-  async requestData<T, E>(req: CoreRequest): Promise<T> {
-    return unwrap(await this.request<T, E>(req));
+  /** SDK-facing call: resolve to the payload or throw its typed error, with
+   * `.withResponse()` for the response metadata alongside it. */
+  requestData<T, E>(req: CoreRequest): ApiPromise<T> {
+    return new ApiPromise<T>(this.request<T, E>(req));
   }
 
   private async send(
@@ -1014,7 +1083,11 @@ export class HttpCore {
     if (contentType) headers["Content-Type"] = contentType;
     for (const source of [req.headers, req.options?.headers]) {
       for (const [k, v] of Object.entries(source ?? {})) {
-        if (v !== undefined) headers[k] = v;
+        if (v === undefined) continue;
+        // Header names are case-insensitive: a caller's content-type replaces
+        // the Content-Type set above instead of joining it.
+        for (const existing of Object.keys(headers)) if (existing.toLowerCase() === k.toLowerCase()) delete headers[existing];
+        headers[k] = v;
       }
     }
 
@@ -1113,10 +1186,11 @@ export class HttpCore {
     const url = req.url !== undefined ? new URL(req.url, base) : new URL(base + req.path);
     for (const [k, v] of Object.entries(req.query ?? {})) {
       if (v === undefined || v === null) continue;
-      if (Array.isArray(v)) {
-        // top-level arrays repeat the key: expand=a&expand=b
+      if (Array.isArray(v) && !req.deepObjectQuery?.includes(k)) {
+        // form/explode, the OpenAPI default, repeats the key: ids=a&ids=b
         for (const item of v) appendDeep(url.searchParams, k, item);
       } else {
+        // An object, or a deepObject array: expand[0]=a&expand[1]=b
         appendDeep(url.searchParams, k, v);
       }
     }
@@ -1169,6 +1243,28 @@ export function formatDebugEvent(name: string, event: DebugEvent): string {
     (event.attempt > 1 ? " attempt " + event.attempt : "") +
     (event.requestId !== undefined ? " " + event.requestId : "") +
     (event.error !== undefined ? ": " + event.error : "");
+}
+
+let environmentCredentials = true;
+
+/** Runs `build` with credential environment variables ignored and the
+ * missing-credential check off, for a client that must send only the
+ * credentials it is given: a `withCredentials` copy, or a hosted MCP
+ * server's client for one caller, which must never fall back to the
+ * operator's own variables. Internal: the package root does not export it. */
+export function withoutEnvironmentCredentials<T>(build: () => T): T {
+  const previous = environmentCredentials;
+  environmentCredentials = false;
+  try {
+    return build();
+  } finally {
+    environmentCredentials = previous;
+  }
+}
+
+/** False inside withoutEnvironmentCredentials. */
+export function readsEnvironmentCredentials(): boolean {
+  return environmentCredentials;
 }
 
 /** Wrap a bearer credential (static or callback) as an Authorization value. */

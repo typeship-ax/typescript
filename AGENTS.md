@@ -1,6 +1,6 @@
 # Typeship: agent guide
 
-Instructions for coding agents that call the Typeship API through this TypeScript SDK (API version 1.0.0, package version 0.27.0).
+Instructions for coding agents that call the Typeship API through this TypeScript SDK (API version 1.0.0, package version 0.28.0).
 
 Resolve an OpenAPI or GraphQL Spec, diagnose it, and keep every
 selected CLI, MCP, and SDK Target current.
@@ -22,7 +22,7 @@ petstore Spec is a runnable sample.
 - Zero runtime dependencies; everything runs on platform `fetch` (Node 20+, browsers, edge).
 
 ## Authentication
-- TypeScript SDK: pass the `bearerToken` client option explicitly; the SDK does not read credential environment variables.
+- Bearer token: `TYPESHIP_TOKEN` env var, or the `bearerToken` client option.
 
 ## Using the SDK
 ```ts

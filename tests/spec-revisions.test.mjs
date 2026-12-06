@@ -32,17 +32,3 @@ test("specRevisions.get GET /spec-revisions/{spec_revision_id}", async () => {
     mock.close();
   }
 });
-
-test("specRevisions.listFiles GET /spec-revisions/{spec_revision_id}/files", async () => {
-  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"list\",\"data\":[{\"id\":\"file_4k8m2v7q1p9d5h6c\",\"object\":\"file\",\"path\":\"path/to/file.txt\",\"size_bytes\":1,\"sha256\":\"abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789\",\"encoding\":\"utf8\",\"mode\":\"100644\",\"created_at\":\"2026-01-15T12:00:00Z\",\"role\":\"entrypoint\"}],\"has_more\":true,\"next_cursor\":\"example\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
-  try {
-    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"apiKey":"test-token"} });
-    const result = await client.specRevisions.listFiles("test-spec_revision_id", undefined);
-    const request = mock.requests[0];
-    assert.equal(request.method, "GET");
-    assert.equal(request.path.split("?")[0], "/spec-revisions/test-spec_revision_id/files");
-    assert.equal(request.headers["authorization"], "Bearer test-token");
-  } finally {
-    mock.close();
-  }
-});

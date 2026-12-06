@@ -9,6 +9,8 @@ import {
   type DebugEvent,
   type RequestContext,
   bearerAuth,
+  readsEnvironmentCredentials,
+  withoutEnvironmentCredentials,
 } from "./core/http.js";
 
 import { ProjectsResource } from "./resources/projects.js";
@@ -25,16 +27,30 @@ import { OrganizationResource } from "./resources/organization.js";
 import { ApiKeysResource } from "./resources/api-keys.js";
 
 /** This package's version, also sent as the `User-Agent`. */
-export const VERSION = "0.27.0";
-const USER_AGENT = "@typeship-ax/sdk/0.27.0";
+export const VERSION = "0.28.0";
+const USER_AGENT = "@typeship-ax/sdk/0.28.0";
+
+/** The first of these environment variables that is set, outside browsers. */
+function env(...names: string[]): string | undefined {
+  if (typeof process === "undefined") return undefined;
+  for (const name of names) {
+    const value = process.env?.[name];
+    if (value) return value;
+  }
+  return undefined;
+}
 
 export interface ClientOptions {
-  /** Override the server URL. Default: `https://typeship.dev/api/v1` */
+  /**
+   * Override the server URL. Default: the `TYPESHIP_BASE_URL` environment variable, else
+   * `https://typeship.dev/api/v1`.
+   */
   baseUrl?: string;
   /**
    * Sent as `Authorization: Bearer <token>`. Pass a callback for tokens that expire; it is resolved
    * before every attempt, and after a 401 it is called once more with `{ rejected: true }` so it
-   * can refresh instead of returning the rejected token.
+   * can refresh instead of returning the rejected token. Defaults to the `TYPESHIP_TOKEN`
+   * environment variable.
    */
   bearerToken?: AuthValue;
   /**
@@ -87,7 +103,7 @@ export interface ClientOptions {
 }
 
 /**
- * Typeship — v0.27.0
+ * Typeship — v0.28.0
  *
  * Resolve an OpenAPI or GraphQL Spec, diagnose it, and keep every
  * selected CLI, MCP, and SDK Target current.
@@ -133,10 +149,17 @@ export class TypeshipClient {
     const query: Record<string, AuthValue> = {};
     const authHeaders: Record<string, AuthValue> = {};
     const authQuery: Record<string, AuthValue> = {};
+    // Credentials come from the environment only when no option passes one,
+    // so an explicit key for one scheme never travels with a variable set
+    // for another.
+    const fromEnvironment = readsEnvironmentCredentials()
+      && ["bearerToken","credentials"].every((key) => (options as Record<string, unknown>)[key] === undefined);
+    const credentialEnv = (...names: string[]) => fromEnvironment ? env(...names) : undefined;
 
     let bearerCredential: AuthValue | undefined;
 
-    if (options.bearerToken !== undefined) bearerCredential = bearerAuth(options.bearerToken);
+    const bearerToken = options.bearerToken ?? credentialEnv("TYPESHIP_TOKEN");
+    if (bearerToken !== undefined) bearerCredential = bearerAuth(bearerToken);
 
     const allowedCredentials = new Set<string>(["apiKey"]);
     for (const name of Object.keys(options.credentials ?? {})) {
@@ -157,7 +180,7 @@ export class TypeshipClient {
         }
       : undefined;
     const core = new HttpCore({
-      baseUrl: options.baseUrl ?? "https://typeship.dev/api/v1",
+      baseUrl: options.baseUrl ?? env("TYPESHIP_BASE_URL") ?? "https://typeship.dev/api/v1",
       headers,
       query,
       credentials,
@@ -196,7 +219,7 @@ export class TypeshipClient {
   withCredentials(credentials: Pick<ClientOptions, "bearerToken" | "credentials">): TypeshipClient {
     const options: Record<string, unknown> = { ...this._options };
     for (const key of ["bearerToken","credentials"]) delete options[key];
-    return new TypeshipClient({ ...options, ...credentials } as ClientOptions);
+    return withoutEnvironmentCredentials(() => new TypeshipClient({ ...options, ...credentials } as ClientOptions));
   }
 }
 
@@ -204,6 +227,7 @@ export * from "./types.js";
 export * from "./errors.js";
 export {
   formatDebugEvent,
+  type ApiPromise,
   type AuthValue,
   type CredentialContext,
   type DebugEvent,
@@ -216,10 +240,13 @@ export { Page, PagePromise } from "./core/pagination.js";
 export * from "./resources/projects.js";
 export * from "./resources/specs.js";
 export * from "./resources/spec-revisions.js";
+export * from "./resources/spec-revisions-files.js";
 export * from "./resources/targets.js";
 export * from "./resources/deliveries.js";
 export * from "./resources/generations.js";
+export * from "./resources/generations-files.js";
 export * from "./resources/drafts.js";
+export * from "./resources/drafts-files.js";
 export * from "./resources/releases.js";
 export * from "./resources/files.js";
 export * from "./resources/packages.js";

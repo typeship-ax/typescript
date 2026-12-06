@@ -7,7 +7,7 @@ Resolve an OpenAPI or GraphQL Spec, diagnose it, and keep every selected CLI, MC
 ## Installation
 
 ```sh
-npm install @typeship-ax/sdk@0.27.0
+npm install @typeship-ax/sdk@0.28.0
 ```
 
 Requires Node.js 20+ or a modern browser or edge runtime with `fetch`, `AbortController`, and Web Streams. The package is ESM.
@@ -17,7 +17,9 @@ Requires Node.js 20+ or a modern browser or edge runtime with `fetch`, `AbortCon
 ```ts
 import { TypeshipClient } from "@typeship-ax/sdk";
 
-const client = new TypeshipClient({ bearerToken: process.env.TYPESHIP_TOKEN! });
+const client = new TypeshipClient({
+  bearerToken: process.env["TYPESHIP_TOKEN"], // the default; can be omitted
+});
 
 const result = await client.organization.get();
 console.log(result);
@@ -72,7 +74,12 @@ await page.getNextPage();
 
 ## Response metadata
 
-Paginated pages expose `page.response` with status, headers, request id, and raw body. For other successful calls, use `onResponse` to observe HTTP metadata. HTTP and response-parse errors expose response metadata on `error.response`.
+Call `.withResponse()` on any non-paginated call for the payload together with the response's status, headers, request id, and raw body. Paginated pages expose the same metadata as `page.response`. HTTP and response-parse errors expose it on `error.response`.
+
+```ts
+const { data, response } = await client.organization.get().withResponse();
+console.log(response.status, response.requestId, data);
+```
 
 ## Configuration
 
