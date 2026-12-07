@@ -434,7 +434,7 @@ With Project auto_generate enabled, changing Target config or checks queues that
 Omitting If-Match applies the update to the current resource; with If-Match, a stale ETag returns 412 precondition_failed without saving.
 Select the next version through PATCH /drafts/{draft_id} on the Target's draft_id.
 
-A `409 target_busy` means the Target is publishing; wait for it to finish. A `409 delivery_conflict` means another Target owns the requested repository tree; retrieve both Targets, choose a free destination, and retry.
+A `409 target_busy` means the Target is publishing; wait for it to finish. A `409 delivery_conflict` means another Target owns the requested repository directory; get both Targets, choose a free destination, and retry.
 A `502 follow_up_failed` means the update was saved, but retiring an obsolete review or regenerating the Target failed. Retrieve the Target and follow the error's retryable and suggested_action fields.
 See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag and If-Match.
 
@@ -546,7 +546,7 @@ console.log(result);
 Body: `DeliveryCreateRequest` (required)
 
 Returns: `DeliveryResponse`
-Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
+Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
 ### `client.deliveries.list(params)`
 
@@ -626,7 +626,7 @@ Body `DeliveryUpdateRequest` (required):
 | `repository` | `RepositoryDeliverySettingsInput` | yes | Replaces the complete repository settings, so omitted optional settings reset to their defaults. Only repository Deliveries have settings to update. |
 
 Returns: `DeliveryResponse`
-Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
+Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
 ### `client.deliveries.delete(deliveryId, params)`
 
@@ -652,7 +652,7 @@ console.log(result);
 | `ifMatch` | header | `string` | no | ETag from a preceding response. The write applies only if the resource still has that version; otherwise it returns 412 precondition_failed without changes. Omit to write the current version. See https://typeship.dev/docs/typeship-api#conditional-writes. |
 
 Returns: `DeletedDelivery`
-Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
+Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
 ## generations
 

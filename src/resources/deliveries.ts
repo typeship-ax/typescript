@@ -13,6 +13,7 @@ import {
   ConflictError,
   ForbiddenError,
   NotFoundError,
+  PaymentRequiredError,
   PreconditionFailedError,
   ServerError,
   UnauthorizedError,
@@ -62,6 +63,7 @@ export class DeliveriesResource {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
       body,
+      errors: { "402": PaymentRequiredError },
       idempotencyKey: "Idempotency-Key",
       schemaKey: "deliveries.create",
       options,
@@ -148,7 +150,7 @@ export class DeliveriesResource {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
       },
       body,
-      errors: { "412": PreconditionFailedError },
+      errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
       schemaKey: "deliveries.update",
       options,
     });
@@ -180,7 +182,7 @@ export class DeliveriesResource {
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
       },
-      errors: { "412": PreconditionFailedError },
+      errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
       idempotent: true,
       schemaKey: "deliveries.delete",
       options,
@@ -202,6 +204,7 @@ export interface DeliveriesCreateParams {
 export type DeliveriesCreateError =
   | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
+  | PaymentRequiredError
   | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>
   | ConflictError<ErrorModel>
@@ -274,6 +277,7 @@ export interface DeliveriesUpdateParams {
 export type DeliveriesUpdateError =
   | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
+  | PaymentRequiredError
   | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>
   | ConflictError<ErrorModel>
@@ -300,10 +304,12 @@ export interface DeliveriesDeleteParams {
 export type DeliveriesDeleteError =
   | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
+  | PaymentRequiredError
   | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>
   | ConflictError<ErrorModel>
   | PreconditionFailedError
+  | UnprocessableEntityError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
   | RateLimitError
