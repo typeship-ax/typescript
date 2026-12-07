@@ -12,6 +12,7 @@ import {
   ConflictError,
   ForbiddenError,
   NotFoundError,
+  PayloadTooLargeError,
   PreconditionFailedError,
   ServerError,
   UnauthorizedError,
@@ -106,6 +107,7 @@ export class SpecsResource {
       headers: {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
+      errors: { "413": PayloadTooLargeError },
       idempotencyKey: "Idempotency-Key",
       schemaKey: "specs.refresh",
       options,
@@ -176,6 +178,7 @@ export type SpecsRefreshError =
   | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>
   | ConflictError<ErrorModel>
+  | PayloadTooLargeError
   | UnprocessableEntityError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
