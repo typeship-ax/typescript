@@ -1286,11 +1286,7 @@ export interface AuthenticationConfig {
    * username, password }. Wins over the scheme's x-typeship-env extension. Without either, names
    * derive from the package and scheme.
    */
-  credential_variables?: Record<string, string | {
-    username: string;
-    password: string;
-  }>
-    | null;
+  credential_variables?: Record<string, string | BasicCredentialVariables> | null;
   /**
    * Whether a parameter carries the operation's credential, keyed by operationId, "METHOD /path",
    * or "*" for every operation, then by the parameter's wire name. true leaves the parameter out of
@@ -1433,15 +1429,7 @@ export interface McpBehavior {
    * then by its wire argument name. A resolver names one read collection operation plus 1-4 item
    * fields to match case-insensitively; false opts that argument out of strict inference.
    */
-  reference_resolvers?: Record<string, Record<string, false
-    | {
-        /** OperationId, "METHOD /path", MCP tool name, or dotted resource.method of the list operation. */
-        via: string;
-        /** Item fields compared exactly and case-insensitively, such as name, slug, key, or email. */
-        match: string[];
-        /** Item field substituted into the requested argument. Defaults to id. */
-        id?: string;
-      }>>;
+  reference_resolvers?: Record<string, Record<string, false | ReferenceResolver>>;
 }
 
 /** Generated README behavior. Part of Config. */
@@ -2263,11 +2251,7 @@ export interface AuthenticationConfigResponse {
    * username, password }. Wins over the scheme's x-typeship-env extension. Without either, names
    * derive from the package and scheme.
    */
-  credential_variables?: Record<string, string | {
-    username: string;
-    password: string;
-  }>
-    | null;
+  credential_variables?: Record<string, string | BasicCredentialVariablesResponse> | null;
   /**
    * Whether a parameter carries the operation's credential, keyed by operationId, "METHOD /path",
    * or "*" for every operation, then by the parameter's wire name. true leaves the parameter out of
@@ -2410,15 +2394,7 @@ export interface McpBehaviorResponse {
    * then by its wire argument name. A resolver names one read collection operation plus 1-4 item
    * fields to match case-insensitively; false opts that argument out of strict inference.
    */
-  reference_resolvers?: Record<string, Record<string, false | (string & {})
-    | {
-        /** OperationId, "METHOD /path", MCP tool name, or dotted resource.method of the list operation. */
-        via: string;
-        /** Item fields compared exactly and case-insensitively, such as name, slug, key, or email. */
-        match: string[];
-        /** Item field substituted into the requested argument. Defaults to id. */
-        id?: string;
-      }>>;
+  reference_resolvers?: Record<string, Record<string, false | (string & {}) | ReferenceResolverResponse>>;
 }
 
 /** Generated README behavior. Part of Config. */
@@ -2776,31 +2752,75 @@ export interface DraftFileList {
   request_id: RequestId;
 }
 
-export type DraftConflictDecision = {
+export type DraftConflictDecision = DraftKeepDecision
+  | DraftTextDecision
+  | DraftBinaryDecision
+  | DraftDeleteDecision;
+
+/** Keep one version of the file exactly. */
+export interface DraftKeepDecision {
   path: string;
   /** Keep that version of the file exactly. Keeping an absent version deletes the path. */
   keep: "yours" | "generated";
 }
-  | {
-      path: string;
-      keep: "content";
-      /** Final file text, stored as UTF-8. An empty string creates an empty file. */
-      content: string;
-      mode: GitFileMode;
-    }
-  | {
-      path: string;
-      keep: "content";
-      /** Final file bytes as canonical base64, for binary files. */
-      content_base64: string;
-      mode: GitFileMode;
-    }
-  | {
-      path: string;
-      keep: "content";
-      /** Delete this file. */
-      content: null;
-    };
+
+/** Replace the file with final text. */
+export interface DraftTextDecision {
+  path: string;
+  keep: "content";
+  /** Final file text, stored as UTF-8. An empty string creates an empty file. */
+  content: string;
+  mode: GitFileMode;
+}
+
+/** Replace the file with final binary bytes. */
+export interface DraftBinaryDecision {
+  path: string;
+  keep: "content";
+  /** Final file bytes as canonical base64, for binary files. */
+  content_base64: string;
+  mode: GitFileMode;
+}
+
+/** Delete the file. */
+export interface DraftDeleteDecision {
+  path: string;
+  keep: "content";
+  /** Delete this file. */
+  content: null;
+}
+
+/** Environment variable names for a Basic security scheme's username and password. */
+export interface BasicCredentialVariables {
+  username: string;
+  password: string;
+}
+
+/** Environment variable names for a Basic security scheme's username and password. */
+export interface BasicCredentialVariablesResponse {
+  username: string;
+  password: string;
+}
+
+/** Resolves a name to an ID by matching item fields from one read collection operation. */
+export interface ReferenceResolver {
+  /** OperationId, "METHOD /path", MCP tool name, or dotted resource.method of the list operation. */
+  via: string;
+  /** Item fields compared exactly and case-insensitively, such as name, slug, key, or email. */
+  match: string[];
+  /** Item field substituted into the requested argument. Defaults to id. */
+  id?: string;
+}
+
+/** Resolves a name to an ID by matching item fields from one read collection operation. */
+export interface ReferenceResolverResponse {
+  /** OperationId, "METHOD /path", MCP tool name, or dotted resource.method of the list operation. */
+  via: string;
+  /** Item fields compared exactly and case-insensitively, such as name, slug, key, or email. */
+  match: string[];
+  /** Item field substituted into the requested argument. Defaults to id. */
+  id?: string;
+}
 
 export interface DraftResolveRequest {
   /** The Draft's head_sha. A newer Draft commit returns 409 resource_changed without saving. */

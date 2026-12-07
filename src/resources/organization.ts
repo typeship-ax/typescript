@@ -19,8 +19,8 @@ export class OrganizationResource {
   /**
    * Get the Organization
    *
-   * Returns the organization associated with your credential. The Typeship CLI uses this endpoint
-   * for `whoami`.
+   * Returns the organization associated with your credential. Use it to check which organization a
+   * credential belongs to.
    * `GET /organization`
    */
   get(options?: RequestOptions): ApiPromise<Organization> {
