@@ -17,6 +17,8 @@ Create a Project
 Creates a Project from a URL or GitHub Spec.
 Automatic generation is enabled by default for a saved Project.
 
+This is a create shortcut: the inline `spec` and `targets`, including each Target's initial `deliveries`, create the Spec, Targets, and Deliveries in one request. Afterwards each is its own resource. The Project does not return or update them: change the Spec with `updateSpec`, Targets with `createTarget`, `updateTarget`, and `deleteTarget`, and Deliveries with `createDelivery`, `updateDelivery`, and `deleteDelivery`.
+
 Free includes one saved Project, all selected Targets, and the first 25 operations per Target, with regeneration, history, delivery pull requests, and previews. Pro supports additional Projects and all operations. One-shot generation does not use a Project slot.
 
 Safety: **write** · Authentication: **required**
@@ -36,7 +38,7 @@ Body `CreateProjectRequest` (required):
 | --- | --- | --- | --- |
 | `name` | `string` | yes | — |
 | `spec` | `SpecFields` | yes | — |
-| `targets` | `InitialTargetFields[]` | yes | Initial first-class Targets. More than one may use the same generator with different identities or Deliveries. |
+| `targets` | `InitialTargetFields[]` | yes | Initial first-class Targets. More than one may use the same type with different identities or Deliveries. |
 | `auto_generate` | `boolean` | no | Whether Typeship should regenerate automatically when the source or saved configuration changes. |
 | `config` | `ProjectConfig \| null` | no | Shared defaults inherited by every Target. GraphQL settings belong in spec.graphql. |
 
@@ -298,7 +300,7 @@ Get a Spec Revision
 
 `GET /spec-revisions/{spec_revision_id}`
 
-Returns metadata for a saved Spec Revision with a Diagnostics summary. Pass `include=diagnostics` to add every Diagnostic, evaluated with the Spec's current patches and Diagnostic policy. Add `filter=blocking` to receive only the locations that fail the policy, which is what to fix when `diagnostic_summary.status` is blocked. List its source files and resolved document with listSpecRevisionFiles.
+Returns metadata for a saved Spec Revision with a Diagnostics summary. Pass `include=diagnostics` to add every Diagnostic, evaluated with the Spec's current patches and Diagnostic policy. Add `filter=blocking` to receive only the locations that fail the policy, which is what to fix when `diagnostic_summary.status` is `failed`. List its source files and resolved document with listSpecRevisionFiles.
 
 Safety: **read** · Authentication: **required**
 
@@ -351,7 +353,7 @@ Create a Target
 
 `POST /targets`
 
-Creates a Target with its own configuration, Deliveries, and release history. Multiple Targets can use the same generator.
+Creates a Target with its own configuration, Deliveries, and release history. Multiple Targets can use the same type.
 
 Safety: **write** · Authentication: **required**
 
@@ -370,7 +372,7 @@ Body `TargetCreateRequest` (required):
 | --- | --- | --- | --- |
 | `project_id` | `ProjectId` | yes | — |
 | `name` | `string` | yes | — |
-| `type` | `GeneratorKind` | yes | — |
+| `type` | `TargetType` | yes | — |
 | `status` | `"active" \| "disabled"` | no | — |
 | `release_channel` | `"stable" \| "prerelease"` | no | — |
 | `checks` | `TargetChecks` | no | — |
@@ -758,13 +760,13 @@ for await (const item of client.drafts.list()) {
 Returns: `PagePromise<Draft>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.drafts.get(draftId)`
+### `client.drafts.get(draftId, params)`
 
 Get a Draft
 
 `GET /drafts/{draft_id}`
 
-Returns the Draft's status. An open Draft also reports its typed reason when action is required, next version and its source, compatibility and version assessment, blocking errors, checks, and conflict counts. The response carries an `ETag`; send it in `If-Match` when updating the Draft to avoid changing a newer version selection.
+Returns the Draft's status. An open Draft also reports its typed reason when action is required, next version and its source, compatibility and version assessment, blocking errors, checks, and conflict counts. Request the cumulative changelog with `include=changelog`, and the recovery inputs for a rewritten default branch with `include=history_recovery`. The response carries an `ETag`; send it in `If-Match` when updating the Draft to avoid changing a newer version selection.
 
 Safety: **read** · Authentication: **required**
 
@@ -776,9 +778,10 @@ console.log(result);
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `draftId` | path | `DraftId` | yes | — |
+| `include` | query | `Array<"changelog" | "history_recovery">` | no | Add related data to the response, comma-separated. changelog adds changes.changelog. history_recovery adds history_recovery, the inputs for recoverDraft. |
 
 Returns: `DraftResponse`
-Errors: `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
+Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
 ### `client.drafts.update(draftId, body, params)`
 
@@ -821,9 +824,9 @@ Resolve Draft conflicts
 
 `POST /drafts/{draft_id}/resolve`
 
-Resolves conflicts on the Draft's head_sha: keep yours or generated, or supply final content as text or, for binary files, base64. Choosing generated for a customized path replaces it with the generated file, or deletes a Draft-only file.
+Resolves conflicts on the Draft's head_sha: keep yours or generated, or supply final content as text or, with encoding base64, as binary bytes. Choosing generated for a customized path replaces it with the generated file, or deletes a Draft-only file.
 
-Conflict decisions are saved together and can be replaced until applied. Choosing generated for customized paths commits those changes together on the Draft branch. Returns the Draft. When every conflict has a decision, `conflicts.decided` equals `conflicts.total` and Typeship continues the Draft and runs checks. Paths that already match the Draft change nothing.
+Conflict decisions are saved together and can be replaced until applied. Choosing generated for customized paths commits those changes together on the Draft branch. Returns the Draft. When every conflict has a decision, `conflict_decided_count` equals `conflict_count` and Typeship continues the Draft and runs checks. Paths that already match the Draft change nothing.
 
 Safety: **write** · Authentication: **required**
 
@@ -840,7 +843,7 @@ Body `DraftResolveRequest` (required):
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `expected_head_sha` | `string` | yes | The Draft's head_sha. A newer Draft commit returns 409 resource_changed without saving. |
+| `expected_head_sha` | `GitShaInput` | yes | The Draft's head_sha. A newer Draft commit returns 409 resource_changed without saving. |
 | `resolutions` | `DraftConflictDecision[]` | yes | Unique current conflict or customized paths. Choose generated to discard a customization, including a Draft-only file. Final file content must total at most 2 MiB. Decisions apply together or not at all. |
 
 Returns: `DraftResponse`
@@ -852,7 +855,7 @@ Recover a Draft's history
 
 `POST /drafts/{draft_id}/recover`
 
-When the Draft has status `action_required` and reason `history_rewritten`, review affected files with `listDraftFiles` and `filter=history`, then approve with the Draft's `history_recovery` revisions. Approval saves the recovery without changing Git and returns the Draft; the next generation rebuilds it from the rewritten default branch. The previous Draft branch stays available, and overlapping code comes back as conflicts to resolve. A rewritten Draft branch alone needs no approval.
+When the Draft has status `action_required` and reason `history_rewritten`, review affected files with `listDraftFiles` and `filter=history`, then approve with the revisions in the Draft's `history_recovery`, which `getDraft` returns with `include=history_recovery`. Approval saves the recovery without changing Git and returns the Draft; the next generation rebuilds it from the rewritten default branch. The previous Draft branch stays available, and overlapping code comes back as conflicts to resolve. A rewritten Draft branch alone needs no approval.
 
 Safety: **write** · Authentication: **required**
 
@@ -869,8 +872,8 @@ Body `DraftRecoverRequest` (required):
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `expected_default_sha` | `string` | yes | The Draft's history_recovery.default_sha. |
-| `expected_head_sha` | `string \| null` | yes | The Draft's history_recovery.head_sha; null when the Draft branch is absent. |
+| `expected_default_sha` | `GitShaInput` | yes | The Draft's history_recovery.default_sha. |
+| `expected_head_sha` | `GitShaInput \| null` | yes | The Draft's history_recovery.head_sha; null when the Draft branch is absent. |
 
 Returns: `DraftResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `RateLimitError` (429), `ServerError` (500)
@@ -885,7 +888,7 @@ List a Draft's files
 
 Lists the Draft's files that differ from the last merged package or need a conflict decision, ordered by path, without file content. Each conflict names its kind, the saved decision, and the sides you can read with getFile. With `filter=history`, lists files affected by a default-branch history rewrite; the list is empty when none is pending.
 
-Returns `409 resource_changed` while Typeship is carrying the Draft's latest commit forward (status working), or when the Draft changes between pages.
+Returns `409 resource_changed` while Typeship is carrying the Draft's latest commit forward (status running), or when the Draft changes between pages.
 
 Safety: **read** · Authentication: **required**
 
@@ -1036,7 +1039,7 @@ Body `GenerateRequest` (required):
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `spec` | `SpecInput` | yes | — |
-| `target` | `{ type: GeneratorKind; }` | yes | One-shot generator descriptor; no persisted Target is created. |
+| `target` | `{ type: TargetType; }` | yes | One-shot Target descriptor; no persisted Target is created. |
 | `package_name` | `string` | no | npm package or Python distribution override. Valid only for the TypeScript and Python SDK targets. |
 | `module_path` | `string` | no | Go module path override for the generated artifact's own module. Valid only for the Go SDK and CLI Targets. Projects derive this from the Go destination repository by default. |
 | `config` | `Config` | no | — |

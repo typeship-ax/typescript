@@ -45,18 +45,24 @@ export type DraftId = string;
 
 export type ReleaseId = string;
 
+/** A full Git commit SHA in lowercase hexadecimal. */
+export type GitSha = string;
+
+/** A full Git commit SHA. Uppercase letters are accepted and compared as lowercase. */
+export type GitShaInput = string;
+
 /**
  * Package type selected by a Target. Several Targets may use the same type. The CLI is a
  * self-contained command-line package and requires no SDK Target.
  */
-export const GeneratorKind = {
+export const TargetType = {
   CLI: "cli",
   MCP: "mcp",
   TYPESCRIPT_SDK: "typescript_sdk",
   PYTHON_SDK: "python_sdk",
   GO_SDK: "go_sdk",
 } as const;
-export type GeneratorKind = (typeof GeneratorKind)[keyof typeof GeneratorKind];
+export type TargetType = (typeof TargetType)[keyof typeof TargetType];
 
 export interface UrlSpecInput {
   /**
@@ -85,9 +91,9 @@ export type SpecInput = UrlSpecInput | InlineSpecInput;
 
 export interface GenerateRequest {
   spec: SpecInput;
-  /** One-shot generator descriptor; no persisted Target is created. */
+  /** One-shot Target descriptor; no persisted Target is created. */
   target: {
-    type: GeneratorKind;
+    type: TargetType;
   };
   /**
    * npm package or Python distribution override. Valid only for the TypeScript and Python SDK
@@ -123,9 +129,12 @@ export interface GenerationWarning {
 }
 
 export interface GenerationCoverage {
-  generated: number;
-  omitted: number;
-  total: number;
+  /** Operations in the package. */
+  generated_count: number;
+  /** Operations left out of the package. */
+  omitted_count: number;
+  /** Operations in the Spec. */
+  total_count: number;
   /** METHOD/path identities of operations omitted from the package. */
   omitted_operations: string[];
   /** Present when a plan or anonymous limit omitted operations. */
@@ -433,10 +442,10 @@ export interface Diagnostic {
  */
 export interface DiagnosticSummary {
   /**
-   * passed: no Diagnostic fails the Spec's Diagnostic policy. blocked: at least one does; retrieve
+   * passed: no Diagnostic fails the Spec's Diagnostic policy. failed: at least one does; retrieve
    * with include=diagnostics and fix those marked blocking.
    */
-  status: ("passed" | "blocked") | (string & {});
+  status: ("passed" | "failed") | (string & {});
   /** Diagnostics reporting invalid behavior. */
   error_count: number;
   /** Diagnostics reporting material risk. */
@@ -668,7 +677,7 @@ export interface TargetChecks {
 export interface TargetCreateRequest {
   project_id: ProjectId;
   name: string;
-  type: GeneratorKind;
+  type: TargetType;
   /** Default: "active" */
   status?: "active" | "disabled";
   /** Default: "stable" */
@@ -684,7 +693,7 @@ export interface TargetCreateRequest {
 
 export interface InitialTargetFields {
   name: string;
-  type: GeneratorKind;
+  type: TargetType;
   /** Default: "active" */
   status?: "active" | "disabled";
   /** Default: "stable" */
@@ -720,7 +729,7 @@ export interface Target {
   project_id: ProjectId;
   spec_id: SpecId;
   name: string;
-  type: GeneratorKind | (string & {});
+  type: TargetType | (string & {});
   status: ("active" | "disabled") | (string & {});
   release_channel: ("stable" | "prerelease") | (string & {});
   /**
@@ -788,7 +797,7 @@ export interface Release {
    * Git commit containing the accepted package. Compare it with the Delivery repository history or
    * checked-out commit.
    */
-  commit_sha: string;
+  commit_sha: GitSha;
   checks: PackageCheck[];
   approvals: CompatibilityApproval[];
   /**
@@ -873,7 +882,7 @@ export interface Publication {
 }
 
 /**
- * idle: the open Draft has no pending change; generate the Target to start one. working: Typeship
+ * idle: the open Draft has no pending change; generate the Target to start one. running: Typeship
  * is generating, carrying repository edits forward, applying decisions, or checking the Draft;
  * retrieve it again. action_required: use the typed reason to find the customer's next action.
  * ready: required checks passed on head_sha; merge the pull request. merged: the pull request
@@ -881,7 +890,7 @@ export interface Publication {
  */
 export const DraftStatus = {
   IDLE: "idle",
-  WORKING: "working",
+  RUNNING: "running",
   ACTION_REQUIRED: "action_required",
   READY: "ready",
   MERGED: "merged",
@@ -902,19 +911,12 @@ export const DraftActionReason = {
 } as const;
 export type DraftActionReason = (typeof DraftActionReason)[keyof typeof DraftActionReason];
 
-export interface DraftConflicts {
-  /** Conflicts in the current merge stage. */
-  total: number;
-  /** Conflicts with a saved decision for head_sha. */
-  decided: number;
-}
-
 /** The approval inputs for a default-branch history rewrite. */
 export interface DraftHistoryRecovery {
   /** Rewritten default-branch commit. Send it as expected_default_sha. */
-  default_sha: string;
+  default_sha: GitSha;
   /** Draft commit Typeship last observed. Send it as expected_head_sha. */
-  head_sha: string | null;
+  head_sha: GitSha | null;
   /** Existing Draft branch that stays available after recovery opens a new Draft. */
   preserved_branch: string | null;
 }
@@ -928,19 +930,6 @@ export interface DraftCompatibility {
    * unavailable.
    */
   package: ("compatible" | "breaking" | "unknown") | (string & {});
-}
-
-/** How version_next relates to the assessed change. */
-export interface DraftVersion {
-  /**
-   * Minimum assessed version bump. Approval never waives an insufficient bump. Null when no bump
-   * has been determined.
-   */
-  bump_required: ("major" | "minor" | "patch" | null) | (string & {}) | null;
-  /** Whether version_next satisfies the assessed change. Null when no verdict is available. */
-  correct: boolean | null;
-  /** Latest release version used for the comparison. Null before the first release. */
-  previous: string | null;
 }
 
 /**
@@ -962,24 +951,40 @@ export interface Draft {
   version_source: ("automatic" | "console" | "api" | "github" | null) | (string & {}) | null;
   /** Null until the Draft has a generated change, and on a merged Draft. */
   compatibility: DraftCompatibility | null;
-  /** Null until the Draft has a generated change, and on a merged Draft. */
-  version: DraftVersion | null;
+  /**
+   * Latest release version that version_next is compared with. Null before the first release, until
+   * the Draft has a generated change, and on a merged Draft.
+   */
+  version_previous: string | null;
+  /**
+   * Minimum assessed version bump. Approval never waives an insufficient bump. Null when no bump
+   * has been determined, and on a merged Draft.
+   */
+  version_bump_required: ("major" | "minor" | "patch" | null) | (string & {}) | null;
+  /**
+   * Whether version_next satisfies the assessed change. Null when no verdict is available, and on a
+   * merged Draft.
+   */
+  version_correct: boolean | null;
   /**
    * What blocks the Draft, one entry per finding, each with a code and suggested_action. Empty
    * unless status is action_required.
    */
   errors: ErrorDetail[];
   changes: {
-    /** Cumulative changelog against the latest release. */
+    /**
+     * Cumulative changelog against the latest release. Present only with include=changelog on
+     * getDraft.
+     */
     changelog?: string | null;
-    breaking_count?: number | null;
+    breaking_count: number | null;
   }
     | null;
   /**
    * Draft commit that compatibility, version, checks, and conflicts describe. Send it as
    * expected_head_sha when resolving or discarding.
    */
-  head_sha: string | null;
+  head_sha: GitSha | null;
   /** The Draft pull request in the destination repository, or null before one is opened. */
   pull_request: {
     /** Format: uri */
@@ -1000,15 +1005,20 @@ export interface Draft {
   created_at: string;
   /** Format: date-time */
   updated_at: string;
-  /** Conflict counts for the current merge stage; null when the Draft has no conflicts. */
-  conflicts: DraftConflicts | null;
+  /** Conflicts in the current merge stage; 0 when the Draft has none. */
+  conflict_count: number;
+  /** Conflicts with a saved decision for head_sha. Typeship continues once it equals conflict_count. */
+  conflict_decided_count: number;
   /**
    * Files where the Draft differs from the last accepted package; null until the Draft is
    * integrated.
    */
-  customized_files: number | null;
-  /** Present only while status is action_required and reason is history_rewritten. */
-  history_recovery: DraftHistoryRecovery | null;
+  customized_file_count: number | null;
+  /**
+   * Present only with include=history_recovery on getDraft. Null unless status is action_required
+   * and reason is history_rewritten.
+   */
+  history_recovery?: DraftHistoryRecovery | null;
   request_id?: RequestId;
   checks: PackageCheck[];
 }
@@ -1024,9 +1034,13 @@ export interface PackageCheck {
   name: string;
   source: ("typeship" | "customer" | "repository" | "compatibility") | (string & {});
   required: boolean;
-  status: ("pending" | "passed" | "failed" | "not_assessed") | (string & {});
+  /**
+   * queued: the check has not reported for commit_sha yet. passed and failed: its result.
+   * not_assessed: it cannot run until the Draft is generated.
+   */
+  status: ("queued" | "passed" | "failed" | "not_assessed") | (string & {});
   reason: string;
-  commit_sha: string;
+  commit_sha: GitSha;
   /** Format: uri */
   url: string | null;
   /** Format: date-time */
@@ -1034,10 +1048,14 @@ export interface PackageCheck {
 }
 
 export interface CompatibilityApproval {
-  source: ("source_pr" | "draft_pr") | (string & {});
+  /**
+   * Where the approval was given: the pull request that changed the Spec source, or the Draft pull
+   * request.
+   */
+  source: ("source_pull_request" | "draft_pull_request") | (string & {});
   reason: string;
   approved_by: string;
-  approved_sha: string;
+  approved_sha: GitSha;
   /** Format: date-time */
   approved_at: string;
 }
@@ -1125,8 +1143,8 @@ export interface CreateProjectRequest {
   name: string;
   spec: SpecFields;
   /**
-   * Initial first-class Targets. More than one may use the same generator with different identities
-   * or Deliveries.
+   * Initial first-class Targets. More than one may use the same type with different identities or
+   * Deliveries.
    */
   targets: InitialTargetFields[];
   /**
@@ -1780,7 +1798,7 @@ export interface Generation {
   status: GenerationStatus | (string & {});
   trigger: GenerationTrigger | (string & {});
   target_id: TargetId | null;
-  type: GeneratorKind | (string & {});
+  type: TargetType | (string & {});
   /** Package name; null until known. */
   name: string | null;
   /** Package version; null until known. */
@@ -1856,7 +1874,7 @@ export interface RepositorySpecRevisionSource {
     /** Git ref resolved for this revision, when recorded. */
     ref?: string | null;
     /** Exact Git commit consumed, when recorded. */
-    commit_sha?: string | null;
+    commit_sha?: GitSha | null;
   };
 }
 
@@ -2719,12 +2737,24 @@ export interface DraftFileConflict {
   decision: ("yours" | "generated" | "content" | null) | (string & {}) | null;
 }
 
+/**
+ * How a file differs from the version it is compared with. mode_changed means only its Git file
+ * mode changed.
+ */
+export const FileChange = {
+  ADDED: "added",
+  EDITED: "edited",
+  DELETED: "deleted",
+  MODE_CHANGED: "mode_changed",
+} as const;
+export type FileChange = (typeof FileChange)[keyof typeof FileChange];
+
 export interface DraftFileHistory {
   /**
    * How the rewritten default branch differs from the last merged package; null when only the Draft
    * differs.
    */
-  change: ("added" | "edited" | "deleted" | "mode_changed" | null) | (string & {}) | null;
+  change: FileChange | (string & {}) | null;
   /**
    * The Draft branch has a different version than the rewritten default branch. Recovery carries
    * the Draft version forward.
@@ -2737,7 +2767,7 @@ export interface DraftFile {
   /** Path relative to the Target's package directory. */
   path: string;
   /** How the Draft differs from the last merged package at this path; null when it does not. */
-  customization: ("added" | "edited" | "deleted" | "mode_changed" | null) | (string & {}) | null;
+  customization: FileChange | (string & {}) | null;
   conflict: DraftFileConflict | null;
   history: DraftFileHistory | null;
   /** File IDs to read with getFile for a conflict or history file; null for other customized files. */
@@ -2752,10 +2782,7 @@ export interface DraftFileList {
   request_id: RequestId;
 }
 
-export type DraftConflictDecision = DraftKeepDecision
-  | DraftTextDecision
-  | DraftBinaryDecision
-  | DraftDeleteDecision;
+export type DraftConflictDecision = DraftKeepDecision | DraftContentDecision | DraftDeleteDecision;
 
 /** Keep one version of the file exactly. */
 export interface DraftKeepDecision {
@@ -2764,21 +2791,18 @@ export interface DraftKeepDecision {
   keep: "yours" | "generated";
 }
 
-/** Replace the file with final text. */
-export interface DraftTextDecision {
+/** Replace the file with final content. */
+export interface DraftContentDecision {
   path: string;
   keep: "content";
-  /** Final file text, stored as UTF-8. An empty string creates an empty file. */
+  /** Final file content, encoded as encoding says. An empty string creates an empty file. */
   content: string;
-  mode: GitFileMode;
-}
-
-/** Replace the file with final binary bytes. */
-export interface DraftBinaryDecision {
-  path: string;
-  keep: "content";
-  /** Final file bytes as canonical base64, for binary files. */
-  content_base64: string;
+  /**
+   * utf8: content is text, stored as UTF-8. base64: content is canonical base64 of the exact bytes,
+   * for binary files.
+   * Default: "utf8"
+   */
+  encoding?: "utf8" | "base64";
   mode: GitFileMode;
 }
 
@@ -2824,7 +2848,7 @@ export interface ReferenceResolverResponse {
 
 export interface DraftResolveRequest {
   /** The Draft's head_sha. A newer Draft commit returns 409 resource_changed without saving. */
-  expected_head_sha: string;
+  expected_head_sha: GitShaInput;
   /**
    * Unique current conflict or customized paths. Choose generated to discard a customization,
    * including a Draft-only file. Final file content must total at most 2 MiB. Decisions apply
@@ -2853,7 +2877,7 @@ export type DomainError = ErrorDetail & {
 
 export interface DraftRecoverRequest {
   /** The Draft's history_recovery.default_sha. */
-  expected_default_sha: string;
+  expected_default_sha: GitShaInput;
   /** The Draft's history_recovery.head_sha; null when the Draft branch is absent. */
-  expected_head_sha: string | null;
+  expected_head_sha: GitShaInput | null;
 }

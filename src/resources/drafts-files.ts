@@ -29,7 +29,7 @@ export class DraftsFilesResource {
    * default-branch history rewrite; the list is empty when none is pending.
    *
    * Returns `409 resource_changed` while Typeship is carrying the Draft's latest commit forward
-   * (status working), or when the Draft changes between pages.
+   * (status running), or when the Draft changes between pages.
    *
    * Auto-paginates: `for await (const item of …)` walks every page.
    * `GET /drafts/{draft_id}/files`

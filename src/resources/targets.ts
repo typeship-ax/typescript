@@ -39,7 +39,7 @@ export class TargetsResource {
    * Create a Target
    *
    * Creates a Target with its own configuration, Deliveries, and release history. Multiple Targets
-   * can use the same generator.
+   * can use the same type.
    *
    * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `POST /targets`
