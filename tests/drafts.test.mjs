@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { TypeshipClient } from "../dist/index.js";
-import { startMock } from "./helper.mjs";
+import { queryValues, startMock } from "./helper.mjs";
 
 test("drafts.list GET /drafts", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"list\",\"data\":[{\"id\":\"drf_3q7m1v8k2p5d9h4c\",\"object\":\"draft\",\"target_id\":\"tgt_5m8q2v7k1p9d4h6c\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"status\":\"idle\",\"reason\":\"conflict\",\"version_next\":\"example\",\"version_source\":\"automatic\",\"compatibility\":{\"api\":\"compatible\",\"package\":\"compatible\"},\"version\":{\"bump_required\":\"major\",\"correct\":true,\"previous\":\"example\"},\"errors\":[{\"type\":\"request\",\"code\":\"input_invalid\",\"phase\":\"spec\",\"target_id\":\"tgt_5m8q2v7k1p9d4h6c\",\"field\":\"example\",\"in\":\"body\",\"message\":\"Hello, world!\",\"retryable\":true,\"suggested_action\":\"example\",\"docs_url\":\"https://example.com\"}],\"changes\":{\"changelog\":\"example\",\"breaking_count\":1},\"head_sha\":\"6dcb09b5b57875f334f61aebed695e2e4193db5e\",\"pull_request\":{\"url\":\"https://example.com\",\"number\":1},\"generation_id\":\"gen_7h2p5d9c3m8w1k6q\",\"release_id\":\"rel_7m2q8v4k1p9d5h6c\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"conflicts\":{\"total\":1,\"decided\":1},\"customized_files\":1,\"history_recovery\":{\"default_sha\":\"example\",\"head_sha\":\"6dcb09b5b57875f334f61aebed695e2e4193db5e\",\"preserved_branch\":\"example\"},\"request_id\":\"req_3k8m1v6q9p2d7h4c\",\"checks\":[{\"name\":\"example\",\"source\":\"typeship\",\"required\":true,\"status\":\"pending\",\"reason\":\"example\",\"commit_sha\":\"6dcb09b5b57875f334f61aebed695e2e4193db5e\",\"url\":\"https://example.com\",\"observed_at\":\"2026-01-15T12:00:00Z\"}]}],\"has_more\":true,\"next_cursor\":\"example\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
@@ -13,6 +13,7 @@ test("drafts.list GET /drafts", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/drafts");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -27,6 +28,7 @@ test("drafts.get GET /drafts/{draft_id}", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/drafts/test-draft_id");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -41,6 +43,8 @@ test("drafts.update PATCH /drafts/{draft_id}", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "PATCH");
     assert.equal(request.path.split("?")[0], "/drafts/test-draft_id");
+    assert.deepEqual(JSON.parse(request.body), {"version_next":"example"});
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -55,6 +59,8 @@ test("drafts.resolve POST /drafts/{draft_id}/resolve", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "POST");
     assert.equal(request.path.split("?")[0], "/drafts/test-draft_id/resolve");
+    assert.deepEqual(JSON.parse(request.body), {"expected_head_sha":"0123456789abcdef0123456789abcdef01234567","resolutions":[{"path":"path/to/file.txt","keep":"yours"}]});
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -69,6 +75,8 @@ test("drafts.recover POST /drafts/{draft_id}/recover", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "POST");
     assert.equal(request.path.split("?")[0], "/drafts/test-draft_id/recover");
+    assert.deepEqual(JSON.parse(request.body), {"expected_default_sha":"abcdefABCDEF0123abcdefABCDEF0123abcdefAB","expected_head_sha":"abcdefABCDEF0123abcdefABCDEF0123abcdefAB"});
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();

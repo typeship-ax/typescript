@@ -4,7 +4,7 @@ How to build, release, and maintain this package. Its users need only [README.md
 
 ## Build and test
 
-Requires Node.js 20+. From this directory:
+Requires Node.js 22+. From this directory:
 
 ```sh
 npm install

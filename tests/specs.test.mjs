@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { TypeshipClient } from "../dist/index.js";
-import { startMock } from "./helper.mjs";
+import { queryValues, startMock } from "./helper.mjs";
 
 test("specs.get GET /specs/{spec_id}", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"spec_2p8m4q7k1v9d6h3c\",\"object\":\"spec\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"source\":{\"type\":\"url\",\"url\":{\"url\":\"https://example.com\",\"headers_configured\":true}},\"format\":\"openapi\",\"patches\":[{\"op\":\"remove\",\"path\":\"/components/schemas/Legacy\"}],\"graphql\":{\"endpoint\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"auth\":\"bearer\",\"api_key_header\":\"example\",\"title\":\"Hello, world\",\"scalars\":{},\"error_types\":[\"example\"],\"page_size\":100},\"diagnostic_policy\":{\"fail_on\":\"never\",\"only_new\":true,\"suppressions\":[]},\"revision_latest_id\":\"srev_6m1q8v4k2p9d7h3c\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
@@ -13,6 +13,7 @@ test("specs.get GET /specs/{spec_id}", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/specs/test-spec_id");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -27,6 +28,8 @@ test("specs.update PATCH /specs/{spec_id}", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "PATCH");
     assert.equal(request.path.split("?")[0], "/specs/test-spec_id");
+    assert.deepEqual(JSON.parse(request.body), {"source":{"type":"url","url":{"url":"https://example.com","headers":{}}},"patches":[{"op":"remove","path":"/components/schemas/Legacy"}],"graphql":{"endpoint":"https://example.com","environments":[{"name":"example","url":"https://example.com"}],"auth":"bearer","api_key_header":"example","title":"Hello, world","scalars":{},"error_types":["example"],"page_size":100},"diagnostic_policy":{"fail_on":"never","only_new":true,"suppressions":[]}});
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -41,6 +44,7 @@ test("specs.refresh POST /specs/{spec_id}/refresh", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "POST");
     assert.equal(request.path.split("?")[0], "/specs/test-spec_id/refresh");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();

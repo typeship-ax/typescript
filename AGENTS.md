@@ -19,7 +19,7 @@ petstore Spec is a runnable sample.
 ## Before writing code
 - `api.md` is the method reference; `api.json` is the machine-readable contract: every operation's inputs, outputs, errors, `safety` (`read`, `write`, or `destructive`), and an example. Look up exact names there instead of guessing.
 - `README.md` covers installation and setup.
-- Zero runtime dependencies; everything runs on platform `fetch` (Node 20+, browsers, edge).
+- Zero runtime dependencies; everything runs on platform `fetch` (Node 22+, browsers, edge).
 
 ## Authentication
 - Bearer token: `TYPESHIP_TOKEN` env var, or the `bearerToken` client option.

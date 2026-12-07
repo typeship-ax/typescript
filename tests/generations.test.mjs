@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { TypeshipClient } from "../dist/index.js";
-import { startMock } from "./helper.mjs";
+import { queryValues, startMock } from "./helper.mjs";
 
 test("generations.get GET /generations/{generation_id}", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"gen_7h2p5d9c3m8w1k6q\",\"object\":\"generation\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"spec_revision_id\":\"srev_6m1q8v4k2p9d7h3c\",\"status\":\"queued\",\"trigger\":\"manual\",\"target_id\":\"tgt_5m8q2v7k1p9d4h6c\",\"type\":\"cli\",\"name\":\"example\",\"version\":\"1.0.0\",\"warnings\":[{\"code\":\"example\",\"message\":\"Hello, world!\",\"operation\":\"example\"}],\"coverage\":{\"generated\":1,\"omitted\":1,\"total\":1,\"omitted_operations\":[\"example\"],\"reason\":\"anonymous\",\"signup_url\":\"https://example.com\",\"upgrade_url\":\"https://example.com\"},\"file_count\":1,\"errors\":[{\"type\":\"request\",\"code\":\"input_invalid\",\"phase\":\"spec\",\"target_id\":\"tgt_5m8q2v7k1p9d4h6c\",\"field\":\"example\",\"in\":\"body\",\"message\":\"Hello, world!\",\"retryable\":true,\"suggested_action\":\"example\",\"docs_url\":\"https://example.com\"}],\"runtime_ms\":1,\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
@@ -13,6 +13,7 @@ test("generations.get GET /generations/{generation_id}", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/generations/test-generation_id");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -27,6 +28,7 @@ test("generations.list GET /generations", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/generations");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();

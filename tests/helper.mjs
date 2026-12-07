@@ -46,3 +46,10 @@ export function startMock(response) {
     });
   });
 }
+
+// Every value of each query key a recorded request carried, in order.
+export function queryValues(request) {
+  const out = {};
+  for (const [key, value] of new URL(request.path, "http://stub").searchParams) (out[key] ??= []).push(value);
+  return out;
+}

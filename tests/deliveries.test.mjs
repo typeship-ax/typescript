@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { TypeshipClient } from "../dist/index.js";
-import { startMock } from "./helper.mjs";
+import { queryValues, startMock } from "./helper.mjs";
 
 test("deliveries.create POST /deliveries", async () => {
   const mock = await startMock({ status: 201, contentType: "application/json", body: "{\"id\":\"dlv_4q8m2v7k1p9d5h6c\",\"object\":\"delivery\",\"target_id\":\"tgt_5m8q2v7k1p9d4h6c\",\"type\":\"repository\",\"status\":\"active\",\"repository\":{\"provider\":\"github\",\"identifier\":\"parcel-example/api\",\"directory\":\"example\",\"package_name\":\"example\",\"module_path\":\"path/to/file.txt\",\"publish_on_merge\":true},\"issues\":[{\"code\":\"app_not_installed\",\"message\":\"Hello, world!\"}],\"required_checks\":[\"example\"],\"last_event\":{\"event\":\"example\",\"status\":\"queued\",\"created_at\":\"2026-01-15T12:00:00Z\"},\"hosted_mcp\":{\"url\":\"https://example.com\"},\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
@@ -13,6 +13,8 @@ test("deliveries.create POST /deliveries", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "POST");
     assert.equal(request.path.split("?")[0], "/deliveries");
+    assert.deepEqual(JSON.parse(request.body), {"target_id":"tgt_5m8q2v7k1p9d4h6c","type":"repository","repository":{"provider":"github","identifier":"parcel-example/api","directory":"example","package_name":"example","module_path":"path/to/file.txt","publish_on_merge":false}});
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -27,6 +29,7 @@ test("deliveries.list GET /deliveries", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/deliveries");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -41,6 +44,7 @@ test("deliveries.get GET /deliveries/{delivery_id}", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/deliveries/test-delivery_id");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -55,6 +59,8 @@ test("deliveries.update PATCH /deliveries/{delivery_id}", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "PATCH");
     assert.equal(request.path.split("?")[0], "/deliveries/test-delivery_id");
+    assert.deepEqual(JSON.parse(request.body), {"repository":{"provider":"github","identifier":"parcel-example/api","directory":"example","package_name":"example","module_path":"path/to/file.txt","publish_on_merge":false}});
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -69,6 +75,7 @@ test("deliveries.delete DELETE /deliveries/{delivery_id}", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "DELETE");
     assert.equal(request.path.split("?")[0], "/deliveries/test-delivery_id");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();

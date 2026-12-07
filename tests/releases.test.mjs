@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { TypeshipClient } from "../dist/index.js";
-import { startMock } from "./helper.mjs";
+import { queryValues, startMock } from "./helper.mjs";
 
 test("releases.list GET /releases", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"list\",\"data\":[{\"id\":\"rel_7m2q8v4k1p9d5h6c\",\"object\":\"release\",\"target_id\":\"tgt_5m8q2v7k1p9d4h6c\",\"generation_id\":\"gen_7h2p5d9c3m8w1k6q\",\"origin\":\"typeship\",\"version\":\"1.0.0\",\"release_channel\":\"stable\",\"repository\":{\"provider\":\"github\",\"identifier\":\"parcel-example/api\"},\"spec_revision_id\":\"srev_6m1q8v4k2p9d7h3c\",\"commit_sha\":\"6dcb09b5b57875f334f61aebed695e2e4193db5e\",\"checks\":[{\"name\":\"example\",\"source\":\"typeship\",\"required\":true,\"status\":\"pending\",\"reason\":\"example\",\"commit_sha\":\"6dcb09b5b57875f334f61aebed695e2e4193db5e\",\"url\":\"https://example.com\",\"observed_at\":\"2026-01-15T12:00:00Z\"}],\"approvals\":[{\"source\":\"source_pr\",\"reason\":\"example\",\"approved_by\":\"example\",\"approved_sha\":\"example\",\"approved_at\":\"2026-01-15T12:00:00Z\"}],\"import_provenance\":{\"tag\":\"example\",\"registry_url\":\"https://example.com\",\"artifact_digest\":\"example\",\"imported_at\":\"2026-01-15T12:00:00Z\"},\"publications\":[{\"type\":\"github\",\"status\":\"queued\",\"attempt\":1,\"run_url\":\"https://example.com\",\"registry_url\":\"https://example.com\",\"artifact_digest\":\"example\",\"errors\":[{\"type\":\"request\",\"code\":\"input_invalid\",\"phase\":\"spec\",\"target_id\":\"tgt_5m8q2v7k1p9d4h6c\",\"field\":\"example\",\"in\":\"body\",\"message\":\"Hello, world!\",\"retryable\":true,\"suggested_action\":\"example\",\"docs_url\":\"https://example.com\"}],\"started_at\":\"2026-01-15T12:00:00Z\",\"finished_at\":\"2026-01-15T12:00:00Z\",\"runtime_ms\":1,\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\"}],\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}],\"has_more\":true,\"next_cursor\":\"example\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
@@ -13,6 +13,7 @@ test("releases.list GET /releases", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/releases");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -27,6 +28,7 @@ test("releases.get GET /releases/{release_id}", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/releases/test-release_id");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -41,6 +43,7 @@ test("releases.retry POST /releases/{release_id}/retry", async () => {
     const request = mock.requests[0];
     assert.equal(request.method, "POST");
     assert.equal(request.path.split("?")[0], "/releases/test-release_id/retry");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();

@@ -10,7 +10,7 @@ Resolve an OpenAPI or GraphQL Spec, diagnose it, and keep every selected CLI, MC
 npm install @typeship-ax/sdk@0.28.0
 ```
 
-Requires Node.js 20+ or a modern browser or edge runtime with `fetch`, `AbortController`, and Web Streams. The package is ESM.
+Requires Node.js 22+ or a modern browser or edge runtime with `fetch`, `AbortController`, and Web Streams. The package is ESM.
 
 ## Quickstart
 

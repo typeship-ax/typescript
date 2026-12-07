@@ -30,7 +30,15 @@ console.log(result);
 | --- | --- | --- | --- | --- |
 | `idempotencyKey` | header | `string` | no | Identifies one logical write for 24 hours. The key is scoped to the authenticated organization and operation; generation without an organization uses a hashed network identity. Retrying the same method, path, query, If-Match header, and JSON body replays the original response. Reusing the key with changed intent returns 409. After expiry the key starts a new write. |
 
-Body: `CreateProjectRequest` (required)
+Body `CreateProjectRequest` (required):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | yes | — |
+| `spec` | `SpecFields` | yes | — |
+| `targets` | `InitialTargetFields[]` | yes | Initial first-class Targets. More than one may use the same generator with different identities or Deliveries. |
+| `auto_generate` | `boolean` | no | Whether Typeship should regenerate automatically when the source or saved configuration changes. |
+| `config` | `ProjectConfig \| null` | no | Shared defaults inherited by every Target. GraphQL settings belong in spec.graphql. |
 
 Returns: `ProjectResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `ConflictError` (409), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500)
@@ -105,7 +113,13 @@ console.log(result);
 | `projectId` | path | `ProjectId` | yes | — |
 | `ifMatch` | header | `string` | no | ETag from a preceding response. The write applies only if the resource still has that version; otherwise it returns 412 precondition_failed without changes. Omit to write the current version. See https://typeship.dev/docs/typeship-api#conditional-writes. |
 
-Body: `UpdateProjectRequest` (required)
+Body `UpdateProjectRequest` (required):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | no | — |
+| `auto_generate` | `boolean` | no | — |
+| `config` | `ProjectConfig \| null` | no | Replaces the Project's shared Target defaults. Send null to clear them. |
 
 Returns: `ProjectResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -147,7 +161,7 @@ If the package already matches a destination and no Draft is open, delivery crea
 Safety: **write** · Authentication: **required**
 
 ```ts
-const result = await client.projects.generate("prj_4f8k2m7x9q1v6b3n");
+const result = await client.projects.generate("prj_4f8k2m7x9q1v6b3n", { target_id: "tgt_5m8q2v7k1p9d4h6c" });
 console.log(result);
 ```
 
@@ -156,7 +170,11 @@ console.log(result);
 | `projectId` | path | `ProjectId` | yes | — |
 | `idempotencyKey` | header | `string` | no | Identifies one logical write for 24 hours. The key is scoped to the authenticated organization and operation; generation without an organization uses a hashed network identity. Retrying the same method, path, query, If-Match header, and JSON body replays the original response. Reusing the key with changed intent returns 409. After expiry the key starts a new write. |
 
-Body: `GenerateProjectRequest`
+Body `GenerateProjectRequest`:
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target_id` | `TargetId` | no | Generate only this active Target. Omit to generate all active Targets in the Project. |
 
 Returns: `GenerationBatch`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PayloadTooLargeError` (413), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -212,7 +230,14 @@ console.log(result);
 | `ifMatch` | header | `string` | no | ETag from a preceding response. The write applies only if the resource still has that version; otherwise it returns 412 precondition_failed without changes. Omit to write the current version. See https://typeship.dev/docs/typeship-api#conditional-writes. |
 | `idempotencyKey` | header | `string` | no | Identifies one logical write for 24 hours. The key is scoped to the authenticated organization and operation; generation without an organization uses a hashed network identity. Retrying the same method, path, query, If-Match header, and JSON body replays the original response. Reusing the key with changed intent returns 409. After expiry the key starts a new write. |
 
-Body: `SpecUpdateRequest` (required)
+Body `SpecUpdateRequest` (required):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `source` | `SpecSourceInput` | no | — |
+| `patches` | `SpecPatch[]` | no | Replace all patches in order. An empty array removes every patch; null is invalid. |
+| `graphql` | `GraphqlSettings \| null` | no | Replace all GraphQL settings. Null or an empty object clears them. |
+| `diagnostic_policy` | `DiagnosticPolicy` | no | Replace the complete policy and suppression list. Null and an empty object are invalid. |
 
 Returns: `Spec`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -223,7 +248,7 @@ Refresh a Spec
 
 `POST /specs/{spec_id}/refresh`
 
-Fetches the configured source now and creates a new Spec Revision only when its content changes. Diagnostics then reads that revision. If automatic generation is enabled, refresh queues generation for active Targets even when the source is unchanged. A `502 follow_up_failed` means the new Spec Revision was recorded but generation could not be queued.
+Fetches the configured source now and creates a new Spec Revision only when its content changes. Diagnostics then reads that revision. If automatic generation is enabled and the refreshed Spec differs from the one last generated, refresh queues generation for active Targets. An unchanged Spec queues nothing; use `POST /projects/{project_id}/generate` to force generation. A `502 follow_up_failed` means the new Spec Revision was recorded but generation could not be queued.
 
 Safety: **write** · Authentication: **required**
 
@@ -339,7 +364,18 @@ console.log(result);
 | --- | --- | --- | --- | --- |
 | `idempotencyKey` | header | `string` | no | Identifies one logical write for 24 hours. The key is scoped to the authenticated organization and operation; generation without an organization uses a hashed network identity. Retrying the same method, path, query, If-Match header, and JSON body replays the original response. Reusing the key with changed intent returns 409. After expiry the key starts a new write. |
 
-Body: `TargetCreateRequest` (required)
+Body `TargetCreateRequest` (required):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `project_id` | `ProjectId` | yes | — |
+| `name` | `string` | yes | — |
+| `type` | `GeneratorKind` | yes | — |
+| `status` | `"active" \| "disabled"` | no | — |
+| `release_channel` | `"stable" \| "prerelease"` | no | — |
+| `checks` | `TargetChecks` | no | — |
+| `config` | `TargetConfig \| null` | no | Target-specific overrides merged over Project.config. GraphQL settings are rejected here and belong to the Spec. |
+| `deliveries` | `DeliveryInput[]` | no | — |
 
 Returns: `TargetResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500)
@@ -414,7 +450,15 @@ console.log(result);
 | `targetId` | path | `TargetId` | yes | — |
 | `ifMatch` | header | `string` | no | ETag from a preceding response. The write applies only if the resource still has that version; otherwise it returns 412 precondition_failed without changes. Omit to write the current version. See https://typeship.dev/docs/typeship-api#conditional-writes. |
 
-Body: `TargetUpdateRequest` (required)
+Body `TargetUpdateRequest` (required):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | no | — |
+| `status` | `"active" \| "disabled"` | no | — |
+| `release_channel` | `"stable" \| "prerelease"` | no | — |
+| `checks` | `TargetChecks` | no | — |
+| `config` | `TargetConfig \| null` | no | Replaces the complete stored override object. Send null or an empty object to resume Project inheritance. Effective values merge over Project.config; GraphQL settings belong to the Spec. |
 
 Returns: `TargetResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -464,7 +508,12 @@ console.log(result);
 | `targetId` | path | `TargetId` | yes | — |
 | `idempotencyKey` | header | `string` | no | Identifies one logical write for 24 hours. The key is scoped to the authenticated organization and operation; generation without an organization uses a hashed network identity. Retrying the same method, path, query, If-Match header, and JSON body replays the original response. Reusing the key with changed intent returns 409. After expiry the key starts a new write. |
 
-Body: `TargetAdoption` (required)
+Body `TargetAdoption` (required):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `version` | `string` | yes | Exact already-published package version to make the latest release. |
+| `tag` | `string` | yes | Immutable repository tag containing the matching package source. |
 
 Returns: `ReleaseResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500)
@@ -570,7 +619,11 @@ console.log(result);
 | `deliveryId` | path | `DeliveryId` | yes | — |
 | `ifMatch` | header | `string` | no | ETag from a preceding response. The write applies only if the resource still has that version; otherwise it returns 412 precondition_failed without changes. Omit to write the current version. See https://typeship.dev/docs/typeship-api#conditional-writes. |
 
-Body: `DeliveryUpdateRequest` (required)
+Body `DeliveryUpdateRequest` (required):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `repository` | `RepositoryDeliverySettingsInput` | yes | Replaces the complete repository settings, so omitted optional settings reset to their defaults. Only repository Deliveries have settings to update. |
 
 Returns: `DeliveryResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -753,7 +806,11 @@ console.log(result);
 | `draftId` | path | `DraftId` | yes | — |
 | `ifMatch` | header | `string` | no | ETag from a preceding response. The write applies only if the resource still has that version; otherwise it returns 412 precondition_failed without changes. Omit to write the current version. See https://typeship.dev/docs/typeship-api#conditional-writes. |
 
-Body: `DraftUpdateRequest` (required)
+Body `DraftUpdateRequest` (required):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `version_next` | `string \| null` | yes | Exact SemVer, or null to return to automatic selection. |
 
 Returns: `DraftResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -779,7 +836,12 @@ console.log(result);
 | --- | --- | --- | --- | --- |
 | `draftId` | path | `DraftId` | yes | — |
 
-Body: `DraftResolveRequest` (required)
+Body `DraftResolveRequest` (required):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `expected_head_sha` | `string` | yes | The Draft's head_sha. A newer Draft commit returns 409 resource_changed without saving. |
+| `resolutions` | `DraftConflictDecision[]` | yes | Unique current conflict or customized paths. Choose generated to discard a customization, including a Draft-only file. Final file content must total at most 2 MiB. Decisions apply together or not at all. |
 
 Returns: `DraftResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `RateLimitError` (429), `ServerError` (500)
@@ -803,7 +865,12 @@ console.log(result);
 | --- | --- | --- | --- | --- |
 | `draftId` | path | `DraftId` | yes | — |
 
-Body: `DraftRecoverRequest` (required)
+Body `DraftRecoverRequest` (required):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `expected_default_sha` | `string` | yes | The Draft's history_recovery.default_sha. |
+| `expected_head_sha` | `string \| null` | yes | The Draft's history_recovery.head_sha; null when the Draft branch is absent. |
 
 Returns: `DraftResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `RateLimitError` (429), `ServerError` (500)
@@ -964,7 +1031,15 @@ console.log(result);
 | --- | --- | --- | --- | --- |
 | `idempotencyKey` | header | `string` | no | Identifies one logical write for 24 hours. The key is scoped to the authenticated organization and operation; generation without an organization uses a hashed network identity. Retrying the same method, path, query, If-Match header, and JSON body replays the original response. Reusing the key with changed intent returns 409. After expiry the key starts a new write. |
 
-Body: `GenerateRequest` (required)
+Body `GenerateRequest` (required):
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `spec` | `SpecInput` | yes | — |
+| `target` | `{ type: GeneratorKind; }` | yes | One-shot generator descriptor; no persisted Target is created. |
+| `package_name` | `string` | no | npm package or Python distribution override. Valid only for the TypeScript and Python SDK targets. |
+| `module_path` | `string` | no | Go module path override for the generated artifact's own module. Valid only for the Go SDK and CLI Targets. Projects derive this from the Go destination repository by default. |
+| `config` | `Config` | no | — |
 
 Returns: `GenerationResult`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `ConflictError` (409), `PayloadTooLargeError` (413), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ApiResponseError` (default)
