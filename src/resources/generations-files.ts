@@ -42,6 +42,16 @@ export class GenerationsFilesResource {
       },
       idempotent: true,
       schemaKey: "generations.files.list",
+      codec: {
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     }, {
       style: "cursor",
@@ -50,6 +60,7 @@ export class GenerationsFilesResource {
       nextCursorField: "next_cursor",
       hasMoreField: "has_more",
       limitParam: "limit",
+      itemCodec: "FileModel",
     });
   }
 }

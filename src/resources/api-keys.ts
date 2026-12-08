@@ -41,6 +41,15 @@ export class ApiKeysResource {
       },
       idempotent: true,
       schemaKey: "apiKeys.list",
+      codec: {
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     }, {
       style: "cursor",
@@ -49,6 +58,7 @@ export class ApiKeysResource {
       nextCursorField: "next_cursor",
       hasMoreField: "has_more",
       limitParam: "limit",
+      itemCodec: "ApiKey",
     });
   }
 
@@ -65,6 +75,16 @@ export class ApiKeysResource {
       security: [{"apiKey":[]}],
       idempotent: true,
       schemaKey: "apiKeys.get",
+      codec: {
+        response: "ApiKeyResponse",
+        errors: {
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -95,6 +115,18 @@ export class ApiKeysResource {
       },
       errors: { "412": PreconditionFailedError },
       schemaKey: "apiKeys.revoke",
+      codec: {
+        response: "ApiKeyResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "412": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }

@@ -11,6 +11,7 @@ import {
   type CoreRequest,
   type ResponseMeta,
 } from "./http.js";
+import type { Codec } from "./codec.js";
 
 export interface PageConfig {
   style: "cursor" | "cursorFromLastId" | "page" | "offset" | "nextUrl" | "link";
@@ -40,6 +41,12 @@ export interface PageConfig {
   defaultLimit?: number;
   /** Relay backward paging, used when the caller passes `backward.limitParam` (`last`). */
   backward?: { limitParam: string; cursorParam: string; cursorField: string; hasMoreField: string };
+  /** Each item's codec: items are returned in the SDK's form, while the
+   * pagination fields above are read from the body as the API sent it. */
+  itemCodec?: Codec;
+  /** The list method's TypeScript name of each query parameter the API
+   * names differently (`page_size` -> `pageSize`), for nextPageParams(). */
+  paramNames?: Record<string, string>;
 }
 
 /** A list response the pagination rules cannot read. */
@@ -61,6 +68,10 @@ export class Page<Item, E = unknown> {
   private readonly params: Record<string, unknown>;
   /** Items on the pages before this one, for the total-count stop. */
   private readonly before: number;
+  private readonly decodeItem: (item: unknown) => unknown;
+  private readonly toParams: (wire: Record<string, unknown>) => Record<string, unknown>;
+  private decoded?: Item[];
+  /** This page's body exactly as the API sent it: wire field names, dates as strings. */
   readonly body: unknown;
   readonly response: ResponseMeta;
 
@@ -71,6 +82,8 @@ export class Page<Item, E = unknown> {
     body: unknown,
     response: ResponseMeta,
     before = 0,
+    decodeItem: (item: unknown) => unknown = (item) => item,
+    toParams: (wire: Record<string, unknown>) => Record<string, unknown> = (wire) => wire,
   ) {
     this.fetchPage = fetchPage;
     this.config = config;
@@ -78,13 +91,23 @@ export class Page<Item, E = unknown> {
     this.body = body;
     this.response = response;
     this.before = before;
+    this.decodeItem = decodeItem;
+    this.toParams = toParams;
   }
 
   get items(): Item[] {
+    if (this.decoded) return this.decoded;
     const value = this.config.itemsField === "" ? this.body : getPath(this.body, this.config.itemsField);
     if (!Array.isArray(value)) return [];
     const path = this.config.itemPath;
-    return path === undefined ? (value as Item[]) : value.map((entry) => (entry as Record<string, unknown> | null)?.[path] as Item);
+    const raw = path === undefined ? value : value.map((entry) => (entry as Record<string, unknown> | null)?.[path]);
+    return (this.decoded = raw.map(this.decodeItem) as Item[]);
+  }
+
+  /** The wire items, for the last-id cursor. */
+  private get wireItems(): unknown[] {
+    const value = this.config.itemsField === "" ? this.body : getPath(this.body, this.config.itemsField);
+    return Array.isArray(value) ? value : [];
   }
 
   /** True when the caller asked for backward Relay pages (`last`). */
@@ -94,7 +117,7 @@ export class Page<Item, E = unknown> {
   }
 
   hasNextPage(): boolean {
-    return this.nextPageParams() !== null;
+    return this.nextWireParams() !== null;
   }
 
   /** The next page's URL, for styles that follow one (a response field or
@@ -106,9 +129,18 @@ export class Page<Item, E = unknown> {
     return null;
   }
 
+  /** The next page's parameters as the list method takes them, so
+   * \`list(page.nextPageParams())\` fetches it; null on the last page. The
+   * URL styles give \`{ page_url }\` instead: pass it as the pageUrl option. */
   nextPageParams(): Record<string, unknown> | null {
+    const next = this.nextWireParams();
+    return next === null ? null : this.toParams(next);
+  }
+
+  /** The next request's query as the API names it. */
+  private nextWireParams(): Record<string, unknown> | null {
     const { config, params } = this;
-    const items = this.items;
+    const items = this.wireItems;
     if (this.finished()) return null;
     const backward = this.backward;
 
@@ -133,11 +165,11 @@ export class Page<Item, E = unknown> {
   /** Fetch the next page, or null when this is the last one. Throws the typed error on failure. */
   async getNextPage(): Promise<Page<Item, E> | null> {
     const url = this.nextPageUrl();
-    if (url !== null) return this.fetchPage({}, url, this.before + this.items.length);
+    if (url !== null) return this.fetchPage({}, url, this.before + this.wireItems.length);
     if (this.config.style === "nextUrl" || this.config.style === "link") return null;
-    const next = this.nextPageParams();
+    const next = this.nextWireParams();
     if (next === null) return null;
-    return this.fetchPage(next, undefined, this.before + this.items.length);
+    return this.fetchPage(next, undefined, this.before + this.wireItems.length);
   }
 
   /** Iterate every item on this page and all following pages. */
@@ -176,10 +208,10 @@ export class Page<Item, E = unknown> {
       const first = config.firstPage ?? 1;
       if (Number.isFinite(current) && Number.isFinite(limit) && limit > 0 && current > first) before = (current - first) * limit;
     }
-    return before + this.items.length;
+    return before + this.wireItems.length;
   }
 
-  private looksLikeMore(items: Item[]): boolean {
+  private looksLikeMore(items: unknown[]): boolean {
     if (items.length === 0) return false;
     if (this.config.limitParam !== undefined) {
       const limit = Number(this.params[this.config.limitParam]);
@@ -232,7 +264,9 @@ export function paginate<Item, E>(
       }
       nextReq = { ...req, query: undefined, url: target.toString() };
     }
-    const result = await core.request<unknown, E>(nextReq);
+    // The page body stays as the API sent it, so the cursor and count
+    // fields keep their wire names; only the items are decoded.
+    const result = await core.request<unknown, E>({ ...nextReq, codec: nextReq.codec && { ...nextReq.codec, response: undefined } });
     if (!result.ok) throw result.error instanceof Error ? result.error : new Error(String(result.error));
     // A page without its item array is a contract break, not an empty page:
     // iterating it would silently end the walk. A null array is empty.
@@ -244,8 +278,14 @@ export function paginate<Item, E>(
         result.response,
       );
     }
-    return new Page<Item, E>(fetchPage, config, params, result.data, result.response, before);
+    return new Page<Item, E>(fetchPage, config, params, result.data, result.response, before, (item) => core.fromWire(item, config.itemCodec), toParams);
   };
+  // The next page's parameters in the list method's names and types; a
+  // client made for wire names (the MCP server's) keeps the API's.
+  const names = core.config.codecs ? config.paramNames : undefined;
+  const toParams = (wire: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(
+    Object.entries(wire).map(([key, value]) => [names?.[key] ?? key, core.fromWire(value, req.codec?.query?.[key])]),
+  );
   const initial: Record<string, unknown> = {};
   let seed = req.query ?? {};
   for (const [k, v] of Object.entries(seed)) {

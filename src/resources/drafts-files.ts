@@ -50,6 +50,17 @@ export class DraftsFilesResource {
       },
       idempotent: true,
       schemaKey: "drafts.files.list",
+      codec: {
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     }, {
       style: "cursor",
@@ -58,6 +69,7 @@ export class DraftsFilesResource {
       nextCursorField: "next_cursor",
       hasMoreField: "has_more",
       limitParam: "limit",
+      itemCodec: "DraftFile",
     });
   }
 }

@@ -66,6 +66,22 @@ export class DeliveriesResource {
       errors: { "402": PaymentRequiredError },
       idempotencyKey: "Idempotency-Key",
       schemaKey: "deliveries.create",
+      codec: {
+        body: "DeliveryCreateRequest",
+        response: "DeliveryResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "402": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          "502": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -84,10 +100,20 @@ export class DeliveriesResource {
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
-        target_id: params?.target_id,
+        target_id: params?.targetId,
       },
       idempotent: true,
       schemaKey: "deliveries.list",
+      codec: {
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     }, {
       style: "cursor",
@@ -96,6 +122,8 @@ export class DeliveriesResource {
       nextCursorField: "next_cursor",
       hasMoreField: "has_more",
       limitParam: "limit",
+      itemCodec: "Delivery",
+      paramNames: { target_id: "targetId" },
     });
   }
 
@@ -113,6 +141,16 @@ export class DeliveriesResource {
       security: [{"apiKey":[]}],
       idempotent: true,
       schemaKey: "deliveries.get",
+      codec: {
+        response: "DeliveryResponse",
+        errors: {
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -152,6 +190,23 @@ export class DeliveriesResource {
       body,
       errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
       schemaKey: "deliveries.update",
+      codec: {
+        body: "DeliveryUpdateRequest",
+        response: "DeliveryResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "402": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "412": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          "502": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -185,6 +240,22 @@ export class DeliveriesResource {
       errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
       idempotent: true,
       schemaKey: "deliveries.delete",
+      codec: {
+        response: "DeletedDelivery",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "402": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "412": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          "502": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -234,7 +305,7 @@ export interface DeliveriesListParams {
    */
   cursor?: string;
   /** Only Deliveries of this Target. */
-  target_id?: TargetId;
+  targetId?: TargetId;
 }
 
 /** Typed errors `list` can throw. */

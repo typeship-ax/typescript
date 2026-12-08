@@ -11,7 +11,10 @@ import {
   bearerAuth,
   readsEnvironmentCredentials,
   withoutEnvironmentCredentials,
+  usesWireNames,
+  withWireNames,
 } from "./core/http.js";
+import { CODECS } from "./codecs.js";
 
 import { ProjectsResource } from "./resources/projects.js";
 import { SpecsResource } from "./resources/specs.js";
@@ -30,11 +33,12 @@ import { ApiKeysResource } from "./resources/api-keys.js";
 export const VERSION = "0.28.0";
 const USER_AGENT = "@typeship-ax/sdk/0.28.0";
 
-/** The first of these environment variables that is set, outside browsers. */
+/** The first of these environment variables that is set, outside browsers.
+ * Read through globalThis so the source compiles without Node's types. */
 function env(...names: string[]): string | undefined {
-  if (typeof process === "undefined") return undefined;
+  const variables = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
   for (const name of names) {
-    const value = process.env?.[name];
+    const value = variables?.[name];
     if (value) return value;
   }
   return undefined;
@@ -133,6 +137,7 @@ export class TypeshipClient {
   readonly organization: OrganizationResource;
   readonly apiKeys: ApiKeysResource;
   private readonly _options: ClientOptions;
+  private readonly _wireNames = usesWireNames();
 
   constructor(options: ClientOptions = {}) {
     this._options = options;
@@ -140,7 +145,7 @@ export class TypeshipClient {
     // control their own User-Agent); override via defaultHeaders.
     const headers: Record<string, AuthValue> = { "User-Agent": USER_AGENT, ...options.defaultHeaders };
     const debugOption = options.debug
-      ?? (typeof process !== "undefined" && process.env?.["TYPESHIP_DEBUG"] === "1");
+      ?? env("TYPESHIP_DEBUG") === "1";
     const debug = typeof debugOption === "function"
       ? debugOption
       : debugOption === true
@@ -196,6 +201,7 @@ export class TypeshipClient {
       // Loaded on the first validated request, so the schema table costs
       // nothing when validation is off.
       loadSchemas: validate ? () => import("./schemas.js") : undefined,
+      codecs: usesWireNames() ? undefined : CODECS,
     });
     this.projects = new ProjectsResource(core);
     this.specs = new SpecsResource(core);
@@ -219,7 +225,8 @@ export class TypeshipClient {
   withCredentials(credentials: Pick<ClientOptions, "bearerToken" | "credentials">): TypeshipClient {
     const options: Record<string, unknown> = { ...this._options };
     for (const key of ["bearerToken","credentials"]) delete options[key];
-    return withoutEnvironmentCredentials(() => new TypeshipClient({ ...options, ...credentials } as ClientOptions));
+    const build = () => withoutEnvironmentCredentials(() => new TypeshipClient({ ...options, ...credentials } as ClientOptions));
+    return this._wireNames ? withWireNames(build) : build();
   }
 }
 

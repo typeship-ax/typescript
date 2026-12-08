@@ -48,6 +48,16 @@ export class GenerationsResource {
       security: [{"apiKey":[]}],
       idempotent: true,
       schemaKey: "generations.get",
+      codec: {
+        response: "GenerationResponse",
+        errors: {
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -69,12 +79,22 @@ export class GenerationsResource {
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
-        project_id: params?.project_id,
-        target_id: params?.target_id,
+        project_id: params?.projectId,
+        target_id: params?.targetId,
         status: params?.status,
       },
       idempotent: true,
       schemaKey: "generations.list",
+      codec: {
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     }, {
       style: "cursor",
@@ -83,6 +103,8 @@ export class GenerationsResource {
       nextCursorField: "next_cursor",
       hasMoreField: "has_more",
       limitParam: "limit",
+      itemCodec: "Generation",
+      paramNames: { project_id: "projectId", target_id: "targetId" },
     });
   }
 
@@ -136,9 +158,9 @@ export interface GenerationsListParams {
    */
   cursor?: string;
   /** Only Generations in this Project. */
-  project_id?: ProjectId;
+  projectId?: ProjectId;
   /** Only Generations of this Target. */
-  target_id?: TargetId;
+  targetId?: TargetId;
   /** Only Generations with this status. */
   status?: GenerationStatus;
 }

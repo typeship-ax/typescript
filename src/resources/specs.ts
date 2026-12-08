@@ -33,6 +33,16 @@ export class SpecsResource {
       security: [{"apiKey":[]}],
       idempotent: true,
       schemaKey: "specs.get",
+      codec: {
+        response: "Spec",
+        errors: {
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -79,9 +89,26 @@ export class SpecsResource {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
       body,
-      errors: { "412": PreconditionFailedError },
+      errors: { "412": PreconditionFailedError, "413": PayloadTooLargeError },
       idempotencyKey: "Idempotency-Key",
       schemaKey: "specs.update",
+      codec: {
+        body: "SpecUpdateRequest",
+        response: "Spec",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "412": "ErrorModel",
+          "413": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          "502": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -110,6 +137,21 @@ export class SpecsResource {
       errors: { "413": PayloadTooLargeError },
       idempotencyKey: "Idempotency-Key",
       schemaKey: "specs.refresh",
+      codec: {
+        response: "Spec",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "413": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          "502": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -152,6 +194,7 @@ export type SpecsUpdateError =
   | NotFoundError<ErrorModel>
   | ConflictError<ErrorModel>
   | PreconditionFailedError
+  | PayloadTooLargeError
   | UnprocessableEntityError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>

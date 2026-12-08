@@ -36,6 +36,17 @@ export class FilesResource {
       },
       idempotent: true,
       schemaKey: "files.get",
+      codec: {
+        response: "FileResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }

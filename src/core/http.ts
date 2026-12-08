@@ -3,6 +3,8 @@
  * Zero dependencies: built on the platform fetch API (Node 22+, browsers, edge).
  */
 
+import { decode, encode, type Codec, type CodecTable } from "./codec.js";
+
 export interface RequestOptions {
   /** Abort the request (composed with the per-attempt timeout). */
   signal?: AbortSignal;
@@ -25,9 +27,9 @@ export interface RequestOptions {
 export interface ResponseMeta {
   status: number;
   headers: Headers;
-  /** Parsed wire body before it is narrowed to the generated response type.
-   * Use this escape hatch for additive fields or variants introduced after
-   * this generator version. */
+  /** The parsed body exactly as the API sent it: wire field names, dates
+   * as strings. Use this escape hatch for the original text of a value or
+   * for fields and variants added after this SDK was generated. */
   rawBody?: unknown;
   /** Request identifier from the JSON response body, or from headers for
    * raw and bodyless responses. */
@@ -264,9 +266,57 @@ function nextStep(status: number): string {
   return "Inspect the error body and correct the request before retrying.";
 }
 
+/** One entry of an error envelope's `errors` array: what failed, whether
+ * another attempt can succeed, and what to do about it. */
+export interface ApiErrorEntry {
+  /** The API's stable code for this failure, such as `input_missing`. */
+  code: string;
+  /** The explanation for a person; its wording may change. */
+  message: string;
+  /** Who can resolve the failure, such as `request` or `auth`. */
+  type?: string;
+  /** True when another attempt can succeed without changing the request. */
+  retryable?: boolean;
+  /** The API's recovery instruction. */
+  suggestedAction?: string;
+  /** The page that documents this code. */
+  docsUrl?: string;
+  /** JSON Pointer to the input that caused the failure. */
+  field?: string;
+}
+
+function envelopeEntry(item: unknown): ApiErrorEntry | undefined {
+  if (!item || typeof item !== "object" || Array.isArray(item)) return undefined;
+  const value = item as Record<string, unknown>;
+  if (typeof value.code !== "string" || typeof value.message !== "string") return undefined;
+  const text = (key: string) => (typeof value[key] === "string" ? value[key] as string : undefined);
+  const entry: ApiErrorEntry = { code: value.code, message: value.message };
+  if (text("type") !== undefined) entry.type = text("type");
+  if (typeof value.retryable === "boolean") entry.retryable = value.retryable;
+  if (text("suggested_action") !== undefined) entry.suggestedAction = text("suggested_action");
+  if (text("docs_url") !== undefined) entry.docsUrl = text("docs_url");
+  // Only a JSON Pointer: another API's field name (GitHub's "title") is not one.
+  if (text("field")?.startsWith("/")) entry.field = text("field");
+  return entry;
+}
+
+/** The entries of an error envelope (`{"errors": [{"code", "message",
+ * ...}]}`), or none when the body is not one: its first item decides. */
+function envelopeEntries(body: unknown): ApiErrorEntry[] {
+  const errors = body && typeof body === "object" && !Array.isArray(body) ? (body as { errors?: unknown }).errors : undefined;
+  if (!Array.isArray(errors) || envelopeEntry(errors[0]) === undefined) return [];
+  return errors.map(envelopeEntry).filter((entry): entry is ApiErrorEntry => entry !== undefined);
+}
+
 /** Base class for every HTTP error response. The message leads with the
  * status and the API's own message ("HTTP 404: No such customer"), then the
- * next step. `code` is the API's error code when the body names one. */
+ * API's suggested action, or the status's generic step when the API said
+ * nothing. `code` is the API's error code when the body names one.
+ *
+ * When the body is an error envelope (`{"errors": [{"code", "message",
+ * ...}]}`), `errors` holds every entry and `type`, `retryable`,
+ * `suggestedAction`, `docsUrl` and `field` are the first entry's; otherwise
+ * they are undefined and `errors` is empty. */
 export class ApiError<S extends number = number, B = unknown> extends SdkError {
   readonly status: S;
   readonly body: B;
@@ -275,21 +325,54 @@ export class ApiError<S extends number = number, B = unknown> extends SdkError {
   /** Set when the API said this call was rate limited (a 429, or a 403
    * whose headers say the quota is spent): when to retry. */
   readonly rateLimit?: RateLimitInfo;
+  /** Every entry of the error envelope, in the API's order. */
+  readonly errors: readonly ApiErrorEntry[];
+  /** Who can resolve the failure (`request`, `auth`, ...), from the envelope. */
+  readonly type?: string;
+  /** The API's retryable flag; undefined when it did not say. */
+  readonly retryable?: boolean;
+  /** The API's recovery instruction, from the envelope. */
+  readonly suggestedAction?: string;
+  /** The page that documents the code, from the envelope. */
+  readonly docsUrl?: string;
+  /** JSON Pointer to the input that caused the failure, from the envelope. */
+  readonly field?: string;
+  /** How many times the call was sent, retries and a 401 resend included. */
+  readonly attempts?: number;
+  /** True when sending the call again cannot apply it twice. */
+  readonly idempotent?: boolean;
+  /** The idempotency key the call carried, generated or supplied. Sending
+   * the call again with it returns the original result instead of applying
+   * it twice. */
+  readonly idempotencyKey?: string;
 
   /** `summary` leads the message ("HTTP 404"); the API's message follows it. */
   constructor(summary: string, status: S, body: B, response: ResponseMeta, own?: { message: string; code: string }) {
     const limit = response.rateLimit ?? (response.headers ? rateLimitInfo(status, response.headers) : undefined);
-    const detail = errorDetail(body);
+    // The envelope is read as the API sent it; `body` may be in the SDK's form.
+    const wire = response.rawBody !== undefined ? response.rawBody : body;
+    const detail = errorDetail(wire);
+    const entries = envelopeEntries(wire);
+    const first = entries[0];
+    // The API's own recovery step first; the status's generic step only when
+    // the API said nothing at all.
+    const step = first?.suggestedAction || (limit ? rateLimitStep(limit) : detail ? "" : nextStep(status));
     super(
       // An API message usually ends its own sentence; do not double it.
-      own?.message ?? (summary + (detail ? ": " + detail : "")).replace(/[.!?]+$/, "") + ". " + (limit ? rateLimitStep(limit) : nextStep(status)),
-      own?.code ?? errorCode(body, limit ? "rate_limited" : "http_" + status),
+      own?.message ?? (summary + (detail ? ": " + detail : "")).replace(/[.!?]+$/, "") + "." + (step ? " " + step : ""),
+      own?.code ?? errorCode(wire, limit ? "rate_limited" : "http_" + status),
       status, body, response.requestId,
     );
     this.status = status;
     this.body = body;
     this.response = response;
     if (limit) this.rateLimit = limit;
+    this.errors = entries;
+    if (first?.type !== undefined) this.type = first.type;
+    if (first?.retryable !== undefined) this.retryable = first.retryable;
+    if (first?.suggestedAction !== undefined) this.suggestedAction = first.suggestedAction;
+    if (first?.docsUrl !== undefined) this.docsUrl = first.docsUrl;
+    if (first?.field !== undefined) this.field = first.field;
   }
 }
 
@@ -369,6 +452,13 @@ export class NotModifiedError extends ApiError<304, undefined> {
     if (response.etag) this.etag = response.etag;
     if (response.lastModified) this.lastModified = response.lastModified;
   }
+}
+
+/** The codec of an error body: by exact status, then its range, then default. */
+function errorCodec(req: CoreRequest, status: number): Codec | undefined {
+  const codecs = req.codec?.errors;
+  if (!codecs) return undefined;
+  return codecs[String(status)] ?? codecs[String(Math.floor(status / 100)) + "XX"] ?? codecs["default"];
 }
 
 /** The class raised for a status whatever the operation declares. */
@@ -586,7 +676,7 @@ function redactUrl(url: string): string {
 /** Why a request failed in transit, as TransportError's `code`: the
  * caller's AbortSignal fired ("aborted"), the per-attempt timeout elapsed
  * ("timeout"), or the connection or body read failed ("transport_error"). */
-export type TransportFailure = "aborted" | "timeout" | "transport_error";
+export type TransportFailure = "aborted" | "timeout" | "transport_error" | "too_many_redirects";
 
 function transportFailure(cause: unknown, signal?: AbortSignal): TransportFailure {
   if (signal?.aborted) return "aborted";
@@ -598,10 +688,40 @@ function transportFailure(cause: unknown, signal?: AbortSignal): TransportFailur
   return "transport_error";
 }
 
+/** A failure that fails the same way on every attempt, so it is not
+ * retried: a host name that does not exist, a TLS certificate that
+ * cannot be verified, or a server that does not speak TLS. The same rule
+ * as the CLI's NETWORK_ERROR reasons dns and tls, which are not retryable. */
+function failsAgain(cause: unknown): boolean {
+  let node: unknown = cause;
+  for (let depth = 0; depth < 6 && node !== null && typeof node === "object"; depth++) {
+    const { code, name } = node as { code?: unknown; name?: unknown };
+    if (code === "ENOTFOUND") return true;
+    // A certificate that cannot be verified, or a server that does not
+    // speak TLS. Any other TLS alert or record error, including one that
+    // names a certificate (ERR_SSL_TLSV13_ALERT_CERTIFICATE_REQUIRED), can
+    // pass on the next handshake, as in the Go and Python SDKs; so the
+    // prefixed codes are decided before the OpenSSL verify codes.
+    if (code === "ERR_TLS_CERT_ALTNAME_INVALID" || code === "ERR_SSL_WRONG_VERSION_NUMBER" || code === "ERR_SSL_PACKET_LENGTH_TOO_LONG") return true;
+    if (typeof code === "string" && /^ERR_(SSL|TLS)_/.test(code)) return false;
+    if (typeof code === "string" && /CERT|SELF_SIGNED|UNABLE_TO_VERIFY/.test(code)) return true;
+    // A failure the CLI classifies as transient (a lookup to try again, a
+    // refused, timed-out, or reset connection) ends the search.
+    if (name === "TimeoutError" || (typeof code === "string" && ["aborted", "EAI_AGAIN", "ECONNREFUSED", "UND_ERR_CONNECT_TIMEOUT", "ETIMEDOUT", "timeout", "ECONNRESET", "EPIPE", "UND_ERR_SOCKET"].includes(code))) return false;
+    node = (node as { cause?: unknown }).cause;
+  }
+  // Some runtimes put the request URL or host in the message; a path such
+  // as /v2/certificates or a host such as tls-gateway.example.com must not
+  // read as a TLS failure.
+  const message = String((cause as { message?: unknown } | null)?.message ?? cause).replace(URL_IN_TEXT, "").replace(/[\w-]+(?:\.[\w-]+)+/g, "");
+  return /ENOTFOUND/.test(message) || /certificate|TLS|SSL/i.test(message);
+}
+
 const TRANSPORT_NEXT_STEP: Record<TransportFailure, string> = {
   aborted: ". The caller's AbortSignal cancelled the request.",
   timeout: ". The request timed out; retry, or raise timeoutMs.",
   transport_error: ". Check the connection and retry.",
+  too_many_redirects: ". Check the base URL and any proxy settings; retrying will not help.",
 };
 
 /** The request failed before a complete HTTP response arrived (network failure, timeout, abort, or truncated body); `code` says which. */
@@ -609,11 +729,72 @@ export class TransportError extends SdkError {
   override readonly cause?: unknown;
   readonly response?: ResponseMeta;
   declare readonly code: TransportFailure;
+  /** How many times the call was sent, retries and a 401 resend
+   * included; a failed connection counts. */
+  readonly attempts?: number;
+  /** True when sending the call again cannot apply it twice. Without it, a
+   * timeout or reset after the request went out leaves its outcome unknown. */
+  readonly idempotent?: boolean;
+  /** The idempotency key the call carried, generated or supplied. Sending
+   * the call again with it returns the original result instead of applying
+   * it twice. */
+  readonly idempotencyKey?: string;
 
   constructor(message: string, cause?: unknown, response?: ResponseMeta, failure: TransportFailure = "transport_error") {
     super(message + TRANSPORT_NEXT_STEP[failure], failure, response?.status ?? null, undefined, response?.requestId);
     this.cause = cause;
     this.response = response;
+  }
+}
+
+/** The request went out before it failed: a timeout, or a connection reset
+ * after sending. A refused connection or a failed lookup sent nothing. */
+function sentBeforeFailing(cause: unknown): boolean {
+  let node: unknown = cause;
+  for (let depth = 0; depth < 6 && node !== null && typeof node === "object"; depth++) {
+    const { code, name } = node as { code?: unknown; name?: unknown };
+    // A connect that timed out sent nothing.
+    if ((node as { syscall?: unknown }).syscall === "connect" || code === "UND_ERR_CONNECT_TIMEOUT") return false;
+    if (name === "TimeoutError" || (typeof code === "string" && ["ETIMEDOUT", "ECONNRESET", "EPIPE", "UND_ERR_SOCKET"].includes(code))) return true;
+    node = (node as { cause?: unknown }).cause;
+  }
+  return false;
+}
+
+/** Records on a failed call how many times it was sent, whether sending it
+ * again is safe, and the idempotency key it carried, as the Go SDK does.
+ * When a write may have been applied and the API gave no step of its own
+ * (a timeout or reset after sending, or a 500, 502 or 504 with nothing to
+ * say), the message says so in place of the generic retry step, and names
+ * the key that replays the original result. */
+function annotateFailure<E>(error: E, attempts: number, idempotent: boolean, header?: string, key?: string): E {
+  if (!(error instanceof ApiError) && !(error instanceof TransportError)) return error;
+  Object.assign(error, { attempts, idempotent, ...(key ? { idempotencyKey: key } : {}) });
+  const generic = error instanceof TransportError
+    ? (error.code !== "aborted" && sentBeforeFailing(error.cause) ? TRANSPORT_NEXT_STEP[error.code].slice(1) : undefined)
+    : ([500, 502, 504].includes(error.status) ? " " + nextStep(error.status) : undefined);
+  if (!idempotent && generic && error.message.endsWith(generic)) {
+    error.message = error.message.slice(0, -generic.length) + " " + (key
+      ? "The request may have been applied; send it again with " + header + " " + key + " to get the original result."
+      : "The request may have been applied; check the resource before sending it again.");
+  }
+  return error;
+}
+
+/** A redirect chain hit the limit of ten redirects, usually a loop. Never
+ * retried: the same request would walk the same chain. */
+export class TooManyRedirectsError extends TransportError {
+  declare readonly code: "too_many_redirects";
+  /** Redirects the API answered before the client stopped. */
+  readonly hops: number;
+  /** The last URL requested, the one that redirected again, without
+   * userinfo or query values. */
+  readonly lastUrl: string;
+
+  constructor(method: string, hops: number, lastUrl: string) {
+    super(method + " " + redactUrl(lastUrl) + " failed: stopped after " + hops + " redirects", undefined, undefined, "too_many_redirects");
+    this.hops = hops;
+    this.lastUrl = redactUrl(lastUrl);
   }
 }
 
@@ -650,6 +831,11 @@ export interface CoreRequest {
   idempotencyKey?: string;
   /** Key into the schemas table for optional runtime validation. */
   schemaKey?: string;
+  /** How the request's values and the response map to the API's JSON
+   * (see codec.ts): the body, each query parameter by wire name, the
+   * success body (each event's data for a JSON stream), and error bodies
+   * by the same status matchers as `errors`. */
+  codec?: { body?: Codec; query?: Record<string, Codec>; response?: Codec; errors?: Record<string, Codec> };
   /** The success body's envelope flag (`ok`, `success`): `false` there is a
    * failure reported inside a 2xx response, raised as a PayloadError. */
   failureFlag?: string;
@@ -731,6 +917,9 @@ export interface CoreConfig {
    * the first validated request, so the table stays out of the startup path
    * and, in a bundler that splits dynamic imports, out of the main bundle. */
   loadSchemas?: () => Promise<SchemaTables>;
+  /** The named codecs requests and responses refer to. Unset sends and
+   * returns every value as the API's JSON spells it (wire names). */
+  codecs?: CodecTable;
   /** API-wide retry policy from the API definition. */
   retry?: RetryPolicy;
   /** The longest server-requested wait (Retry-After, x-ratelimit-reset) a
@@ -768,8 +957,9 @@ const SENSITIVE_HEADERS = ["authorization", "cookie", "cookie2", "proxy-authoriz
 const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
 /** Dropped along with the body when a redirect rewrites the method to GET. */
 const CONTENT_HEADERS = ["content-encoding", "content-language", "content-location", "content-type", "content-length"];
-/** fetch's own ceiling, so a redirect loop fails the same way it did before. */
-const MAX_REDIRECTS = 20;
+/** The ceiling all three generated SDKs share: the tenth redirect in a row
+ * fails the call with TooManyRedirectsError. */
+const MAX_REDIRECTS = 10;
 
 function withoutHeaders(headers: Record<string, string>, drop: string[]): Record<string, string> {
   const kept: Record<string, string> = {};
@@ -805,12 +995,14 @@ export class HttpCore {
     const declared = (config.authHeaders ?? []).map((name) => name.toLowerCase());
     const custom = declared.filter((name, i) => !SENSITIVE_HEADERS.includes(name) && declared.indexOf(name) === i);
     this.sensitiveHeaders = [...SENSITIVE_HEADERS, ...custom];
-    // Only worth taking over from the platform when the spec puts its
-    // credential on a header fetch has never heard of. A browser is excluded:
-    // there, `redirect: "manual"` yields an opaque response with no Location
-    // to read, and a cross-origin hop carrying a non-safelisted header needs
-    // the target's CORS consent anyway.
-    this.manualRedirects = custom.length > 0 && (globalThis as { document?: unknown }).document === undefined;
+    // Walked here, outside a browser, so the redirect limit and its typed
+    // error match the other SDKs and a spec's own credential header is
+    // dropped on a cross-origin hop. A browser page or a web or service
+    // worker is excluded: there, `redirect: "manual"` yields an opaque
+    // response with no Location to read, so the platform follows redirects
+    // with its own limit.
+    const scope = globalThis as { document?: unknown; importScripts?: unknown };
+    this.manualRedirects = scope.document === undefined && typeof scope.importScripts !== "function";
   }
 
   /** The client-level value for a global parameter. */
@@ -819,6 +1011,8 @@ export class HttpCore {
   }
 
   async request<T, E>(req: CoreRequest): Promise<ApiResult<T, E>> {
+    // Everything after this point, validation included, sees the wire form.
+    req = this.toWire(req);
     const policy: RetryPolicy = { ...this.config.retry, ...req.retry };
     const maxRetries = req.options?.maxRetries ?? policy.maxRetries ?? this.config.maxRetries;
     const timeoutMs = req.options?.timeoutMs ?? this.config.timeoutMs;
@@ -833,12 +1027,20 @@ export class HttpCore {
 
     // One key per logical call, reused on every retry — that's the point
     // of idempotency keys.
-    const autoIdempotencyKey =
-      req.idempotencyKey !== undefined &&
-      req.headers?.[req.idempotencyKey] === undefined &&
-      req.options?.headers?.[req.idempotencyKey] === undefined
-        ? crypto.randomUUID()
-        : undefined;
+    // The caller's own key, matched as send() merges headers: whatever its
+    // case, and the request options' over the operation's.
+    const header = req.idempotencyKey?.toLowerCase();
+    const callerKey = header === undefined ? undefined : [req.options?.headers, req.headers]
+      .flatMap((source) => Object.entries(source ?? {}))
+      .find(([name, value]) => value !== undefined && name.toLowerCase() === header)?.[1];
+    const autoIdempotencyKey = header !== undefined && callerKey === undefined ? crypto.randomUUID() : undefined;
+    // What a failure records: whether sending again is safe, and the key the
+    // call carried.
+    const idempotent = req.idempotent === true || req.method === "GET" || req.method === "HEAD";
+    const callKey = callerKey ?? autoIdempotencyKey;
+    // A 401 resend does not spend the retry budget, but it was sent.
+    let credentialsRefreshed = false;
+    const annotate = <F>(error: F, attempt: number): F => annotateFailure(error, attempt + 1 + (credentialsRefreshed ? 1 : 0), idempotent, req.idempotencyKey, callKey);
 
     const tables = this.config.validate && req.schemaKey && this.config.loadSchemas
       ? await (this.schemaTables ??= this.config.loadSchemas())
@@ -865,7 +1067,6 @@ export class HttpCore {
     }
 
     let lastError: unknown;
-    let credentialsRefreshed = false;
     // With an automatic Idempotency-Key, a retry that the API refuses as a
     // duplicate still in progress (409/429) is about our own first attempt.
     // Report that original failure instead, with its request id.
@@ -879,7 +1080,8 @@ export class HttpCore {
           statusFamily(response.status) ??
           req.errors?.[String(Math.floor(response.status / 100)) + "XX"] ??
           req.errors?.["default"];
-      return (Ctor ? new Ctor(body, responseMeta) : new UnexpectedApiError(response.status, body, responseMeta)) as unknown as E;
+      const decoded = this.fromWire(body, errorCodec(req, response.status));
+      return (Ctor ? new Ctor(decoded, responseMeta) : new UnexpectedApiError(response.status, decoded, responseMeta)) as unknown as E;
     };
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       let response: Response;
@@ -900,6 +1102,13 @@ export class HttpCore {
           await this.config.onError?.(error, { method: req.method, path: req.path });
           return { ok: false, error };
         }
+        if (cause instanceof TooManyRedirectsError) {
+          // Not a network failure: a retry would walk the same chain.
+          this.config.debug?.({ method: req.method, path: req.path, durationMs: Date.now() - attemptStarted, attempt: attempt + 1, error: cause.message });
+          const error = annotate(cause, attempt) as unknown as E;
+          await this.config.onError?.(error, { method: req.method, path: req.path });
+          return { ok: false, error };
+        }
         lastError = cause;
         this.config.debug?.({
           method: req.method,
@@ -908,17 +1117,17 @@ export class HttpCore {
           attempt: attempt + 1,
           error: (cause instanceof Error ? cause.message : String(cause)).replace(URL_IN_TEXT, redactUrl),
         });
-        if (attempt < maxRetries && retryAllowed && !req.options?.signal?.aborted) {
+        if (attempt < maxRetries && retryAllowed && !req.options?.signal?.aborted && !failsAgain(cause)) {
           if (autoIdempotencyKey) original = { error: new TransportError(transportFailureMessage(req.method, this.config.baseUrl.replace(/\/+$/, "") + req.path, cause), cause, undefined, transportFailure(cause)) as unknown as E };
           await sleep(backoff(attempt, policy));
           continue;
         }
-        const error = new TransportError(
+        const error = annotate(new TransportError(
           transportFailureMessage(req.method, this.config.baseUrl.replace(/\/+$/, "") + req.path, cause),
           cause,
           undefined,
           transportFailure(cause, req.options?.signal),
-        ) as unknown as E;
+        ), attempt) as unknown as E;
         await this.config.onError?.(error, { method: req.method, path: req.path });
         return { ok: false, error };
       }
@@ -978,7 +1187,7 @@ export class HttpCore {
             }
           }
         }
-        return { ok: true, data, response: responseMeta };
+        return { ok: true, data: this.fromWire(data, req.codec?.response) as T, response: responseMeta };
       }
 
       // 429 is safe to retry regardless of idempotency; other retryable
@@ -994,6 +1203,7 @@ export class HttpCore {
       if (original && (response.status === 409 || response.status === 429)) {
         void response.body?.cancel().catch(() => {});
         emitResponseDebug(response);
+        annotate(original.error, attempt);
         await this.config.onError?.(original.error, { method: req.method, path: req.path });
         return { ok: false, error: original.error, ...(original.response ? { response: original.response } : {}) };
       }
@@ -1035,7 +1245,7 @@ export class HttpCore {
       req.options?.onResponse?.(responseMeta);
       // A rate limit is its own error whatever the status: a 403 that means
       // "wait" must not read as "your credential lacks access".
-      const error = errorFor(response, body, responseMeta, limit);
+      const error = annotate(errorFor(response, body, responseMeta, limit), attempt);
       await this.config.onError?.(error, { method: req.method, path: req.path });
       return { ok: false, error, response: responseMeta };
     }
@@ -1057,6 +1267,28 @@ export class HttpCore {
       markRejected(value as RefreshableAuth);
     }
     return refreshable;
+  }
+
+  /** The request with its body and query values in the API's JSON form. */
+  private toWire(req: CoreRequest): CoreRequest {
+    const codecs = this.config.codecs;
+    if (!codecs || !req.codec) return req;
+    const { body, query } = req.codec;
+    let next = req;
+    if (body !== undefined && req.body !== undefined) next = { ...next, body: encode(req.body, body, codecs) };
+    if (query && req.query) {
+      const encoded: Record<string, unknown> = { ...req.query };
+      for (const [name, codec] of Object.entries(query)) {
+        if (encoded[name] !== undefined) encoded[name] = encode(encoded[name], codec, codecs);
+      }
+      next = { ...next, query: encoded };
+    }
+    return next;
+  }
+
+  /** A response value in the SDK's form; unchanged without codecs. */
+  fromWire(value: unknown, codec: Codec | undefined): unknown {
+    return this.config.codecs && codec !== undefined ? decode(value, codec, this.config.codecs) : value;
   }
 
   /** SDK-facing call: resolve to the payload or throw its typed error, with
@@ -1128,9 +1360,10 @@ export class HttpCore {
    * heard of X-Whatever-Key, and an operation that returns a file commonly
    * redirects to object storage.
    *
-   * Only reached when the spec declares such a header (see the constructor);
-   * every other client stays on the platform's own redirect handling. One
-   * chain is one attempt: retries, the per-attempt timeout, the caller's
+   * Walking it here also gives every SDK the same limit, ten redirects,
+   * and a typed TooManyRedirectsError. Not reached in a browser or worker
+   * (see the constructor), where the platform follows redirects. One chain
+   * is one attempt: retries, the per-attempt timeout, the caller's
    * signal, and the onRequest/onResponse hooks all sit outside it and see
    * the chain as the single exchange it replaces.
    */
@@ -1154,7 +1387,10 @@ export class HttpCore {
       }
       const location = response.headers.get("location");
       if (!REDIRECT_STATUSES.has(response.status) || location === null) return response;
-      if (hop >= MAX_REDIRECTS) throw new TransportError("Too many redirects (" + (hop + 1) + ")");
+      if (hop + 1 >= MAX_REDIRECTS) {
+        await response.body?.cancel();
+        throw new TooManyRedirectsError(method, hop + 1, url);
+      }
       await response.body?.cancel();
 
       const target = new URL(location, url);
@@ -1265,6 +1501,27 @@ export function withoutEnvironmentCredentials<T>(build: () => T): T {
 /** False inside withoutEnvironmentCredentials. */
 export function readsEnvironmentCredentials(): boolean {
   return environmentCredentials;
+}
+
+let wireNames = false;
+
+/** Runs `build` so the client it makes takes and returns the API's JSON as
+ * the spec spells it (wire names, dates as strings), for the generated MCP
+ * server, whose tool arguments and results follow the spec. Internal: the
+ * package root does not export it. */
+export function withWireNames<T>(build: () => T): T {
+  const previous = wireNames;
+  wireNames = true;
+  try {
+    return build();
+  } finally {
+    wireNames = previous;
+  }
+}
+
+/** True inside withWireNames. */
+export function usesWireNames(): boolean {
+  return wireNames;
 }
 
 /** Wrap a bearer credential (static or callback) as an Authorization value. */

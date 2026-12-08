@@ -29,7 +29,7 @@ export type RequestId = string;
 
 /** Request-level metadata present at the top level of every JSON response. */
 export interface ResponseMetadata {
-  request_id: RequestId;
+  requestId: RequestId;
 }
 
 /** Identifies a cursor-paginated collection. */
@@ -99,12 +99,12 @@ export interface GenerateRequest {
    * npm package or Python distribution override. Valid only for the TypeScript and Python SDK
    * targets.
    */
-  package_name?: string;
+  packageName?: string;
   /**
    * Go module path override for the generated artifact's own module. Valid only for the Go SDK and
    * CLI Targets. Projects derive this from the Go destination repository by default.
    */
-  module_path?: string;
+  modulePath?: string;
   config?: Config;
 }
 
@@ -130,25 +130,25 @@ export interface GenerationWarning {
 
 export interface GenerationCoverage {
   /** Operations in the package. */
-  generated_count: number;
+  generatedCount: number;
   /** Operations left out of the package. */
-  omitted_count: number;
+  omittedCount: number;
   /** Operations in the Spec. */
-  total_count: number;
+  totalCount: number;
   /** METHOD/path identities of operations omitted from the package. */
-  omitted_operations: string[];
+  omittedOperations: string[];
   /** Present when a plan or anonymous limit omitted operations. */
   reason?: ("anonymous" | "free_plan") | (string & {});
   /**
    * Sign-up link for anonymous capped runs.
    * Format: uri
    */
-  signup_url?: string;
+  signupUrl?: string;
   /**
    * Upgrade link for capped signed-in runs.
    * Format: uri
    */
-  upgrade_url?: string;
+  upgradeUrl?: string;
 }
 
 /**
@@ -163,7 +163,7 @@ export interface FileModel {
   object: "file" | (string & {});
   /** Path within the Spec Revision, Generation package, or Target package. */
   path: string;
-  size_bytes: number;
+  sizeBytes: number;
   /** Digest of the complete file. */
   sha256: string;
   /** utf8: content is text. base64: content is base64-encoded binary bytes. */
@@ -174,7 +174,7 @@ export interface FileModel {
    * When Typeship first issued this file ID.
    * Format: date-time
    */
-  created_at: string;
+  createdAt: Date;
 }
 
 export type FileResponse = FileModel & {
@@ -186,15 +186,15 @@ export type FileResponse = FileModel & {
   /** Byte offset of this chunk in the file. */
   offset: number;
   /** Pass as cursor to read the next chunk; null at the end of the file. */
-  next_cursor: string | null;
+  nextCursor: string | null;
 } & ResponseMetadata;
 
 export interface FileList {
   object: ListObject;
   data: FileModel[];
-  has_more: boolean;
-  next_cursor: string | null;
-  request_id: RequestId;
+  hasMore: boolean;
+  nextCursor: string | null;
+  requestId: RequestId;
 }
 
 export type SpecRevisionFile = FileModel & {
@@ -208,9 +208,9 @@ export type SpecRevisionFile = FileModel & {
 export interface SpecRevisionFileList {
   object: ListObject;
   data: SpecRevisionFile[];
-  has_more: boolean;
-  next_cursor: string | null;
-  request_id: RequestId;
+  hasMore: boolean;
+  nextCursor: string | null;
+  requestId: RequestId;
 }
 
 export interface GenerationResult {
@@ -229,9 +229,9 @@ export interface GenerationResult {
     | {
         url: string;
         /** Format: date-time */
-        expires_at: string;
+        expiresAt: Date;
       };
-  request_id: RequestId;
+  requestId: RequestId;
 }
 
 /**
@@ -244,11 +244,11 @@ export interface GenerationDownload {
   /** Format: uri */
   url: string;
   /** Format: date-time */
-  expires_at: string;
+  expiresAt: Date;
   /** SHA-256 of the downloaded ZIP bytes. */
   sha256: string;
-  size_bytes: number;
-  file_count: number;
+  sizeBytes: number;
+  fileCount: number;
 }
 
 export interface UrlSpecSourceSettings {
@@ -258,7 +258,7 @@ export interface UrlSpecSourceSettings {
    */
   url: string;
   /** Whether Typeship has stored write-only request headers for this URL. */
-  headers_configured: boolean;
+  headersConfigured: boolean;
 }
 
 export interface UrlSpecSource {
@@ -366,9 +366,9 @@ export interface DiagnosticLocation {
    */
   suppressed: boolean;
   /** Source file path from the Spec Revision when the finding maps to a captured file. */
-  file_path?: string;
+  filePath?: string;
   /** The captured source file, present with file_path. Read it with getFile. */
-  file_id?: FileId;
+  fileId?: FileId;
   /** JSON Pointer for OpenAPI, or schema coordinate for GraphQL. */
   path: string;
   /** Human-readable operation coordinate when the location belongs to an operation. */
@@ -422,7 +422,7 @@ export interface Diagnostic {
   /** Public surfaces affected by the root cause. */
   surfaces: Array<("api" | "sdk" | "cli" | "mcp") | (string & {})>;
   /** Whether remediation requires intent that the Spec cannot prove. */
-  owner_decision_required: boolean;
+  ownerDecisionRequired: boolean;
   /**
    * The affected coordinates, kept under one grouped Diagnostic. With a filter, only the matching
    * locations.
@@ -433,7 +433,7 @@ export interface Diagnostic {
    * Grounded instructions an agent can use to edit the source. The brief preserves existing
    * behavior and requires owner input when the contract cannot prove the missing product decision.
    */
-  authoring_brief: string;
+  authoringBrief: string;
 }
 
 /**
@@ -447,22 +447,22 @@ export interface DiagnosticSummary {
    */
   status: ("passed" | "failed") | (string & {});
   /** Diagnostics reporting invalid behavior. */
-  error_count: number;
+  errorCount: number;
   /** Diagnostics reporting material risk. */
-  warning_count: number;
+  warningCount: number;
   /** Diagnostics suggesting an improvement. */
-  suggestion_count: number;
+  suggestionCount: number;
   /** Diagnostics that fail the Spec's Diagnostic policy. */
-  blocking_count: number;
+  blockingCount: number;
   /**
    * The previous revision of this Spec that introduced Diagnostics are compared with, or null for
    * the first revision.
    */
-  baseline_spec_revision_id: SpecRevisionId | null;
+  baselineSpecRevisionId: SpecRevisionId | null;
 }
 
 export interface DiagnosticSuppression {
-  rule_id: string;
+  ruleId: string;
   /** Exact schema coordinate. Omit only to suppress every occurrence of the rule. */
   path?: string;
   /** The reviewed product decision behind this exception. */
@@ -478,12 +478,12 @@ export interface DiagnosticPolicy {
    * Severity threshold that fails the API change review check.
    * Default: "error"
    */
-  fail_on: "never" | "error" | "warning";
+  failOn: "never" | "error" | "warning";
   /**
    * Enforce only occurrences introduced by the proposed source change.
    * Default: true
    */
-  only_new: boolean;
+  onlyNew: boolean;
   /** Default: [] */
   suppressions: DiagnosticSuppression[];
 }
@@ -504,14 +504,14 @@ export interface RepositoryDeliverySettingsInput {
   identifier: RepositoryIdentifier;
   directory?: string | null;
   /** npm or Python registry identity where applicable. */
-  package_name?: string | null;
+  packageName?: string | null;
   /** Go module identity for the Go SDK or CLI Target where applicable. */
-  module_path?: string | null;
+  modulePath?: string | null;
   /**
    * Commit repository-owned registry automation and report publication after the Draft merges.
    * Default: false
    */
-  publish_on_merge?: boolean;
+  publishOnMerge?: boolean;
 }
 
 export interface RepositoryDeliveryInput {
@@ -526,13 +526,13 @@ export interface HostedMcpDeliveryInput {
 export type DeliveryInput = RepositoryDeliveryInput | HostedMcpDeliveryInput;
 
 export interface RepositoryDeliveryCreateRequest {
-  target_id: TargetId;
+  targetId: TargetId;
   type: "repository";
   repository: RepositoryDeliverySettingsInput;
 }
 
 export interface HostedMcpDeliveryCreateRequest {
-  target_id: TargetId;
+  targetId: TargetId;
   type: "hosted_mcp";
 }
 
@@ -550,16 +550,16 @@ export interface DeletedDelivery {
   id: DeliveryId;
   object: "delivery" | (string & {});
   deleted: true;
-  request_id: RequestId;
+  requestId: RequestId;
 }
 
 export interface RepositoryDeliverySettings {
   provider: RepositoryProvider | (string & {});
   identifier: RepositoryIdentifier;
   directory: string | null;
-  package_name: string | null;
-  module_path: string | null;
-  publish_on_merge: boolean;
+  packageName: string | null;
+  modulePath: string | null;
+  publishOnMerge: boolean;
 }
 
 export interface HostedMcpDeliverySettings {
@@ -573,7 +573,7 @@ export interface HostedMcpDeliverySettings {
 export interface RepositoryDelivery {
   id: DeliveryId;
   object: "delivery" | (string & {});
-  target_id: TargetId;
+  targetId: TargetId;
   type: "repository";
   /**
    * active: the repository accepts generated changes. action_required: inspect issues for the
@@ -583,16 +583,16 @@ export interface RepositoryDelivery {
   repository: RepositoryDeliverySettings;
   issues: RepositoryDeliveryIssue[];
   /** Repository check names Typeship expects before accepting a Draft. */
-  required_checks: string[];
+  requiredChecks: string[];
   /**
    * Last observed repository event relevant to this Delivery, if available. A failed event adds an
    * actionable issue.
    */
-  last_event: RepositoryDeliveryEvent | null;
+  lastEvent: RepositoryDeliveryEvent | null;
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
   /** Format: date-time */
-  updated_at: string;
+  updatedAt: Date;
 }
 
 export interface RepositoryDeliveryIssue {
@@ -613,24 +613,24 @@ export interface RepositoryDeliveryEvent {
   /** superseded: a newer event for the same repository replaced this one before it finished. */
   status: ("queued" | "running" | "completed" | "failed" | "superseded") | (string & {});
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
 }
 
 export interface HostedMcpDelivery {
   id: DeliveryId;
   object: "delivery" | (string & {});
-  target_id: TargetId;
+  targetId: TargetId;
   type: "hosted_mcp";
   /**
    * active: the endpoint serves the Target's latest accepted package. disabled: the Target is
    * disabled and the endpoint is paused.
    */
   status: ("active" | "disabled") | (string & {});
-  hosted_mcp: HostedMcpDeliverySettings;
+  hostedMcp: HostedMcpDeliverySettings;
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
   /** Format: date-time */
-  updated_at: string;
+  updatedAt: Date;
 }
 
 export type Delivery = RepositoryDelivery | HostedMcpDelivery | UnknownVariant<"type">;
@@ -642,19 +642,19 @@ export type Delivery = RepositoryDelivery | HostedMcpDelivery | UnknownVariant<"
 export interface DeliveryResponse {
   id: DeliveryId;
   object: "delivery" | (string & {});
-  target_id: TargetId;
+  targetId: TargetId;
   type: ("repository" | "hosted_mcp") | (string & {});
   status: ("active" | "action_required" | "disabled") | (string & {});
   repository?: RepositoryDeliverySettings;
   issues?: RepositoryDeliveryIssue[];
-  required_checks?: string[];
-  last_event?: RepositoryDeliveryEvent | null;
-  hosted_mcp?: HostedMcpDeliverySettings;
+  requiredChecks?: string[];
+  lastEvent?: RepositoryDeliveryEvent | null;
+  hostedMcp?: HostedMcpDeliverySettings;
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
   /** Format: date-time */
-  updated_at: string;
-  request_id: RequestId;
+  updatedAt: Date;
+  requestId: RequestId;
 }
 
 /**
@@ -667,7 +667,7 @@ export interface DeliveryResponse {
 export interface TargetChecks {
   /** Default: ["build","package","public_entrypoint"] */
   generated?: Array<"build" | "package" | "public_entrypoint">;
-  repository_required?: string[];
+  repositoryRequired?: string[];
   customer?: Array<{
     name: string;
     command: string;
@@ -675,13 +675,13 @@ export interface TargetChecks {
 }
 
 export interface TargetCreateRequest {
-  project_id: ProjectId;
+  projectId: ProjectId;
   name: string;
   type: TargetType;
   /** Default: "active" */
   status?: "active" | "disabled";
   /** Default: "stable" */
-  release_channel?: "stable" | "prerelease";
+  releaseChannel?: "stable" | "prerelease";
   checks?: TargetChecks;
   /**
    * Target-specific overrides merged over Project.config. GraphQL settings are rejected here and
@@ -697,7 +697,7 @@ export interface InitialTargetFields {
   /** Default: "active" */
   status?: "active" | "disabled";
   /** Default: "stable" */
-  release_channel?: "stable" | "prerelease";
+  releaseChannel?: "stable" | "prerelease";
   checks?: TargetChecks;
   /**
    * Target-specific overrides merged over Project.config. GraphQL settings are rejected here and
@@ -710,7 +710,7 @@ export interface InitialTargetFields {
 export interface TargetUpdateRequest {
   name?: string;
   status?: "active" | "disabled";
-  release_channel?: "stable" | "prerelease";
+  releaseChannel?: "stable" | "prerelease";
   checks?: TargetChecks;
   /**
    * Replaces the complete stored override object. Send null or an empty object to resume Project
@@ -726,19 +726,19 @@ export interface TargetUpdateRequest {
 export interface Target {
   id: TargetId;
   object: "target" | (string & {});
-  project_id: ProjectId;
-  spec_id: SpecId;
+  projectId: ProjectId;
+  specId: SpecId;
   name: string;
   type: TargetType | (string & {});
   status: ("active" | "disabled") | (string & {});
-  release_channel: ("stable" | "prerelease") | (string & {});
+  releaseChannel: ("stable" | "prerelease") | (string & {});
   /**
    * Read-only version of the Target's latest release, or null before its first release. Publishing
    * status is separate; inspect the release for its results.
    */
-  version_current: string | null;
+  versionCurrent: string | null;
   /** The Target's open Draft. After a merge it names the next Draft. */
-  draft_id: DraftId;
+  draftId: DraftId;
   checks: TargetChecksResponse;
   /**
    * Target-specific overrides merged over Project.config. GraphQL settings are Spec-owned and never
@@ -748,10 +748,10 @@ export interface Target {
   /** At most one repository and one hosted MCP Delivery. */
   deliveries: Delivery[];
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
   /** Format: date-time */
-  updated_at: string;
-  request_id?: RequestId;
+  updatedAt: Date;
+  requestId?: RequestId;
 }
 
 export type TargetResponse = Target & ResponseMetadata;
@@ -759,66 +759,66 @@ export type TargetResponse = Target & ResponseMetadata;
 export interface DeliveryList {
   object: ListObject;
   data: Delivery[];
-  has_more: boolean;
-  next_cursor: string | null;
-  request_id: RequestId;
+  hasMore: boolean;
+  nextCursor: string | null;
+  requestId: RequestId;
 }
 
 export interface DraftList {
   object: ListObject;
   data: Draft[];
-  has_more: boolean;
-  next_cursor: string | null;
-  request_id: RequestId;
+  hasMore: boolean;
+  nextCursor: string | null;
+  requestId: RequestId;
 }
 
 export interface TargetList {
   object: ListObject;
   data: Target[];
-  has_more: boolean;
-  next_cursor: string | null;
-  request_id: RequestId;
+  hasMore: boolean;
+  nextCursor: string | null;
+  requestId: RequestId;
 }
 
 export interface Release {
   id: ReleaseId;
   object: "release" | (string & {});
-  target_id: TargetId;
+  targetId: TargetId;
   /** Null only for a verified release imported during package adoption. */
-  generation_id: GenerationId | null;
+  generationId: GenerationId | null;
   origin: ("typeship" | "imported") | (string & {});
   /** Immutable package version released from this Target. */
   version: string;
   /** The Target's release_channel when this version was released. */
-  release_channel: ("stable" | "prerelease") | (string & {});
+  releaseChannel: ("stable" | "prerelease") | (string & {});
   repository: RepositoryReferenceResponse | null;
-  spec_revision_id: SpecRevisionId | null;
+  specRevisionId: SpecRevisionId | null;
   /**
    * Git commit containing the accepted package. Compare it with the Delivery repository history or
    * checked-out commit.
    */
-  commit_sha: GitSha;
+  commitSha: GitSha;
   checks: PackageCheck[];
   approvals: CompatibilityApproval[];
   /**
    * For an adopted Release, compare the tag and registry URL with the published package and its
    * artifact digest. Null for a Release created by Typeship.
    */
-  import_provenance: {
+  importProvenance: {
     /** Git tag to compare with the repository release, if available. */
     tag: string | null;
     /**
      * Published package page to inspect, if available.
      * Format: uri
      */
-    registry_url: string | null;
+    registryUrl: string | null;
     /** Published artifact digest to compare with registry metadata, if available. */
-    artifact_digest: string | null;
+    artifactDigest: string | null;
     /**
      * When Typeship recorded the adopted package.
      * Format: date-time
      */
-    imported_at: string | null;
+    importedAt: Date | null;
   }
     | null;
   /**
@@ -827,14 +827,14 @@ export interface Release {
    */
   publications: Publication[];
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
   /**
    * When a Publication of this release last changed. The version, commit, and checks never change
    * after the release is created.
    * Format: date-time
    */
-  updated_at: string;
-  request_id?: RequestId;
+  updatedAt: Date;
+  requestId?: RequestId;
 }
 
 export type ReleaseResponse = Release & ResponseMetadata;
@@ -842,9 +842,9 @@ export type ReleaseResponse = Release & ResponseMetadata;
 export interface ReleaseList {
   object: ListObject;
   data: Release[];
-  has_more: boolean;
-  next_cursor: string | null;
-  request_id: RequestId;
+  hasMore: boolean;
+  nextCursor: string | null;
+  requestId: RequestId;
 }
 
 /** One destination's publishing progress for its Release. It has no ID; read it on the Release. */
@@ -863,22 +863,22 @@ export interface Publication {
   status: ("queued" | "running" | "completed" | "failed") | (string & {});
   attempt: number;
   /** Format: uri */
-  run_url: string | null;
+  runUrl: string | null;
   /** Format: uri */
-  registry_url: string | null;
-  artifact_digest: string | null;
+  registryUrl: string | null;
+  artifactDigest: string | null;
   /** Recorded failures. Empty when this resource has no recorded failure. */
   errors: DomainError[];
   /** Format: date-time */
-  started_at: string | null;
+  startedAt: Date | null;
   /** Format: date-time */
-  finished_at: string | null;
+  finishedAt: Date | null;
   /** Milliseconds from started_at to finished_at; null until the attempt finishes. */
-  runtime_ms: number | null;
+  runtimeMs: number | null;
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
   /** Format: date-time */
-  updated_at: string;
+  updatedAt: Date;
 }
 
 /**
@@ -914,11 +914,11 @@ export type DraftActionReason = (typeof DraftActionReason)[keyof typeof DraftAct
 /** The approval inputs for a default-branch history rewrite. */
 export interface DraftHistoryRecovery {
   /** Rewritten default-branch commit. Send it as expected_default_sha. */
-  default_sha: GitSha;
+  defaultSha: GitSha;
   /** Draft commit Typeship last observed. Send it as expected_head_sha. */
-  head_sha: GitSha | null;
+  headSha: GitSha | null;
   /** Existing Draft branch that stays available after recovery opens a new Draft. */
-  preserved_branch: string | null;
+  preservedBranch: string | null;
 }
 
 /** Comparison of the Draft's head_sha with the latest release. */
@@ -940,32 +940,32 @@ export interface DraftCompatibility {
 export interface Draft {
   id: DraftId;
   object: "draft" | (string & {});
-  target_id: TargetId;
-  project_id: ProjectId;
+  targetId: TargetId;
+  projectId: ProjectId;
   status: DraftStatus | (string & {});
   /** Present and required when status is action_required; absent otherwise. */
   reason?: DraftActionReason | (string & {});
   /** Next version for this Draft, or null before a version is selected. */
-  version_next: string | null;
+  versionNext: string | null;
   /** Where version_next was selected; null once the Draft merged. */
-  version_source: ("automatic" | "console" | "api" | "github" | null) | (string & {}) | null;
+  versionSource: ("automatic" | "console" | "api" | "github" | null) | (string & {}) | null;
   /** Null until the Draft has a generated change, and on a merged Draft. */
   compatibility: DraftCompatibility | null;
   /**
    * Latest release version that version_next is compared with. Null before the first release, until
    * the Draft has a generated change, and on a merged Draft.
    */
-  version_previous: string | null;
+  versionPrevious: string | null;
   /**
    * Minimum assessed version bump. Approval never waives an insufficient bump. Null when no bump
    * has been determined, and on a merged Draft.
    */
-  version_bump_required: ("major" | "minor" | "patch" | null) | (string & {}) | null;
+  versionBumpRequired: ("major" | "minor" | "patch" | null) | (string & {}) | null;
   /**
    * Whether version_next satisfies the assessed change. Null when no verdict is available, and on a
    * merged Draft.
    */
-  version_correct: boolean | null;
+  versionCorrect: boolean | null;
   /**
    * What blocks the Draft, one entry per finding, each with a code and suggested_action. Empty
    * unless status is action_required.
@@ -977,49 +977,49 @@ export interface Draft {
      * getDraft.
      */
     changelog?: string | null;
-    breaking_count: number | null;
+    breakingCount: number | null;
   }
     | null;
   /**
    * Draft commit that compatibility, version, checks, and conflicts describe. Send it as
    * expected_head_sha when resolving or discarding.
    */
-  head_sha: GitSha | null;
+  headSha: GitSha | null;
   /** The Draft pull request in the destination repository, or null before one is opened. */
-  pull_request: {
+  pullRequest: {
     /** Format: uri */
     url: string;
     number: number;
   } | null;
   /** Generation whose package this Draft contains. */
-  generation_id: GenerationId | null;
+  generationId: GenerationId | null;
   /**
    * Release this Draft created when it merged; null while open, or when a merge changed only tests
    * or checks.
    */
-  release_id: ReleaseId | null;
+  releaseId: ReleaseId | null;
   /**
    * When the Draft opened.
    * Format: date-time
    */
-  created_at: string;
+  createdAt: Date;
   /** Format: date-time */
-  updated_at: string;
+  updatedAt: Date;
   /** Conflicts in the current merge stage; 0 when the Draft has none. */
-  conflict_count: number;
+  conflictCount: number;
   /** Conflicts with a saved decision for head_sha. Typeship continues once it equals conflict_count. */
-  conflict_decided_count: number;
+  conflictDecidedCount: number;
   /**
    * Files where the Draft differs from the last accepted package; null until the Draft is
    * integrated.
    */
-  customized_file_count: number | null;
+  customizedFileCount: number | null;
   /**
    * Present only with include=history_recovery on getDraft. Null unless status is action_required
    * and reason is history_rewritten.
    */
-  history_recovery?: DraftHistoryRecovery | null;
-  request_id?: RequestId;
+  historyRecovery?: DraftHistoryRecovery | null;
+  requestId?: RequestId;
   checks: PackageCheck[];
 }
 
@@ -1027,7 +1027,7 @@ export type DraftResponse = Draft & ResponseMetadata;
 
 export interface DraftUpdateRequest {
   /** Exact SemVer, or null to return to automatic selection. */
-  version_next: string | null;
+  versionNext: string | null;
 }
 
 export interface PackageCheck {
@@ -1040,11 +1040,11 @@ export interface PackageCheck {
    */
   status: ("queued" | "passed" | "failed" | "not_assessed") | (string & {});
   reason: string;
-  commit_sha: GitSha;
+  commitSha: GitSha;
   /** Format: uri */
   url: string | null;
   /** Format: date-time */
-  observed_at: string | null;
+  observedAt: Date | null;
 }
 
 export interface CompatibilityApproval {
@@ -1054,10 +1054,10 @@ export interface CompatibilityApproval {
    */
   source: ("source_pull_request" | "draft_pull_request") | (string & {});
   reason: string;
-  approved_by: string;
-  approved_sha: GitSha;
+  approvedBy: string;
+  approvedSha: GitSha;
   /** Format: date-time */
-  approved_at: string;
+  approvedAt: Date;
 }
 
 export interface TargetAdoption {
@@ -1073,24 +1073,24 @@ export interface SpecFields {
   patches?: SpecPatch[];
   /** GraphQL-only endpoint, auth, environment, title, and scalar settings. */
   graphql?: GraphqlSettings | null;
-  diagnostic_policy?: DiagnosticPolicy;
+  diagnosticPolicy?: DiagnosticPolicy;
 }
 
 export interface Spec {
   id: SpecId;
   object: "spec" | (string & {});
-  project_id: ProjectId;
+  projectId: ProjectId;
   source: SpecSource;
   format: ("openapi" | "graphql" | null) | (string & {}) | null;
   patches: SpecPatchResponse[];
   graphql: GraphqlSettingsResponse | null;
-  diagnostic_policy: DiagnosticPolicyResponse;
-  revision_latest_id: SpecRevisionId | null;
+  diagnosticPolicy: DiagnosticPolicyResponse;
+  revisionLatestId: SpecRevisionId | null;
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
   /** Format: date-time */
-  updated_at: string;
-  request_id: RequestId;
+  updatedAt: Date;
+  requestId: RequestId;
 }
 
 /**
@@ -1105,7 +1105,7 @@ export interface SpecUpdateRequest {
   /** Replace all GraphQL settings. Null or an empty object clears them. */
   graphql?: GraphqlSettings | null;
   /** Replace the complete policy and suppression list. Null and an empty object are invalid. */
-  diagnostic_policy?: DiagnosticPolicy;
+  diagnosticPolicy?: DiagnosticPolicy;
 }
 
 /**
@@ -1116,25 +1116,25 @@ export interface Project {
   id: ProjectId;
   object: "project" | (string & {});
   name: string;
-  spec_id: SpecId;
+  specId: SpecId;
   /**
    * Regenerate when the Spec or saved configuration changes. Enabled by default for new Projects.
    * Set false to generate only when requested.
    */
-  auto_generate: boolean;
+  autoGenerate: boolean;
   /**
    * Shared defaults inherited by every Target. A Target's config overrides these defaults; GraphQL
    * settings remain Spec-owned.
    */
   config: ProjectConfigResponse | null;
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
   /**
    * When the project configuration last changed.
    * Format: date-time
    */
-  updated_at: string;
-  request_id?: RequestId;
+  updatedAt: Date;
+  requestId?: RequestId;
 }
 
 export type ProjectResponse = Project & ResponseMetadata;
@@ -1152,14 +1152,14 @@ export interface CreateProjectRequest {
    * changes.
    * Default: true
    */
-  auto_generate?: boolean;
+  autoGenerate?: boolean;
   /** Shared defaults inherited by every Target. GraphQL settings belong in spec.graphql. */
   config?: ProjectConfig | null;
 }
 
 export interface UpdateProjectRequest {
   name?: string;
-  auto_generate?: boolean;
+  autoGenerate?: boolean;
   /** Replaces the Project's shared Target defaults. Send null to clear them. */
   config?: ProjectConfig | null;
 }
@@ -1176,10 +1176,10 @@ export interface Organization {
   name: string;
   plan: ("free" | "pro" | "enterprise") | (string & {});
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
   /** Format: date-time */
-  updated_at: string;
-  request_id: RequestId;
+  updatedAt: Date;
+  requestId: RequestId;
 }
 
 /**
@@ -1196,22 +1196,22 @@ export interface OAuthServer {
    * Exact metadata URL when it cannot be derived from the issuer.
    * Format: uri
    */
-  discovery_url?: string | null;
+  discoveryUrl?: string | null;
   /**
    * Authorization endpoint override.
    * Format: uri
    */
-  authorization_url?: string | null;
+  authorizationUrl?: string | null;
   /**
    * Token endpoint override.
    * Format: uri
    */
-  token_url?: string | null;
+  tokenUrl?: string | null;
   /**
    * Device-authorization endpoint override.
    * Format: uri
    */
-  device_authorization_url?: string | null;
+  deviceAuthorizationUrl?: string | null;
   /** Default scopes requested during login. */
   scopes?: string[] | null;
   /** Default audience included in authorization and token requests. */
@@ -1230,18 +1230,18 @@ export interface OAuthServer {
  */
 export interface OAuthApplication {
   /** OAuth client identifier. */
-  client_id: string;
+  clientId: string;
   /** Interactive login method. Browser login uses Authorization Code with PKCE. */
-  login_method?: "browser" | "device" | null;
+  loginMethod?: "browser" | "device" | null;
   /** How a runtime-supplied client secret is sent for machine grants. */
-  client_auth_method?: "post" | "basic" | null;
+  clientAuthMethod?: "post" | "basic" | null;
   /**
    * Loopback callback URL for browser login.
    * Format: uri
    */
-  redirect_uri?: string | null;
+  redirectUri?: string | null;
   /** Provider parameter used to request an organization during browser login. */
-  organization_parameter?: "organization" | "organization_id" | null;
+  organizationParameter?: "organization" | "organization_id" | null;
 }
 
 /**
@@ -1254,24 +1254,24 @@ export type IdentityVerification = {
   /** resource.method of a safe identity read with no required arguments. */
   operation?: string | null;
   /** JSON Pointer to the stable caller ID in the identity response. */
-  subject_field?: string | null;
+  subjectField?: string | null;
   /** JSON Pointer to the customer account ID. */
-  account_field?: string | null;
+  accountField?: string | null;
   /** JSON Pointer to the customer organization ID. */
-  organization_field?: string | null;
+  organizationField?: string | null;
 } & ({
-  subject_field: string;
+  subjectField: string;
 }
   | {
-      account_field: string;
+      accountField: string;
     }
   | {
-      organization_field: string;
+      organizationField: string;
     });
 
 /** OAuth application and request-value overrides for one named API environment. */
 export interface AuthenticationEnvironment {
-  oauth_application?: string | null;
+  oauthApplication?: string | null;
   scopes?: string[] | null;
   audience?: string | null;
   /** Format: uri */
@@ -1284,18 +1284,18 @@ export interface AuthenticationEnvironment {
  * one run. Runtime credentials and client secrets are never accepted.
  */
 export interface AuthenticationConfig {
-  oauth_server?: OAuthServer | null;
+  oauthServer?: OAuthServer | null;
   /** OAuth applications keyed by a stable name. */
-  oauth_applications?: Record<string, OAuthApplication> | null;
+  oauthApplications?: Record<string, OAuthApplication> | null;
   /** Default OAuth application used by generated products. */
-  oauth_application?: string | null;
-  identity_verification?: IdentityVerification | null;
+  oauthApplication?: string | null;
+  identityVerification?: IdentityVerification | null;
   /**
    * Base URL of a custom browser-approval backend implementing the start, status, and revoke
    * contract. Used only when OAuth is not configured.
    * Format: uri
    */
-  approval_url?: string | null;
+  approvalUrl?: string | null;
   /** Authentication selections keyed by generated API environment name. */
   environments?: Record<string, AuthenticationEnvironment> | null;
   /**
@@ -1304,7 +1304,7 @@ export interface AuthenticationConfig {
    * username, password }. Wins over the scheme's x-typeship-env extension. Without either, names
    * derive from the package and scheme.
    */
-  credential_variables?: Record<string, string | BasicCredentialVariables> | null;
+  credentialVariables?: Record<string, string | BasicCredentialVariables> | null;
   /**
    * Whether a parameter carries the operation's credential, keyed by operationId, "METHOD /path",
    * or "*" for every operation, then by the parameter's wire name. true leaves the parameter out of
@@ -1312,11 +1312,11 @@ export interface AuthenticationConfig {
    * reaches the API; false keeps it. Wins over the parameter's x-typeship-credential extension and
    * the generator's inference.
    */
-  credential_parameters?: Record<string, Record<string, boolean>> | null;
+  credentialParameters?: Record<string, Record<string, boolean>> | null;
 }
 
 export interface TargetAuthenticationEnvironment {
-  oauth_application?: string | null;
+  oauthApplication?: string | null;
 }
 
 /**
@@ -1325,7 +1325,7 @@ export interface TargetAuthenticationEnvironment {
  */
 export interface TargetAuthenticationConfig {
   /** Project OAuth application to use. Omit to inherit the Project default. */
-  oauth_application?: string | null;
+  oauthApplication?: string | null;
   /** Project OAuth application selections keyed by API environment. */
   environments?: Record<string, TargetAuthenticationEnvironment> | null;
 }
@@ -1333,55 +1333,55 @@ export interface TargetAuthenticationConfig {
 /** How the generated CLI behaves. Part of Config. */
 export interface CliBehavior {
   /** Command users run, independent of how the CLI is distributed. */
-  command_name?: string | null;
+  commandName?: string | null;
   /**
    * Public HTTP(S) URL read by the optional changelog command in generated CLIs. Supports UTF-8
    * Markdown, plain text, and static HTML; embedded credentials are not allowed. Omit or clear to
    * disable, then regenerate.
    */
-  changelog_url?: string | null;
+  changelogUrl?: string | null;
   /**
    * Where the generated CLI's feedback command sends users. GitHub issues/new URLs get a prefilled
    * title and environment details.
    */
-  support_url?: string | null;
+  supportUrl?: string | null;
   /**
    * Fallback MCP endpoint used by the generated CLI when the Project has no Typeship-hosted MCP
    * endpoint. A hosted endpoint takes precedence over this URL.
    */
-  mcp_url?: string | null;
+  mcpUrl?: string | null;
   /**
    * Repository in owner/name format that the generated CLI's init command offers for skill
    * installation.
    */
-  skills_repo?: string | null;
+  skillsRepo?: string | null;
 }
 
 /** How the generated CLI behaves. Part of Config. */
 export interface TargetCliBehavior {
   /** Command users run, independent of how the CLI is distributed. */
-  command_name?: string | null;
+  commandName?: string | null;
   /**
    * Public HTTP(S) URL read by the optional changelog command in generated CLIs. Supports UTF-8
    * Markdown, plain text, and static HTML; embedded credentials are not allowed. Omit or clear to
    * disable, then regenerate.
    */
-  changelog_url?: string | null;
+  changelogUrl?: string | null;
   /**
    * Where the generated CLI's feedback command sends users. GitHub issues/new URLs get a prefilled
    * title and environment details.
    */
-  support_url?: string | null;
+  supportUrl?: string | null;
   /**
    * Fallback MCP endpoint used by the generated CLI when the Project has no Typeship-hosted MCP
    * endpoint. A hosted endpoint takes precedence over this URL.
    */
-  mcp_url?: string | null;
+  mcpUrl?: string | null;
   /**
    * Repository in owner/name format that the generated CLI's init command offers for skill
    * installation.
    */
-  skills_repo?: string | null;
+  skillsRepo?: string | null;
   /**
    * Enable webhook relay sessions for this CLI Target. Requires Pro. Turning it off prevents new
    * sessions.
@@ -1392,13 +1392,13 @@ export interface TargetCliBehavior {
    * credentials, and MCP client configuration. Applies to cli Targets. Off by default; tests for
    * the generated commands are always included.
    */
-  unit_tests?: boolean;
+  unitTests?: boolean;
 }
 
 /** How generated MCP servers and the Typeship-hosted endpoint behave. Part of Config. */
 export interface McpBehavior {
   /** Stable official MCP registry name, independent of the server runtime. */
-  registry_name?: string | null;
+  registryName?: string | null;
   /**
    * Authorization for callers connecting to a generated MCP server deployed over HTTP. The hosting
    * application resolves upstream API credentials separately at runtime. This setting does not
@@ -1419,7 +1419,7 @@ export interface McpBehavior {
      * Public signing-key endpoint. Omit to discover it from the issuer.
      * Format: uri
      */
-    jwks_url?: string;
+    jwksUrl?: string;
     /** Minimum scopes required to connect to the self-hosted MCP server. */
     scopes?: string[];
   };
@@ -1428,7 +1428,7 @@ export interface McpBehavior {
    * large APIs don't flood an agent's context window. Auto considers the serialized tool schemas,
    * switching near 10k tokens or above 100 operations.
    */
-  tool_mode?: "auto" | "operations" | "meta";
+  toolMode?: "auto" | "operations" | "meta";
   /**
    * Guidance appended to the MCP server's instructions, which agents read once when they connect
    * (server/discover): what to call first, conventions the spec does not state, what not to do.
@@ -1441,13 +1441,13 @@ export interface McpBehavior {
    * and auth notes). For flows the spec cannot describe, such as a multi-step upload. Keys that
    * match no operation are reported as generation warnings.
    */
-  tool_descriptions?: Record<string, string>;
+  toolDescriptions?: Record<string, string>;
   /**
    * Exact name-or-ID resolver overrides keyed first by the target operationId or "METHOD /path",
    * then by its wire argument name. A resolver names one read collection operation plus 1-4 item
    * fields to match case-insensitively; false opts that argument out of strict inference.
    */
-  reference_resolvers?: Record<string, Record<string, false | ReferenceResolver>>;
+  referenceResolvers?: Record<string, Record<string, false | ReferenceResolver>>;
 }
 
 /** Generated README behavior. Part of Config. */
@@ -1457,7 +1457,7 @@ export interface ReadmeBehavior {
    * the generated package and callable with no required input beyond path placeholders. Missing or
    * unsuitable choices produce a warning and use the automatic example.
    */
-  quickstart_operation?: string | null;
+  quickstartOperation?: string | null;
 }
 
 /**
@@ -1514,11 +1514,11 @@ export interface PackageBehavior {
    * Exact LICENSE file contents. Supply this for licences the engine does not build in; MIT is
    * built in when copyright is also set.
    */
-  license_text?: string | null;
+  licenseText?: string | null;
   /** Copyright line used in generated license files. */
   copyright?: string | null;
   /** Go identifier when the destination repository name is unsuitable. */
-  go_package_name?: string | null;
+  goPackageName?: string | null;
 }
 
 /**
@@ -1564,12 +1564,12 @@ export interface Config {
    * URL.
    * Format: uri
    */
-  docs_url?: string | null;
+  docsUrl?: string | null;
   /**
    * Exact llms.txt URL when the documentation site does not publish it at docs_url + /llms.txt.
    * Format: uri
    */
-  docs_index_url?: string | null;
+  docsIndexUrl?: string | null;
 }
 
 /**
@@ -1613,12 +1613,12 @@ export interface ProjectConfig {
    * URL.
    * Format: uri
    */
-  docs_url?: string | null;
+  docsUrl?: string | null;
   /**
    * Exact llms.txt URL when the documentation site does not publish it at docs_url + /llms.txt.
    * Format: uri
    */
-  docs_index_url?: string | null;
+  docsIndexUrl?: string | null;
 }
 
 /**
@@ -1661,12 +1661,12 @@ export interface TargetConfig {
    * URL.
    * Format: uri
    */
-  docs_url?: string | null;
+  docsUrl?: string | null;
   /**
    * Exact llms.txt URL when the documentation site does not publish it at docs_url + /llms.txt.
    * Format: uri
    */
-  docs_index_url?: string | null;
+  docsIndexUrl?: string | null;
 }
 
 /** What a GraphQL schema cannot say about itself. Ignored for OpenAPI specs. */
@@ -1704,7 +1704,7 @@ export interface GraphqlSettings {
    * Header carrying the key when auth is api_key or api_key_or_bearer. Required for those modes;
    * Typeship does not invent a vendor-specific header name.
    */
-  api_key_header?: string;
+  apiKeyHeader?: string;
   /**
    * The API's name; drives the package and client names ("Acme" gives acme and AcmeClient).
    * Defaults to a name derived from the endpoint's host.
@@ -1721,14 +1721,14 @@ export interface GraphqlSettings {
    * Error when the result can also be something else. An empty array treats no result as a failure.
    * Names that are not object types in the schema produce a generation warning.
    */
-  error_types?: string[];
+  errorTypes?: string[];
   /**
    * Page size a paginated connection call sends as first when the caller passes neither first nor
    * last. Relay servers such as GitHub reject a connection query without one. Ignored for a
    * connection whose first argument has a schema default.
    * Default: 100
    */
-  page_size?: number;
+  pageSize?: number;
 }
 
 /**
@@ -1736,13 +1736,13 @@ export interface GraphqlSettings {
  * /path" keys to per-operation overrides.
  */
 export interface RetryTuning {
-  max_retries?: number;
+  maxRetries?: number;
   /** Replaces the default retryable set (408, 429, 500, 502, 503, 504). */
   statuses?: number[];
-  initial_delay_ms?: number;
-  max_delay_ms?: number;
+  initialDelayMs?: number;
+  maxDelayMs?: number;
   /** Also retry non-idempotent methods (POST/PATCH). */
-  retry_non_idempotent?: boolean;
+  retryNonIdempotent?: boolean;
   /**
    * Header the API reads an idempotency key from, such as Idempotency-Key. POST and PATCH
    * operations that do not declare an idempotency key parameter send a new UUID in this header on
@@ -1750,24 +1750,24 @@ export interface RetryTuning {
    * when the API deduplicates requests on this header; otherwise a retried write can run twice. An
    * empty string under operations turns it off for that operation.
    */
-  idempotency_header?: string;
+  idempotencyHeader?: string;
   /** Shorthand for max_retries 0. */
   disabled?: boolean;
-  operations?: Record<string, RetryTuning>;
+  operations?: { [key: string]: RetryTuning };
 }
 
 export interface PaginationRule {
   /** Default: "cursor" */
   style?: "cursor" | "cursor_from_last_id" | "page" | "offset";
   /** Response field holding the item array. */
-  items_field: string;
-  cursor_param?: string;
-  next_cursor_field?: string;
-  has_more_field?: string;
-  id_field?: string;
-  page_param?: string;
-  offset_param?: string;
-  limit_param?: string;
+  itemsField: string;
+  cursorParam?: string;
+  nextCursorField?: string;
+  hasMoreField?: string;
+  idField?: string;
+  pageParam?: string;
+  offsetParam?: string;
+  limitParam?: string;
 }
 
 /**
@@ -1793,11 +1793,11 @@ export type GenerationTrigger = (typeof GenerationTrigger)[keyof typeof Generati
 export interface Generation {
   id: GenerationId;
   object: "generation" | (string & {});
-  project_id: ProjectId;
-  spec_revision_id: SpecRevisionId | null;
+  projectId: ProjectId;
+  specRevisionId: SpecRevisionId | null;
   status: GenerationStatus | (string & {});
   trigger: GenerationTrigger | (string & {});
-  target_id: TargetId | null;
+  targetId: TargetId | null;
   type: TargetType | (string & {});
   /** Package name; null until known. */
   name: string | null;
@@ -1807,17 +1807,17 @@ export interface Generation {
   /** Operation coverage; null until generation has finished. */
   coverage: GenerationCoverage | null;
   /** Generated package files. List them with listGenerationFiles. */
-  file_count: number;
+  fileCount: number;
   errors: DomainError[];
   /**
    * Milliseconds from the start of the run until it completed or failed; null while queued or
    * running.
    */
-  runtime_ms: number | null;
+  runtimeMs: number | null;
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
   /** Format: date-time */
-  updated_at: string;
+  updatedAt: Date;
 }
 
 export type GenerationResponse = Generation & ResponseMetadata;
@@ -1828,7 +1828,7 @@ export type GenerationResponse = Generation & ResponseMetadata;
  */
 export interface GenerationBatch {
   data: Generation[];
-  request_id: RequestId;
+  requestId: RequestId;
 }
 
 export interface ApiKey {
@@ -1843,15 +1843,15 @@ export interface ApiKey {
    */
   status: ("active" | "revoked") | (string & {});
   /** Format: date-time */
-  last_used_at: string | null;
+  lastUsedAt: Date | null;
   /** Format: date-time */
-  created_at: string;
+  createdAt: Date;
   /**
    * When the key last changed, such as its revocation.
    * Format: date-time
    */
-  updated_at: string;
-  request_id?: RequestId;
+  updatedAt: Date;
+  requestId?: RequestId;
 }
 
 export type ApiKeyResponse = ApiKey & ResponseMetadata;
@@ -1874,7 +1874,7 @@ export interface RepositorySpecRevisionSource {
     /** Git ref resolved for this revision, when recorded. */
     ref?: string | null;
     /** Exact Git commit consumed, when recorded. */
-    commit_sha?: GitSha | null;
+    commitSha?: GitSha | null;
   };
 }
 
@@ -1885,28 +1885,28 @@ export type SpecRevisionSource = UrlSpecRevisionSource
 export interface SpecRevision {
   id: SpecRevisionId;
   object: "spec_revision" | (string & {});
-  project_id: ProjectId;
-  spec_id: SpecId;
+  projectId: ProjectId;
+  specId: SpecId;
   format: ("openapi" | "graphql") | (string & {});
-  file_count: number;
+  fileCount: number;
   /** SHA-256 digest of every source file path, digest, and size in the resolved graph. */
   sha256: string;
   /** Total bytes across all source files. */
-  size_bytes: number;
+  sizeBytes: number;
   /** Origin recorded when this immutable revision was created. */
   source: SpecRevisionSource | null;
   /** Present on retrieve; list responses omit it. */
-  diagnostic_summary?: DiagnosticSummary;
+  diagnosticSummary?: DiagnosticSummary;
   /** Present only with include=diagnostics. Ordered by severity, then rule identifier. */
   diagnostics?: Diagnostic[];
   /**
    * Present only with include=diagnostics. Coded misses or conflicts from applying the Spec's
    * patches to this revision.
    */
-  patch_diagnostics?: DiagnosticWarning[];
+  patchDiagnostics?: DiagnosticWarning[];
   /** Format: date-time */
-  created_at: string;
-  request_id?: RequestId;
+  createdAt: Date;
+  requestId?: RequestId;
 }
 
 export type SpecRevisionResponse = SpecRevision & ResponseMetadata;
@@ -1915,54 +1915,54 @@ export interface ProjectList {
   object: ListObject;
   data: Project[];
   /** Whether another page is available after this one. */
-  has_more: boolean;
+  hasMore: boolean;
   /** Pass this value as cursor to retrieve the next page; null on the last page. */
-  next_cursor: string | null;
-  request_id: RequestId;
+  nextCursor: string | null;
+  requestId: RequestId;
 }
 
 export interface GenerationList {
   object: ListObject;
   data: Generation[];
   /** Whether another page is available after this one. */
-  has_more: boolean;
+  hasMore: boolean;
   /** Pass this value as cursor to retrieve the next page; null on the last page. */
-  next_cursor: string | null;
-  request_id: RequestId;
+  nextCursor: string | null;
+  requestId: RequestId;
 }
 
 export interface SpecRevisionList {
   object: ListObject;
   data: SpecRevision[];
   /** Whether another page is available after this one. */
-  has_more: boolean;
+  hasMore: boolean;
   /** Pass this value as cursor to retrieve the next page; null on the last page. */
-  next_cursor: string | null;
-  request_id: RequestId;
+  nextCursor: string | null;
+  requestId: RequestId;
 }
 
 export interface ApiKeyList {
   object: ListObject;
   data: ApiKey[];
   /** Whether another page is available after this one. */
-  has_more: boolean;
+  hasMore: boolean;
   /** Pass this value as cursor to retrieve the next page; null on the last page. */
-  next_cursor: string | null;
-  request_id: RequestId;
+  nextCursor: string | null;
+  requestId: RequestId;
 }
 
 export interface DeletedProject {
   id: ProjectId;
   object: "project" | (string & {});
   deleted: true;
-  request_id: RequestId;
+  requestId: RequestId;
 }
 
 export interface DeletedTarget {
   id: TargetId;
   object: "target" | (string & {});
   deleted: true;
-  request_id: RequestId;
+  requestId: RequestId;
 }
 
 /**
@@ -2048,7 +2048,7 @@ export interface ErrorDetail {
   code: ErrorCode | (string & {});
   phase?: FailurePhase | (string & {});
   /** The affected Target when an operation reports failures for multiple Targets. */
-  target_id?: TargetId;
+  targetId?: TargetId;
   /**
    * JSON Pointer to the invalid field within the request part named by in. When in is omitted, the
    * pointer refers to the request body. Header pointers use lowercase header names, such as
@@ -2069,12 +2069,12 @@ export interface ErrorDetail {
    */
   retryable: boolean;
   /** Stable, concise recovery instruction suitable for a person or agent. */
-  suggested_action: string;
+  suggestedAction: string;
   /**
    * Documentation for this class of error.
    * Format: uri
    */
-  docs_url: string;
+  docsUrl: string;
 }
 
 export interface RepositoryReferenceResponse {
@@ -2104,7 +2104,7 @@ export interface SpecPatchResponse {
 }
 
 export interface DiagnosticSuppressionResponse {
-  rule_id: string;
+  ruleId: string;
   /** Exact schema coordinate. Omit only to suppress every occurrence of the rule. */
   path?: string;
   /** The reviewed product decision behind this exception. */
@@ -2120,12 +2120,12 @@ export interface DiagnosticPolicyResponse {
    * Severity threshold that fails the API change review check.
    * Default: "error"
    */
-  fail_on: ("never" | "error" | "warning") | (string & {});
+  failOn: ("never" | "error" | "warning") | (string & {});
   /**
    * Enforce only occurrences introduced by the proposed source change.
    * Default: true
    */
-  only_new: boolean;
+  onlyNew: boolean;
   /** Default: [] */
   suppressions: DiagnosticSuppressionResponse[];
 }
@@ -2140,7 +2140,7 @@ export interface DiagnosticPolicyResponse {
 export interface TargetChecksResponse {
   /** Default: ["build","package","public_entrypoint"] */
   generated?: Array<("build" | "package" | "public_entrypoint") | (string & {})>;
-  repository_required?: string[];
+  repositoryRequired?: string[];
   customer?: Array<{
     name: string;
     command: string;
@@ -2161,22 +2161,22 @@ export interface OAuthServerResponse {
    * Exact metadata URL when it cannot be derived from the issuer.
    * Format: uri
    */
-  discovery_url?: string | null;
+  discoveryUrl?: string | null;
   /**
    * Authorization endpoint override.
    * Format: uri
    */
-  authorization_url?: string | null;
+  authorizationUrl?: string | null;
   /**
    * Token endpoint override.
    * Format: uri
    */
-  token_url?: string | null;
+  tokenUrl?: string | null;
   /**
    * Device-authorization endpoint override.
    * Format: uri
    */
-  device_authorization_url?: string | null;
+  deviceAuthorizationUrl?: string | null;
   /** Default scopes requested during login. */
   scopes?: string[] | null;
   /** Default audience included in authorization and token requests. */
@@ -2195,18 +2195,18 @@ export interface OAuthServerResponse {
  */
 export interface OAuthApplicationResponse {
   /** OAuth client identifier. */
-  client_id: string;
+  clientId: string;
   /** Interactive login method. Browser login uses Authorization Code with PKCE. */
-  login_method?: ("browser" | "device" | null) | (string & {}) | null;
+  loginMethod?: ("browser" | "device" | null) | (string & {}) | null;
   /** How a runtime-supplied client secret is sent for machine grants. */
-  client_auth_method?: ("post" | "basic" | null) | (string & {}) | null;
+  clientAuthMethod?: ("post" | "basic" | null) | (string & {}) | null;
   /**
    * Loopback callback URL for browser login.
    * Format: uri
    */
-  redirect_uri?: string | null;
+  redirectUri?: string | null;
   /** Provider parameter used to request an organization during browser login. */
-  organization_parameter?: ("organization" | "organization_id" | null) | (string & {}) | null;
+  organizationParameter?: ("organization" | "organization_id" | null) | (string & {}) | null;
 }
 
 /**
@@ -2219,24 +2219,24 @@ export type IdentityVerificationResponse = {
   /** resource.method of a safe identity read with no required arguments. */
   operation?: string | null;
   /** JSON Pointer to the stable caller ID in the identity response. */
-  subject_field?: string | null;
+  subjectField?: string | null;
   /** JSON Pointer to the customer account ID. */
-  account_field?: string | null;
+  accountField?: string | null;
   /** JSON Pointer to the customer organization ID. */
-  organization_field?: string | null;
+  organizationField?: string | null;
 } & ({
-  subject_field: string;
+  subjectField: string;
 }
   | {
-      account_field: string;
+      accountField: string;
     }
   | {
-      organization_field: string;
+      organizationField: string;
     });
 
 /** OAuth application and request-value overrides for one named API environment. */
 export interface AuthenticationEnvironmentResponse {
-  oauth_application?: string | null;
+  oauthApplication?: string | null;
   scopes?: string[] | null;
   audience?: string | null;
   /** Format: uri */
@@ -2249,18 +2249,18 @@ export interface AuthenticationEnvironmentResponse {
  * one run. Runtime credentials and client secrets are never accepted.
  */
 export interface AuthenticationConfigResponse {
-  oauth_server?: OAuthServerResponse | null;
+  oauthServer?: OAuthServerResponse | null;
   /** OAuth applications keyed by a stable name. */
-  oauth_applications?: Record<string, OAuthApplicationResponse> | null;
+  oauthApplications?: Record<string, OAuthApplicationResponse> | null;
   /** Default OAuth application used by generated products. */
-  oauth_application?: string | null;
-  identity_verification?: IdentityVerificationResponse | null;
+  oauthApplication?: string | null;
+  identityVerification?: IdentityVerificationResponse | null;
   /**
    * Base URL of a custom browser-approval backend implementing the start, status, and revoke
    * contract. Used only when OAuth is not configured.
    * Format: uri
    */
-  approval_url?: string | null;
+  approvalUrl?: string | null;
   /** Authentication selections keyed by generated API environment name. */
   environments?: Record<string, AuthenticationEnvironmentResponse> | null;
   /**
@@ -2269,7 +2269,7 @@ export interface AuthenticationConfigResponse {
    * username, password }. Wins over the scheme's x-typeship-env extension. Without either, names
    * derive from the package and scheme.
    */
-  credential_variables?: Record<string, string | BasicCredentialVariablesResponse> | null;
+  credentialVariables?: Record<string, string | BasicCredentialVariablesResponse> | null;
   /**
    * Whether a parameter carries the operation's credential, keyed by operationId, "METHOD /path",
    * or "*" for every operation, then by the parameter's wire name. true leaves the parameter out of
@@ -2277,11 +2277,11 @@ export interface AuthenticationConfigResponse {
    * reaches the API; false keeps it. Wins over the parameter's x-typeship-credential extension and
    * the generator's inference.
    */
-  credential_parameters?: Record<string, Record<string, boolean>> | null;
+  credentialParameters?: Record<string, Record<string, boolean>> | null;
 }
 
 export interface TargetAuthenticationEnvironmentResponse {
-  oauth_application?: string | null;
+  oauthApplication?: string | null;
 }
 
 /**
@@ -2290,7 +2290,7 @@ export interface TargetAuthenticationEnvironmentResponse {
  */
 export interface TargetAuthenticationConfigResponse {
   /** Project OAuth application to use. Omit to inherit the Project default. */
-  oauth_application?: string | null;
+  oauthApplication?: string | null;
   /** Project OAuth application selections keyed by API environment. */
   environments?: Record<string, TargetAuthenticationEnvironmentResponse> | null;
 }
@@ -2298,55 +2298,55 @@ export interface TargetAuthenticationConfigResponse {
 /** How the generated CLI behaves. Part of Config. */
 export interface CliBehaviorResponse {
   /** Command users run, independent of how the CLI is distributed. */
-  command_name?: string | null;
+  commandName?: string | null;
   /**
    * Public HTTP(S) URL read by the optional changelog command in generated CLIs. Supports UTF-8
    * Markdown, plain text, and static HTML; embedded credentials are not allowed. Omit or clear to
    * disable, then regenerate.
    */
-  changelog_url?: string | null;
+  changelogUrl?: string | null;
   /**
    * Where the generated CLI's feedback command sends users. GitHub issues/new URLs get a prefilled
    * title and environment details.
    */
-  support_url?: string | null;
+  supportUrl?: string | null;
   /**
    * Fallback MCP endpoint used by the generated CLI when the Project has no Typeship-hosted MCP
    * endpoint. A hosted endpoint takes precedence over this URL.
    */
-  mcp_url?: string | null;
+  mcpUrl?: string | null;
   /**
    * Repository in owner/name format that the generated CLI's init command offers for skill
    * installation.
    */
-  skills_repo?: string | null;
+  skillsRepo?: string | null;
 }
 
 /** How the generated CLI behaves. Part of Config. */
 export interface TargetCliBehaviorResponse {
   /** Command users run, independent of how the CLI is distributed. */
-  command_name?: string | null;
+  commandName?: string | null;
   /**
    * Public HTTP(S) URL read by the optional changelog command in generated CLIs. Supports UTF-8
    * Markdown, plain text, and static HTML; embedded credentials are not allowed. Omit or clear to
    * disable, then regenerate.
    */
-  changelog_url?: string | null;
+  changelogUrl?: string | null;
   /**
    * Where the generated CLI's feedback command sends users. GitHub issues/new URLs get a prefilled
    * title and environment details.
    */
-  support_url?: string | null;
+  supportUrl?: string | null;
   /**
    * Fallback MCP endpoint used by the generated CLI when the Project has no Typeship-hosted MCP
    * endpoint. A hosted endpoint takes precedence over this URL.
    */
-  mcp_url?: string | null;
+  mcpUrl?: string | null;
   /**
    * Repository in owner/name format that the generated CLI's init command offers for skill
    * installation.
    */
-  skills_repo?: string | null;
+  skillsRepo?: string | null;
   /**
    * Enable webhook relay sessions for this CLI Target. Requires Pro. Turning it off prevents new
    * sessions.
@@ -2357,13 +2357,13 @@ export interface TargetCliBehaviorResponse {
    * credentials, and MCP client configuration. Applies to cli Targets. Off by default; tests for
    * the generated commands are always included.
    */
-  unit_tests?: boolean;
+  unitTests?: boolean;
 }
 
 /** How generated MCP servers and the Typeship-hosted endpoint behave. Part of Config. */
 export interface McpBehaviorResponse {
   /** Stable official MCP registry name, independent of the server runtime. */
-  registry_name?: string | null;
+  registryName?: string | null;
   /**
    * Authorization for callers connecting to a generated MCP server deployed over HTTP. The hosting
    * application resolves upstream API credentials separately at runtime. This setting does not
@@ -2384,7 +2384,7 @@ export interface McpBehaviorResponse {
      * Public signing-key endpoint. Omit to discover it from the issuer.
      * Format: uri
      */
-    jwks_url?: string;
+    jwksUrl?: string;
     /** Minimum scopes required to connect to the self-hosted MCP server. */
     scopes?: string[];
   };
@@ -2393,7 +2393,7 @@ export interface McpBehaviorResponse {
    * large APIs don't flood an agent's context window. Auto considers the serialized tool schemas,
    * switching near 10k tokens or above 100 operations.
    */
-  tool_mode?: ("auto" | "operations" | "meta") | (string & {});
+  toolMode?: ("auto" | "operations" | "meta") | (string & {});
   /**
    * Guidance appended to the MCP server's instructions, which agents read once when they connect
    * (server/discover): what to call first, conventions the spec does not state, what not to do.
@@ -2406,13 +2406,13 @@ export interface McpBehaviorResponse {
    * and auth notes). For flows the spec cannot describe, such as a multi-step upload. Keys that
    * match no operation are reported as generation warnings.
    */
-  tool_descriptions?: Record<string, string>;
+  toolDescriptions?: Record<string, string>;
   /**
    * Exact name-or-ID resolver overrides keyed first by the target operationId or "METHOD /path",
    * then by its wire argument name. A resolver names one read collection operation plus 1-4 item
    * fields to match case-insensitively; false opts that argument out of strict inference.
    */
-  reference_resolvers?: Record<string, Record<string, false | (string & {}) | ReferenceResolverResponse>>;
+  referenceResolvers?: Record<string, Record<string, false | (string & {}) | ReferenceResolverResponse>>;
 }
 
 /** Generated README behavior. Part of Config. */
@@ -2422,7 +2422,7 @@ export interface ReadmeBehaviorResponse {
    * the generated package and callable with no required input beyond path placeholders. Missing or
    * unsuitable choices produce a warning and use the automatic example.
    */
-  quickstart_operation?: string | null;
+  quickstartOperation?: string | null;
 }
 
 /**
@@ -2445,11 +2445,11 @@ export interface PackageBehaviorResponse {
    * Exact LICENSE file contents. Supply this for licences the engine does not build in; MIT is
    * built in when copyright is also set.
    */
-  license_text?: string | null;
+  licenseText?: string | null;
   /** Copyright line used in generated license files. */
   copyright?: string | null;
   /** Go identifier when the destination repository name is unsuitable. */
-  go_package_name?: string | null;
+  goPackageName?: string | null;
 }
 
 /**
@@ -2493,12 +2493,12 @@ export interface ProjectConfigResponse {
    * URL.
    * Format: uri
    */
-  docs_url?: string | null;
+  docsUrl?: string | null;
   /**
    * Exact llms.txt URL when the documentation site does not publish it at docs_url + /llms.txt.
    * Format: uri
    */
-  docs_index_url?: string | null;
+  docsIndexUrl?: string | null;
 }
 
 /**
@@ -2541,12 +2541,12 @@ export interface TargetConfigResponse {
    * URL.
    * Format: uri
    */
-  docs_url?: string | null;
+  docsUrl?: string | null;
   /**
    * Exact llms.txt URL when the documentation site does not publish it at docs_url + /llms.txt.
    * Format: uri
    */
-  docs_index_url?: string | null;
+  docsIndexUrl?: string | null;
 }
 
 /** What a GraphQL schema cannot say about itself. Ignored for OpenAPI specs. */
@@ -2584,7 +2584,7 @@ export interface GraphqlSettingsResponse {
    * Header carrying the key when auth is api_key or api_key_or_bearer. Required for those modes;
    * Typeship does not invent a vendor-specific header name.
    */
-  api_key_header?: string;
+  apiKeyHeader?: string;
   /**
    * The API's name; drives the package and client names ("Acme" gives acme and AcmeClient).
    * Defaults to a name derived from the endpoint's host.
@@ -2601,14 +2601,14 @@ export interface GraphqlSettingsResponse {
    * Error when the result can also be something else. An empty array treats no result as a failure.
    * Names that are not object types in the schema produce a generation warning.
    */
-  error_types?: string[];
+  errorTypes?: string[];
   /**
    * Page size a paginated connection call sends as first when the caller passes neither first nor
    * last. Relay servers such as GitHub reject a connection query without one. Ignored for a
    * connection whose first argument has a schema default.
    * Default: 100
    */
-  page_size?: number;
+  pageSize?: number;
 }
 
 /**
@@ -2616,13 +2616,13 @@ export interface GraphqlSettingsResponse {
  * /path" keys to per-operation overrides.
  */
 export interface RetryTuningResponse {
-  max_retries?: number;
+  maxRetries?: number;
   /** Replaces the default retryable set (408, 429, 500, 502, 503, 504). */
   statuses?: number[];
-  initial_delay_ms?: number;
-  max_delay_ms?: number;
+  initialDelayMs?: number;
+  maxDelayMs?: number;
   /** Also retry non-idempotent methods (POST/PATCH). */
-  retry_non_idempotent?: boolean;
+  retryNonIdempotent?: boolean;
   /**
    * Header the API reads an idempotency key from, such as Idempotency-Key. POST and PATCH
    * operations that do not declare an idempotency key parameter send a new UUID in this header on
@@ -2630,10 +2630,10 @@ export interface RetryTuningResponse {
    * when the API deduplicates requests on this header; otherwise a retried write can run twice. An
    * empty string under operations turns it off for that operation.
    */
-  idempotency_header?: string;
+  idempotencyHeader?: string;
   /** Shorthand for max_retries 0. */
   disabled?: boolean;
-  operations?: Record<string, RetryTuningResponse>;
+  operations?: { [key: string]: RetryTuningResponse };
 }
 
 /**
@@ -2674,19 +2674,19 @@ export interface PaginationRuleResponse {
   /** Default: "cursor" */
   style?: ("cursor" | "cursor_from_last_id" | "page" | "offset") | (string & {});
   /** Response field holding the item array. */
-  items_field: string;
-  cursor_param?: string;
-  next_cursor_field?: string;
-  has_more_field?: string;
-  id_field?: string;
-  page_param?: string;
-  offset_param?: string;
-  limit_param?: string;
+  itemsField: string;
+  cursorParam?: string;
+  nextCursorField?: string;
+  hasMoreField?: string;
+  idField?: string;
+  pageParam?: string;
+  offsetParam?: string;
+  limitParam?: string;
 }
 
 export interface ErrorModel {
   errors: ErrorDetail[];
-  request_id: RequestId;
+  requestId: RequestId;
 }
 
 /** Git file mode. 100755 is executable; 120000 is a symbolic link whose content is its target. */
@@ -2759,7 +2759,7 @@ export interface DraftFileHistory {
    * The Draft branch has a different version than the rewritten default branch. Recovery carries
    * the Draft version forward.
    */
-  draft_differs: boolean;
+  draftDiffers: boolean;
 }
 
 export interface DraftFile {
@@ -2777,9 +2777,9 @@ export interface DraftFile {
 export interface DraftFileList {
   object: ListObject;
   data: DraftFile[];
-  has_more: boolean;
-  next_cursor: string | null;
-  request_id: RequestId;
+  hasMore: boolean;
+  nextCursor: string | null;
+  requestId: RequestId;
 }
 
 export type DraftConflictDecision = DraftKeepDecision | DraftContentDecision | DraftDeleteDecision;
@@ -2848,7 +2848,7 @@ export interface ReferenceResolverResponse {
 
 export interface DraftResolveRequest {
   /** The Draft's head_sha. A newer Draft commit returns 409 resource_changed without saving. */
-  expected_head_sha: GitShaInput;
+  expectedHeadSha: GitShaInput;
   /**
    * Unique current conflict or customized paths. Choose generated to discard a customization,
    * including a Draft-only file. Final file content must total at most 2 MiB. Decisions apply
@@ -2859,7 +2859,7 @@ export interface DraftResolveRequest {
 
 export interface GenerateProjectRequest {
   /** Generate only this active Target. Omit to generate all active Targets in the Project. */
-  target_id?: TargetId;
+  targetId?: TargetId;
 }
 
 /** The stage that failed. A delivery failure does not change a completed Generation's status. */
@@ -2877,7 +2877,7 @@ export type DomainError = ErrorDetail & {
 
 export interface DraftRecoverRequest {
   /** The Draft's history_recovery.default_sha. */
-  expected_default_sha: GitShaInput;
+  expectedDefaultSha: GitShaInput;
   /** The Draft's history_recovery.head_sha; null when the Draft branch is absent. */
-  expected_head_sha: GitShaInput | null;
+  expectedHeadSha: GitShaInput | null;
 }

@@ -5,8 +5,7 @@
 
 
 
-
-## 0.28.0 (2026-12-07) (193 breaking)
+## 0.28.0 (2026-12-08) (687 breaking)
 
 ### Added
 - `specRevisions.files.list()`: GET `/spec-revisions/{spec_revision_id}/files`
@@ -22,35 +21,57 @@
 - `projects.create()`
   - **breaking** `body-field-type-changed`: request body.targets\[\].config.cli.update\_notice removed \(was boolean\)
   - `body-field-type-changed`: request body.targets\[\].config.cli.unit\_tests added: boolean \(optional\)
+  - **breaking** `body-field-type-changed`: request body.targets\[\].config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `body-field-type-changed`: request body.targets\[\].config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `body-field-type-changed`: request body.targets\[\].config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
   - `body-field-type-changed`: request body.targets\[\].config.retries.idempotency\_header added: string \(optional\)
   - `body-field-type-changed`: request body.targets\[\].config.naming added: NamingConfig \(optional\)
   - **breaking** `body-field-type-changed`: request body.targets\[\].type enum value removed: "go\_cli"
   - **breaking** `body-field-type-changed`: request body.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariables
+  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
+  - `body-field-type-changed`: request body.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
+  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
   - **breaking** `body-field-type-changed`: request body.config.cli.update\_notice removed \(was boolean\)
+  - **breaking** `body-field-type-changed`: request body.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `body-field-type-changed`: request body.config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
   - `body-field-type-changed`: request body.config.retries.idempotency\_header added: string \(optional\)
   - `body-field-type-changed`: request body.config.naming added: NamingConfig \(optional\)
   - **breaking** `return-type-changed`: response.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariablesResponse
+  - **breaking** `return-type-changed`: response.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
+  - **breaking** `return-type-changed`: response.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
+  - `return-type-changed`: response.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
+  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
   - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `documentation-changed`: summary or description changed
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 402.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - **breaking** `error-added`: 413: PayloadTooLargeError
   - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `projects.list()`
   - **breaking** `return-type-changed`: response.data\[\].config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariablesResponse
+  - **breaking** `return-type-changed`: response.data\[\].config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
+  - **breaking** `return-type-changed`: response.data\[\].config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
+  - `return-type-changed`: response.data\[\].config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
   - **breaking** `return-type-changed`: response.data\[\].config.cli.update\_notice removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.data\[\].config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `return-type-changed`: response.data\[\].config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
+  - **breaking** `return-type-changed`: response.data\[\].config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
   - `return-type-changed`: response.data\[\].config.retries.idempotency\_header added: string \(optional\)
   - `return-type-changed`: response.data\[\].config.naming added: NamingConfigResponse \(optional\)
+  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -58,10 +79,17 @@
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `projects.get()`
   - **breaking** `return-type-changed`: response.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariablesResponse
+  - **breaking** `return-type-changed`: response.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
+  - **breaking** `return-type-changed`: response.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
+  - `return-type-changed`: response.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
+  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
   - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -69,15 +97,27 @@
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `projects.update()`
   - **breaking** `body-field-type-changed`: request body.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariables
+  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
+  - `body-field-type-changed`: request body.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
+  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
   - **breaking** `body-field-type-changed`: request body.config.cli.update\_notice removed \(was boolean\)
+  - **breaking** `body-field-type-changed`: request body.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `body-field-type-changed`: request body.config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
   - `body-field-type-changed`: request body.config.retries.idempotency\_header added: string \(optional\)
   - `body-field-type-changed`: request body.config.naming added: NamingConfig \(optional\)
   - **breaking** `return-type-changed`: response.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariablesResponse
+  - **breaking** `return-type-changed`: response.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
+  - **breaking** `return-type-changed`: response.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
+  - `return-type-changed`: response.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
+  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
   - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 402.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -105,8 +145,10 @@
   - `return-type-changed`: response.data\[\].coverage.generated\_count added: number \(required\)
   - `return-type-changed`: response.data\[\].coverage.omitted\_count added: number \(required\)
   - `return-type-changed`: response.data\[\].coverage.total\_count added: number \(required\)
+  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
   - `return-type-changed`: response.data\[\].errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `return-type-changed`: response.data\[\].type enum value removed: "go\_cli"
+  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 402.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -119,12 +161,16 @@
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `specs.get()`
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `specs.update()`
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `documentation-changed`: summary or description changed
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -132,11 +178,14 @@
   - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 412.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - **breaking** `error-added`: 413: PayloadTooLargeError
   - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - **breaking** `error-added`: 502: BadGatewayError
 - `specs.refresh()`
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `documentation-changed`: summary or description changed
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -149,6 +198,7 @@
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `specRevisions.list()`
+  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
   - `return-type-changed`: response.data\[\].diagnostic\_summary.status enum value removed: "blocked"
   - **breaking** `return-type-changed`: response.data\[\].diagnostic\_summary.status enum value added: "failed"
   - **breaking** `return-type-changed`: response.data\[\].source.repository.commit\_sha variant added: GitSha
@@ -160,6 +210,7 @@
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `specRevisions.get()`
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - `return-type-changed`: response.diagnostic\_summary.status enum value removed: "blocked"
   - **breaking** `return-type-changed`: response.diagnostic\_summary.status enum value added: "failed"
   - **breaking** `return-type-changed`: response.source.repository.commit\_sha variant added: GitSha
@@ -175,16 +226,27 @@
   - **breaking** `body-field-type-changed`: request body.type enum value removed: "go\_cli"
   - **breaking** `body-field-type-changed`: request body.config.cli.update\_notice removed \(was boolean\)
   - `body-field-type-changed`: request body.config.cli.unit\_tests added: boolean \(optional\)
+  - **breaking** `body-field-type-changed`: request body.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `body-field-type-changed`: request body.config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
   - `body-field-type-changed`: request body.config.retries.idempotency\_header added: string \(optional\)
   - `body-field-type-changed`: request body.config.naming added: NamingConfig \(optional\)
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
   - `return-type-changed`: response.config.cli.unit\_tests added: boolean \(optional\)
+  - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
+  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
   - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].last\_event.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.dependency removed \(was TargetDependency \| null\)
   - `return-type-changed`: response.type enum value removed: "go\_cli"
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `documentation-changed`: summary or description changed
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -198,11 +260,20 @@
 - `targets.list()`
   - **breaking** `return-type-changed`: response.data\[\].config.cli.update\_notice removed \(was boolean\)
   - `return-type-changed`: response.data\[\].config.cli.unit\_tests added: boolean \(optional\)
+  - **breaking** `return-type-changed`: response.data\[\].config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `return-type-changed`: response.data\[\].config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
+  - **breaking** `return-type-changed`: response.data\[\].config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
   - `return-type-changed`: response.data\[\].config.retries.idempotency\_header added: string \(optional\)
   - `return-type-changed`: response.data\[\].config.naming added: NamingConfigResponse \(optional\)
+  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].deliveries\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].deliveries\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].deliveries\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].deliveries\[\].last\_event.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].deliveries\[\].updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.data\[\].dependency removed \(was TargetDependency \| null\)
   - `return-type-changed`: response.data\[\].type enum value removed: "go\_cli"
+  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -212,11 +283,20 @@
 - `targets.get()`
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
   - `return-type-changed`: response.config.cli.unit\_tests added: boolean \(optional\)
+  - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
+  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
   - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].last\_event.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.dependency removed \(was TargetDependency \| null\)
   - `return-type-changed`: response.type enum value removed: "go\_cli"
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -225,16 +305,27 @@
 - `targets.update()`
   - **breaking** `body-field-type-changed`: request body.config.cli.update\_notice removed \(was boolean\)
   - `body-field-type-changed`: request body.config.cli.unit\_tests added: boolean \(optional\)
+  - **breaking** `body-field-type-changed`: request body.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `body-field-type-changed`: request body.config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
   - `body-field-type-changed`: request body.config.retries.idempotency\_header added: string \(optional\)
   - `body-field-type-changed`: request body.config.naming added: NamingConfig \(optional\)
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
   - `return-type-changed`: response.config.cli.unit\_tests added: boolean \(optional\)
+  - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
+  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
   - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].last\_event.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.dependency removed \(was TargetDependency \| null\)
   - `return-type-changed`: response.type enum value removed: "go\_cli"
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `documentation-changed`: summary or description changed
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -257,14 +348,23 @@
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `targets.adopt()`
+  - **breaking** `return-type-changed`: response.approvals\[\].approved\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.approvals\[\].approved\_sha type changed: string -&gt; GitSha
   - `return-type-changed`: response.approvals\[\].source enum values removed: "draft\_pr", "source\_pr"
   - **breaking** `return-type-changed`: response.approvals\[\].source enum values added: "draft\_pull\_request", "source\_pull\_request"
   - **breaking** `return-type-changed`: response.checks\[\].commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.checks\[\].observed\_at type changed: string \| null -&gt; Date \| null
   - `return-type-changed`: response.checks\[\].status enum value removed: "pending"
   - **breaking** `return-type-changed`: response.checks\[\].status enum value added: "queued"
   - **breaking** `return-type-changed`: response.commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.import\_provenance.imported\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.publications\[\].created\_at type changed: string -&gt; Date
   - `return-type-changed`: response.publications\[\].errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - **breaking** `return-type-changed`: response.publications\[\].finished\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.publications\[\].started\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.publications\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -274,6 +374,9 @@
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `deliveries.create()`
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.last\_event.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - **breaking** `error-added`: 402: PaymentRequiredError
@@ -285,6 +388,11 @@
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `deliveries.list()`
+  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].last\_event.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -292,12 +400,18 @@
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `deliveries.get()`
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.last\_event.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `deliveries.update()`
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.last\_event.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - **breaking** `error-added`: 402: PaymentRequiredError
@@ -328,8 +442,10 @@
   - `return-type-changed`: response.coverage.generated\_count added: number \(required\)
   - `return-type-changed`: response.coverage.omitted\_count added: number \(required\)
   - `return-type-changed`: response.coverage.total\_count added: number \(required\)
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - `return-type-changed`: response.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `return-type-changed`: response.type enum value removed: "go\_cli"
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -342,8 +458,10 @@
   - `return-type-changed`: response.data\[\].coverage.generated\_count added: number \(required\)
   - `return-type-changed`: response.data\[\].coverage.omitted\_count added: number \(required\)
   - `return-type-changed`: response.data\[\].coverage.total\_count added: number \(required\)
+  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
   - `return-type-changed`: response.data\[\].errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `return-type-changed`: response.data\[\].type enum value removed: "go\_cli"
+  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -355,9 +473,11 @@
   - `param-type-changed`: request parameter.status enum value added: "running"
   - `return-type-changed`: response.data\[\].changes.breaking\_count is now required
   - **breaking** `return-type-changed`: response.data\[\].checks\[\].commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.data\[\].checks\[\].observed\_at type changed: string \| null -&gt; Date \| null
   - `return-type-changed`: response.data\[\].checks\[\].status enum value removed: "pending"
   - **breaking** `return-type-changed`: response.data\[\].checks\[\].status enum value added: "queued"
   - **breaking** `return-type-changed`: response.data\[\].conflicts removed \(was DraftConflicts \| null\)
+  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.data\[\].customized\_files removed \(was number \| null\)
   - `return-type-changed`: response.data\[\].errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - **breaking** `return-type-changed`: response.data\[\].head\_sha variant added: GitSha
@@ -368,6 +488,7 @@
   - **breaking** `return-type-changed`: response.data\[\].history\_recovery is now optional
   - `return-type-changed`: response.data\[\].status enum value removed: "working"
   - **breaking** `return-type-changed`: response.data\[\].status enum value added: "running"
+  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.data\[\].version removed \(was DraftVersion \| null\)
   - `return-type-changed`: response.data\[\].conflict\_count added: number \(required\)
   - `return-type-changed`: response.data\[\].conflict\_decided\_count added: number \(required\)
@@ -385,9 +506,11 @@
   - `param-added`: request parameter.include added: Array&lt;"changelog" \| "history\_recovery"&gt; \(optional\)
   - `return-type-changed`: response.changes.breaking\_count is now required
   - **breaking** `return-type-changed`: response.checks\[\].commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.checks\[\].observed\_at type changed: string \| null -&gt; Date \| null
   - `return-type-changed`: response.checks\[\].status enum value removed: "pending"
   - **breaking** `return-type-changed`: response.checks\[\].status enum value added: "queued"
   - **breaking** `return-type-changed`: response.conflicts removed \(was DraftConflicts \| null\)
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.customized\_files removed \(was number \| null\)
   - `return-type-changed`: response.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - **breaking** `return-type-changed`: response.head\_sha variant added: GitSha
@@ -398,6 +521,7 @@
   - **breaking** `return-type-changed`: response.history\_recovery is now optional
   - `return-type-changed`: response.status enum value removed: "working"
   - **breaking** `return-type-changed`: response.status enum value added: "running"
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.version removed \(was DraftVersion \| null\)
   - `return-type-changed`: response.conflict\_count added: number \(required\)
   - `return-type-changed`: response.conflict\_decided\_count added: number \(required\)
@@ -415,9 +539,11 @@
 - `drafts.update()`
   - `return-type-changed`: response.changes.breaking\_count is now required
   - **breaking** `return-type-changed`: response.checks\[\].commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.checks\[\].observed\_at type changed: string \| null -&gt; Date \| null
   - `return-type-changed`: response.checks\[\].status enum value removed: "pending"
   - **breaking** `return-type-changed`: response.checks\[\].status enum value added: "queued"
   - **breaking** `return-type-changed`: response.conflicts removed \(was DraftConflicts \| null\)
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.customized\_files removed \(was number \| null\)
   - `return-type-changed`: response.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - **breaking** `return-type-changed`: response.head\_sha variant added: GitSha
@@ -428,6 +554,7 @@
   - **breaking** `return-type-changed`: response.history\_recovery is now optional
   - `return-type-changed`: response.status enum value removed: "working"
   - **breaking** `return-type-changed`: response.status enum value added: "running"
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.version removed \(was DraftVersion \| null\)
   - `return-type-changed`: response.conflict\_count added: number \(required\)
   - `return-type-changed`: response.conflict\_decided\_count added: number \(required\)
@@ -457,9 +584,11 @@
   - **breaking** `body-field-type-changed`: request body.resolutions\[\] variant removed: \{ path: string; keep: "content"; /\*\* Final file text, sto...
   - `return-type-changed`: response.changes.breaking\_count is now required
   - **breaking** `return-type-changed`: response.checks\[\].commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.checks\[\].observed\_at type changed: string \| null -&gt; Date \| null
   - `return-type-changed`: response.checks\[\].status enum value removed: "pending"
   - **breaking** `return-type-changed`: response.checks\[\].status enum value added: "queued"
   - **breaking** `return-type-changed`: response.conflicts removed \(was DraftConflicts \| null\)
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.customized\_files removed \(was number \| null\)
   - `return-type-changed`: response.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - **breaking** `return-type-changed`: response.head\_sha variant added: GitSha
@@ -470,6 +599,7 @@
   - **breaking** `return-type-changed`: response.history\_recovery is now optional
   - `return-type-changed`: response.status enum value removed: "working"
   - **breaking** `return-type-changed`: response.status enum value added: "running"
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.version removed \(was DraftVersion \| null\)
   - `return-type-changed`: response.conflict\_count added: number \(required\)
   - `return-type-changed`: response.conflict\_decided\_count added: number \(required\)
@@ -491,9 +621,11 @@
   - `body-field-type-changed`: request body.expected\_head\_sha variant added: null
   - `return-type-changed`: response.changes.breaking\_count is now required
   - **breaking** `return-type-changed`: response.checks\[\].commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.checks\[\].observed\_at type changed: string \| null -&gt; Date \| null
   - `return-type-changed`: response.checks\[\].status enum value removed: "pending"
   - **breaking** `return-type-changed`: response.checks\[\].status enum value added: "queued"
   - **breaking** `return-type-changed`: response.conflicts removed \(was DraftConflicts \| null\)
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.customized\_files removed \(was number \| null\)
   - `return-type-changed`: response.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - **breaking** `return-type-changed`: response.head\_sha variant added: GitSha
@@ -504,6 +636,7 @@
   - **breaking** `return-type-changed`: response.history\_recovery is now optional
   - `return-type-changed`: response.status enum value removed: "working"
   - **breaking** `return-type-changed`: response.status enum value added: "running"
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.version removed \(was DraftVersion \| null\)
   - `return-type-changed`: response.conflict\_count added: number \(required\)
   - `return-type-changed`: response.conflict\_decided\_count added: number \(required\)
@@ -520,14 +653,23 @@
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `releases.list()`
+  - **breaking** `return-type-changed`: response.data\[\].approvals\[\].approved\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.data\[\].approvals\[\].approved\_sha type changed: string -&gt; GitSha
   - `return-type-changed`: response.data\[\].approvals\[\].source enum values removed: "draft\_pr", "source\_pr"
   - **breaking** `return-type-changed`: response.data\[\].approvals\[\].source enum values added: "draft\_pull\_request", "source\_pull\_request"
   - **breaking** `return-type-changed`: response.data\[\].checks\[\].commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.data\[\].checks\[\].observed\_at type changed: string \| null -&gt; Date \| null
   - `return-type-changed`: response.data\[\].checks\[\].status enum value removed: "pending"
   - **breaking** `return-type-changed`: response.data\[\].checks\[\].status enum value added: "queued"
   - **breaking** `return-type-changed`: response.data\[\].commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].import\_provenance.imported\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.data\[\].publications\[\].created\_at type changed: string -&gt; Date
   - `return-type-changed`: response.data\[\].publications\[\].errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - **breaking** `return-type-changed`: response.data\[\].publications\[\].finished\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.data\[\].publications\[\].started\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.data\[\].publications\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -535,28 +677,46 @@
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `releases.get()`
+  - **breaking** `return-type-changed`: response.approvals\[\].approved\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.approvals\[\].approved\_sha type changed: string -&gt; GitSha
   - `return-type-changed`: response.approvals\[\].source enum values removed: "draft\_pr", "source\_pr"
   - **breaking** `return-type-changed`: response.approvals\[\].source enum values added: "draft\_pull\_request", "source\_pull\_request"
   - **breaking** `return-type-changed`: response.checks\[\].commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.checks\[\].observed\_at type changed: string \| null -&gt; Date \| null
   - `return-type-changed`: response.checks\[\].status enum value removed: "pending"
   - **breaking** `return-type-changed`: response.checks\[\].status enum value added: "queued"
   - **breaking** `return-type-changed`: response.commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.import\_provenance.imported\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.publications\[\].created\_at type changed: string -&gt; Date
   - `return-type-changed`: response.publications\[\].errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - **breaking** `return-type-changed`: response.publications\[\].finished\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.publications\[\].started\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.publications\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `releases.retry()`
+  - **breaking** `return-type-changed`: response.approvals\[\].approved\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.approvals\[\].approved\_sha type changed: string -&gt; GitSha
   - `return-type-changed`: response.approvals\[\].source enum values removed: "draft\_pr", "source\_pr"
   - **breaking** `return-type-changed`: response.approvals\[\].source enum values added: "draft\_pull\_request", "source\_pull\_request"
   - **breaking** `return-type-changed`: response.checks\[\].commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.checks\[\].observed\_at type changed: string \| null -&gt; Date \| null
   - `return-type-changed`: response.checks\[\].status enum value removed: "pending"
   - **breaking** `return-type-changed`: response.checks\[\].status enum value added: "queued"
   - **breaking** `return-type-changed`: response.commit\_sha type changed: string -&gt; GitSha
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.import\_provenance.imported\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.publications\[\].created\_at type changed: string -&gt; Date
   - `return-type-changed`: response.publications\[\].errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - **breaking** `return-type-changed`: response.publications\[\].finished\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.publications\[\].started\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.publications\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -566,6 +726,8 @@
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `files.get()`
+  - **breaking** `return-type-changed`: response type changed: \{ /\*\* \* At most 24 KiB of the file starting at offset, en... -&gt; \{ /\*\* \* At most 24 KiB of the file starting at offset, en...
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -575,17 +737,24 @@
 - `packages.generate()`
   - **breaking** `body-field-type-changed`: request body.target.type enum value removed: "go\_cli"
   - **breaking** `body-field-type-changed`: request body.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariables
+  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
+  - `body-field-type-changed`: request body.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
+  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
   - **breaking** `body-field-type-changed`: request body.config.cli.update\_notice removed \(was boolean\)
+  - **breaking** `body-field-type-changed`: request body.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
   - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `body-field-type-changed`: request body.config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
   - `body-field-type-changed`: request body.config.retries.idempotency\_header added: string \(optional\)
   - `body-field-type-changed`: request body.config.naming added: NamingConfig \(optional\)
   - **breaking** `body-field-removed`: request body.go\_sdk removed \(was GoSdkDescriptor\)
+  - **breaking** `return-type-changed`: response.claim.expires\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.coverage.generated removed \(was number\)
   - **breaking** `return-type-changed`: response.coverage.omitted removed \(was number\)
   - **breaking** `return-type-changed`: response.coverage.total removed \(was number\)
   - `return-type-changed`: response.coverage.generated\_count added: number \(required\)
   - `return-type-changed`: response.coverage.omitted\_count added: number \(required\)
   - `return-type-changed`: response.coverage.total\_count added: number \(required\)
+  - **breaking** `return-type-changed`: response.download.expires\_at type changed: string -&gt; Date
   - `documentation-changed`: summary or description changed
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -603,24 +772,35 @@
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `organization.get()`
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `documentation-changed`: summary or description changed
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `apiKeys.list()`
+  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.data\[\].last\_used\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `apiKeys.get()`
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.last\_used\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `apiKeys.revoke()`
+  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.last\_used\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -631,9 +811,16 @@
 
 ### Package contract (breaking)
 - **Breaking:** Node.js requirement changed: `>=20` -> `>=22`
+- **Breaking:** SDK declaration `ApiKey.created_at` removed
+- **Breaking:** SDK declaration `ApiKey.last_used_at` removed
 - SDK declaration `ApiKey.object` changed
+- **Breaking:** SDK declaration `ApiKey.request_id` removed
 - SDK declaration `ApiKey.status` changed
+- **Breaking:** SDK declaration `ApiKey.updated_at` removed
+- **Breaking:** SDK declaration `ApiKeyList.has_more` removed
+- **Breaking:** SDK declaration `ApiKeyList.next_cursor` removed
 - SDK declaration `ApiKeyList.object` changed
+- **Breaking:** SDK declaration `ApiKeyList.request_id` removed
 - **Breaking:** SDK declaration `ApiKeyListRead` removed
 - **Breaking:** SDK declaration `ApiKeyRead` removed
 - **Breaking:** SDK declaration `ApiKeyResponseRead` removed
@@ -646,25 +833,59 @@
 - SDK declaration `ApiResponseError` changed
 - SDK declaration `ApiResponseError.body` changed
 - SDK declaration `ApiResponseError.new` changed
-- SDK declaration `AuthenticationConfig.credential_variables` changed
-- SDK declaration `AuthenticationConfigResponse.credential_variables` changed
-- SDK declaration `BadGatewayError` changed
+- **Breaking:** SDK declaration `AuthenticationConfig.approval_url` removed
+- **Breaking:** SDK declaration `AuthenticationConfig.credential_parameters` removed
+- **Breaking:** SDK declaration `AuthenticationConfig.credential_variables` removed
+- **Breaking:** SDK declaration `AuthenticationConfig.identity_verification` removed
+- **Breaking:** SDK declaration `AuthenticationConfig.oauth_application` removed
+- **Breaking:** SDK declaration `AuthenticationConfig.oauth_applications` removed
+- **Breaking:** SDK declaration `AuthenticationConfig.oauth_server` removed
+- **Breaking:** SDK declaration `AuthenticationConfigResponse.approval_url` removed
+- **Breaking:** SDK declaration `AuthenticationConfigResponse.credential_parameters` removed
+- **Breaking:** SDK declaration `AuthenticationConfigResponse.credential_variables` removed
+- **Breaking:** SDK declaration `AuthenticationConfigResponse.identity_verification` removed
+- **Breaking:** SDK declaration `AuthenticationConfigResponse.oauth_application` removed
+- **Breaking:** SDK declaration `AuthenticationConfigResponse.oauth_applications` removed
+- **Breaking:** SDK declaration `AuthenticationConfigResponse.oauth_server` removed
+- **Breaking:** SDK declaration `AuthenticationEnvironment.oauth_application` removed
+- **Breaking:** SDK declaration `AuthenticationEnvironmentResponse.oauth_application` removed
+- **Breaking:** SDK declaration `BadGatewayError` removed
+- **Breaking:** SDK declaration `CliBehavior.changelog_url` removed
+- **Breaking:** SDK declaration `CliBehavior.command_name` removed
+- **Breaking:** SDK declaration `CliBehavior.mcp_url` removed
+- **Breaking:** SDK declaration `CliBehavior.skills_repo` removed
+- **Breaking:** SDK declaration `CliBehavior.support_url` removed
 - **Breaking:** SDK declaration `CliBehavior.update_notice` removed
+- **Breaking:** SDK declaration `CliBehaviorResponse.changelog_url` removed
+- **Breaking:** SDK declaration `CliBehaviorResponse.command_name` removed
+- **Breaking:** SDK declaration `CliBehaviorResponse.mcp_url` removed
+- **Breaking:** SDK declaration `CliBehaviorResponse.skills_repo` removed
+- **Breaking:** SDK declaration `CliBehaviorResponse.support_url` removed
 - **Breaking:** SDK declaration `CliBehaviorResponse.update_notice` removed
+- **Breaking:** SDK declaration `CompatibilityApproval.approved_at` removed
+- **Breaking:** SDK declaration `CompatibilityApproval.approved_by` removed
+- **Breaking:** SDK declaration `CompatibilityApproval.approved_sha` removed
 - SDK declaration `CompatibilityApproval.source` changed
 - **Breaking:** SDK declaration `CompatibilityApprovalRead` removed
+- **Breaking:** SDK declaration `Config.docs_index_url` removed
+- **Breaking:** SDK declaration `Config.docs_url` removed
 - **Breaking:** SDK declaration `ConfigRead` removed
+- **Breaking:** SDK declaration `CreateProjectRequest.auto_generate` removed
 - **Breaking:** SDK declaration `CreateProjectRequestRead` removed
 - SDK declaration `DeletedDelivery.object` changed
+- **Breaking:** SDK declaration `DeletedDelivery.request_id` removed
 - **Breaking:** SDK declaration `DeletedDeliveryRead` removed
 - SDK declaration `DeletedProject.object` changed
+- **Breaking:** SDK declaration `DeletedProject.request_id` removed
 - **Breaking:** SDK declaration `DeletedProjectRead` removed
 - SDK declaration `DeletedTarget.object` changed
+- **Breaking:** SDK declaration `DeletedTarget.request_id` removed
 - **Breaking:** SDK declaration `DeletedTargetRead` removed
 - SDK declaration `DeliveriesCreateError` changed
 - SDK declaration `DeliveriesDeleteError` changed
 - SDK declaration `DeliveriesGetError` changed
 - SDK declaration `DeliveriesListError` changed
+- **Breaking:** SDK declaration `DeliveriesListParams.target_id` removed
 - SDK declaration `DeliveriesResource.create` changed
 - SDK declaration `DeliveriesResource.delete` changed
 - SDK declaration `DeliveriesResource.get` changed
@@ -674,39 +895,73 @@
 - SDK declaration `Delivery` changed
 - **Breaking:** SDK declaration `DeliveryCreateRequestRead` removed
 - **Breaking:** SDK declaration `DeliveryInputRead` removed
+- **Breaking:** SDK declaration `DeliveryList.has_more` removed
+- **Breaking:** SDK declaration `DeliveryList.next_cursor` removed
 - SDK declaration `DeliveryList.object` changed
+- **Breaking:** SDK declaration `DeliveryList.request_id` removed
 - **Breaking:** SDK declaration `DeliveryListRead` removed
 - **Breaking:** SDK declaration `DeliveryRead` removed
+- **Breaking:** SDK declaration `DeliveryResponse.created_at` removed
+- **Breaking:** SDK declaration `DeliveryResponse.hosted_mcp` removed
+- **Breaking:** SDK declaration `DeliveryResponse.last_event` removed
 - SDK declaration `DeliveryResponse.object` changed
+- **Breaking:** SDK declaration `DeliveryResponse.request_id` removed
+- **Breaking:** SDK declaration `DeliveryResponse.required_checks` removed
 - SDK declaration `DeliveryResponse.status` changed
+- **Breaking:** SDK declaration `DeliveryResponse.target_id` removed
 - SDK declaration `DeliveryResponse.type` changed
+- **Breaking:** SDK declaration `DeliveryResponse.updated_at` removed
 - **Breaking:** SDK declaration `DeliveryResponseRead` removed
 - **Breaking:** SDK declaration `DeliveryUpdateRequestRead` removed
+- **Breaking:** SDK declaration `Diagnostic.authoring_brief` removed
 - SDK declaration `Diagnostic.category` changed
 - SDK declaration `Diagnostic.object` changed
+- **Breaking:** SDK declaration `Diagnostic.owner_decision_required` removed
 - SDK declaration `Diagnostic.severity` changed
 - SDK declaration `Diagnostic.surfaces` changed
 - SDK declaration `DiagnosticFix.type` changed
 - **Breaking:** SDK declaration `DiagnosticFixRead` removed
+- **Breaking:** SDK declaration `DiagnosticLocation.file_id` removed
+- **Breaking:** SDK declaration `DiagnosticLocation.file_path` removed
+- **Breaking:** SDK declaration `DiagnosticPolicy.fail_on` removed
+- **Breaking:** SDK declaration `DiagnosticPolicy.only_new` removed
 - **Breaking:** SDK declaration `DiagnosticPolicyRead` removed
-- SDK declaration `DiagnosticPolicyResponse.fail_on` changed
+- **Breaking:** SDK declaration `DiagnosticPolicyResponse.fail_on` removed
+- **Breaking:** SDK declaration `DiagnosticPolicyResponse.only_new` removed
 - **Breaking:** SDK declaration `DiagnosticPolicyResponseRead` removed
 - **Breaking:** SDK declaration `DiagnosticRead` removed
+- **Breaking:** SDK declaration `DiagnosticSummary.baseline_spec_revision_id` removed
+- **Breaking:** SDK declaration `DiagnosticSummary.blocking_count` removed
+- **Breaking:** SDK declaration `DiagnosticSummary.error_count` removed
 - SDK declaration `DiagnosticSummary.status` changed
+- **Breaking:** SDK declaration `DiagnosticSummary.suggestion_count` removed
+- **Breaking:** SDK declaration `DiagnosticSummary.warning_count` removed
 - **Breaking:** SDK declaration `DiagnosticSummaryRead` removed
+- **Breaking:** SDK declaration `DiagnosticSuppression.rule_id` removed
+- **Breaking:** SDK declaration `DiagnosticSuppressionResponse.rule_id` removed
 - SDK declaration `DiagnosticWarning.code` changed
 - **Breaking:** SDK declaration `DiagnosticWarningRead` removed
 - SDK declaration `DomainError` changed
 - **Breaking:** SDK declaration `DomainErrorRead` removed
 - SDK declaration `Draft.changes` changed
 - **Breaking:** SDK declaration `Draft.conflicts` removed
+- **Breaking:** SDK declaration `Draft.created_at` removed
 - **Breaking:** SDK declaration `Draft.customized_files` removed
-- SDK declaration `Draft.history_recovery` changed
+- **Breaking:** SDK declaration `Draft.generation_id` removed
+- **Breaking:** SDK declaration `Draft.head_sha` removed
+- **Breaking:** SDK declaration `Draft.history_recovery` removed
 - SDK declaration `Draft.object` changed
+- **Breaking:** SDK declaration `Draft.project_id` removed
+- **Breaking:** SDK declaration `Draft.pull_request` removed
 - SDK declaration `Draft.reason` changed
+- **Breaking:** SDK declaration `Draft.release_id` removed
+- **Breaking:** SDK declaration `Draft.request_id` removed
 - SDK declaration `Draft.status` changed
+- **Breaking:** SDK declaration `Draft.target_id` removed
+- **Breaking:** SDK declaration `Draft.updated_at` removed
 - **Breaking:** SDK declaration `Draft.version` removed
-- SDK declaration `Draft.version_source` changed
+- **Breaking:** SDK declaration `Draft.version_next` removed
+- **Breaking:** SDK declaration `Draft.version_source` removed
 - SDK declaration `DraftCompatibility.api` changed
 - SDK declaration `DraftCompatibility.package` changed
 - **Breaking:** SDK declaration `DraftCompatibilityRead` removed
@@ -720,22 +975,37 @@
 - SDK declaration `DraftFileConflict.type` changed
 - **Breaking:** SDK declaration `DraftFileConflictRead` removed
 - SDK declaration `DraftFileHistory.change` changed
+- **Breaking:** SDK declaration `DraftFileHistory.draft_differs` removed
 - **Breaking:** SDK declaration `DraftFileHistoryRead` removed
+- **Breaking:** SDK declaration `DraftFileList.has_more` removed
+- **Breaking:** SDK declaration `DraftFileList.next_cursor` removed
 - SDK declaration `DraftFileList.object` changed
+- **Breaking:** SDK declaration `DraftFileList.request_id` removed
 - **Breaking:** SDK declaration `DraftFileListRead` removed
 - **Breaking:** SDK declaration `DraftFileRead` removed
+- **Breaking:** SDK declaration `DraftHistoryRecovery.default_sha` removed
+- **Breaking:** SDK declaration `DraftHistoryRecovery.head_sha` removed
+- **Breaking:** SDK declaration `DraftHistoryRecovery.preserved_branch` removed
+- **Breaking:** SDK declaration `DraftList.has_more` removed
+- **Breaking:** SDK declaration `DraftList.next_cursor` removed
 - SDK declaration `DraftList.object` changed
+- **Breaking:** SDK declaration `DraftList.request_id` removed
 - **Breaking:** SDK declaration `DraftListRead` removed
 - **Breaking:** SDK declaration `DraftRead` removed
+- **Breaking:** SDK declaration `DraftRecoverRequest.expected_default_sha` removed
+- **Breaking:** SDK declaration `DraftRecoverRequest.expected_head_sha` removed
+- **Breaking:** SDK declaration `DraftResolveRequest.expected_head_sha` removed
 - **Breaking:** SDK declaration `DraftResolveRequestRead` removed
 - **Breaking:** SDK declaration `DraftResponseRead` removed
 - SDK declaration `DraftStatus` changed
+- **Breaking:** SDK declaration `DraftUpdateRequest.version_next` removed
 - **Breaking:** SDK declaration `DraftVersion` removed
 - **Breaking:** SDK declaration `DraftVersionRead` removed
 - SDK declaration `DraftsGetError` changed
 - SDK declaration `DraftsListError` changed
 - **Breaking:** SDK declaration `DraftsListFilesError` removed
 - **Breaking:** SDK declaration `DraftsListFilesParams` removed
+- **Breaking:** SDK declaration `DraftsListParams.target_id` removed
 - SDK declaration `DraftsRecoverError` changed
 - SDK declaration `DraftsResolveError` changed
 - SDK declaration `DraftsResource.get` changed
@@ -747,43 +1017,75 @@
 - SDK declaration `DraftsUpdateError` changed
 - SDK declaration `ErrorCode` changed
 - SDK declaration `ErrorDetail.code` changed
+- **Breaking:** SDK declaration `ErrorDetail.docs_url` removed
 - SDK declaration `ErrorDetail.in` changed
 - SDK declaration `ErrorDetail.phase` changed
+- **Breaking:** SDK declaration `ErrorDetail.suggested_action` removed
+- **Breaking:** SDK declaration `ErrorDetail.target_id` removed
 - SDK declaration `ErrorDetail.type` changed
 - **Breaking:** SDK declaration `ErrorDetailRead` removed
+- **Breaking:** SDK declaration `ErrorModel.request_id` removed
 - **Breaking:** SDK declaration `ErrorModelRead` removed
+- **Breaking:** SDK declaration `FileList.has_more` removed
+- **Breaking:** SDK declaration `FileList.next_cursor` removed
 - SDK declaration `FileList.object` changed
+- **Breaking:** SDK declaration `FileList.request_id` removed
 - **Breaking:** SDK declaration `FileListRead` removed
+- **Breaking:** SDK declaration `FileModel.created_at` removed
 - SDK declaration `FileModel.encoding` changed
 - SDK declaration `FileModel.mode` changed
 - SDK declaration `FileModel.object` changed
+- **Breaking:** SDK declaration `FileModel.size_bytes` removed
 - **Breaking:** SDK declaration `FileModelRead` removed
+- SDK declaration `FileResponse` changed
 - **Breaking:** SDK declaration `FileResponseRead` removed
 - SDK declaration `FilesGetError` changed
 - SDK declaration `FilesResource.get` changed
+- **Breaking:** SDK declaration `GenerateProjectRequest.target_id` removed
 - **Breaking:** SDK declaration `GenerateRequest.go_sdk` removed
+- **Breaking:** SDK declaration `GenerateRequest.module_path` removed
+- **Breaking:** SDK declaration `GenerateRequest.package_name` removed
 - SDK declaration `GenerateRequest.target` changed
 - **Breaking:** SDK declaration `GenerateRequestRead` removed
 - SDK declaration `GeneratedFile.mode` changed
 - **Breaking:** SDK declaration `GeneratedFileRead` removed
+- **Breaking:** SDK declaration `Generation.created_at` removed
+- **Breaking:** SDK declaration `Generation.file_count` removed
 - SDK declaration `Generation.object` changed
+- **Breaking:** SDK declaration `Generation.project_id` removed
+- **Breaking:** SDK declaration `Generation.runtime_ms` removed
+- **Breaking:** SDK declaration `Generation.spec_revision_id` removed
 - SDK declaration `Generation.status` changed
+- **Breaking:** SDK declaration `Generation.target_id` removed
 - SDK declaration `Generation.trigger` changed
 - SDK declaration `Generation.type` changed
+- **Breaking:** SDK declaration `Generation.updated_at` removed
+- **Breaking:** SDK declaration `GenerationBatch.request_id` removed
 - **Breaking:** SDK declaration `GenerationBatchRead` removed
 - **Breaking:** SDK declaration `GenerationBatchWrite` removed
 - **Breaking:** SDK declaration `GenerationCoverage.generated` removed
 - **Breaking:** SDK declaration `GenerationCoverage.omitted` removed
+- **Breaking:** SDK declaration `GenerationCoverage.omitted_operations` removed
 - SDK declaration `GenerationCoverage.reason` changed
+- **Breaking:** SDK declaration `GenerationCoverage.signup_url` removed
 - **Breaking:** SDK declaration `GenerationCoverage.total` removed
+- **Breaking:** SDK declaration `GenerationCoverage.upgrade_url` removed
 - **Breaking:** SDK declaration `GenerationCoverageRead` removed
+- **Breaking:** SDK declaration `GenerationDownload.expires_at` removed
+- **Breaking:** SDK declaration `GenerationDownload.file_count` removed
+- **Breaking:** SDK declaration `GenerationDownload.size_bytes` removed
+- **Breaking:** SDK declaration `GenerationList.has_more` removed
+- **Breaking:** SDK declaration `GenerationList.next_cursor` removed
 - SDK declaration `GenerationList.object` changed
+- **Breaking:** SDK declaration `GenerationList.request_id` removed
 - **Breaking:** SDK declaration `GenerationListRead` removed
 - **Breaking:** SDK declaration `GenerationListWrite` removed
 - **Breaking:** SDK declaration `GenerationRead` removed
 - **Breaking:** SDK declaration `GenerationResponseRead` removed
 - **Breaking:** SDK declaration `GenerationResponseWrite` removed
+- SDK declaration `GenerationResult.claim` changed
 - SDK declaration `GenerationResult.object` changed
+- **Breaking:** SDK declaration `GenerationResult.request_id` removed
 - **Breaking:** SDK declaration `GenerationResultRead` removed
 - SDK declaration `GenerationStatus` changed
 - **Breaking:** SDK declaration `GenerationWrite` removed
@@ -791,39 +1093,86 @@
 - SDK declaration `GenerationsListError` changed
 - **Breaking:** SDK declaration `GenerationsListFilesError` removed
 - **Breaking:** SDK declaration `GenerationsListFilesParams` removed
+- **Breaking:** SDK declaration `GenerationsListParams.project_id` removed
+- **Breaking:** SDK declaration `GenerationsListParams.target_id` removed
 - SDK declaration `GenerationsResource.get` changed
 - SDK declaration `GenerationsResource.list` changed
 - **Breaking:** SDK declaration `GenerationsResource.listFiles` removed
 - SDK declaration `GenerationsResource.wait` changed
 - **Breaking:** SDK declaration `GeneratorKind` removed
 - **Breaking:** SDK declaration `GoSdkDescriptor` removed
+- **Breaking:** SDK declaration `GraphqlSettings.api_key_header` removed
+- **Breaking:** SDK declaration `GraphqlSettings.error_types` removed
+- **Breaking:** SDK declaration `GraphqlSettings.page_size` removed
 - **Breaking:** SDK declaration `GraphqlSettingsRead` removed
+- **Breaking:** SDK declaration `GraphqlSettingsResponse.api_key_header` removed
 - SDK declaration `GraphqlSettingsResponse.auth` changed
+- **Breaking:** SDK declaration `GraphqlSettingsResponse.error_types` removed
+- **Breaking:** SDK declaration `GraphqlSettingsResponse.page_size` removed
 - SDK declaration `GraphqlSettingsResponse.scalars` changed
 - **Breaking:** SDK declaration `GraphqlSettingsResponseRead` removed
+- **Breaking:** SDK declaration `HostedMcpDelivery.created_at` removed
+- **Breaking:** SDK declaration `HostedMcpDelivery.hosted_mcp` removed
 - SDK declaration `HostedMcpDelivery.object` changed
 - SDK declaration `HostedMcpDelivery.status` changed
+- **Breaking:** SDK declaration `HostedMcpDelivery.target_id` removed
+- **Breaking:** SDK declaration `HostedMcpDelivery.updated_at` removed
+- **Breaking:** SDK declaration `HostedMcpDeliveryCreateRequest.target_id` removed
 - **Breaking:** SDK declaration `HostedMcpDeliveryRead` removed
+- SDK declaration `IdentityVerification` changed
+- SDK declaration `IdentityVerificationResponse` changed
+- **Breaking:** SDK declaration `InitialTargetFields.release_channel` removed
 - SDK declaration `InitialTargetFields.type` changed
 - **Breaking:** SDK declaration `InitialTargetFieldsRead` removed
-- SDK declaration `InternalServerError` changed
+- **Breaking:** SDK declaration `InternalServerError` removed
 - SDK declaration `ListObject` changed
-- SDK declaration `McpBehavior.reference_resolvers` changed
+- SDK declaration `McpBehavior.access` changed
+- **Breaking:** SDK declaration `McpBehavior.reference_resolvers` removed
+- **Breaking:** SDK declaration `McpBehavior.registry_name` removed
+- **Breaking:** SDK declaration `McpBehavior.tool_descriptions` removed
+- **Breaking:** SDK declaration `McpBehavior.tool_mode` removed
 - **Breaking:** SDK declaration `McpBehaviorRead` removed
-- SDK declaration `McpBehaviorResponse.reference_resolvers` changed
-- SDK declaration `McpBehaviorResponse.tool_mode` changed
+- SDK declaration `McpBehaviorResponse.access` changed
+- **Breaking:** SDK declaration `McpBehaviorResponse.reference_resolvers` removed
+- **Breaking:** SDK declaration `McpBehaviorResponse.registry_name` removed
+- **Breaking:** SDK declaration `McpBehaviorResponse.tool_descriptions` removed
+- **Breaking:** SDK declaration `McpBehaviorResponse.tool_mode` removed
 - **Breaking:** SDK declaration `McpBehaviorResponseRead` removed
+- **Breaking:** SDK declaration `OAuthApplication.client_auth_method` removed
+- **Breaking:** SDK declaration `OAuthApplication.client_id` removed
+- **Breaking:** SDK declaration `OAuthApplication.login_method` removed
+- **Breaking:** SDK declaration `OAuthApplication.organization_parameter` removed
+- **Breaking:** SDK declaration `OAuthApplication.redirect_uri` removed
 - **Breaking:** SDK declaration `OAuthApplicationRead` removed
-- SDK declaration `OAuthApplicationResponse.client_auth_method` changed
-- SDK declaration `OAuthApplicationResponse.login_method` changed
-- SDK declaration `OAuthApplicationResponse.organization_parameter` changed
+- **Breaking:** SDK declaration `OAuthApplicationResponse.client_auth_method` removed
+- **Breaking:** SDK declaration `OAuthApplicationResponse.client_id` removed
+- **Breaking:** SDK declaration `OAuthApplicationResponse.login_method` removed
+- **Breaking:** SDK declaration `OAuthApplicationResponse.organization_parameter` removed
+- **Breaking:** SDK declaration `OAuthApplicationResponse.redirect_uri` removed
 - **Breaking:** SDK declaration `OAuthApplicationResponseRead` removed
+- **Breaking:** SDK declaration `OAuthServer.authorization_url` removed
+- **Breaking:** SDK declaration `OAuthServer.device_authorization_url` removed
+- **Breaking:** SDK declaration `OAuthServer.discovery_url` removed
+- **Breaking:** SDK declaration `OAuthServer.token_url` removed
+- **Breaking:** SDK declaration `OAuthServerResponse.authorization_url` removed
+- **Breaking:** SDK declaration `OAuthServerResponse.device_authorization_url` removed
+- **Breaking:** SDK declaration `OAuthServerResponse.discovery_url` removed
+- **Breaking:** SDK declaration `OAuthServerResponse.token_url` removed
+- **Breaking:** SDK declaration `Organization.created_at` removed
 - SDK declaration `Organization.object` changed
 - SDK declaration `Organization.plan` changed
+- **Breaking:** SDK declaration `Organization.request_id` removed
+- **Breaking:** SDK declaration `Organization.updated_at` removed
 - SDK declaration `OrganizationGetError` changed
 - **Breaking:** SDK declaration `OrganizationRead` removed
 - SDK declaration `OrganizationResource.get` changed
 - **Breaking:** SDK declaration `OrganizationWrite` removed
+- **Breaking:** SDK declaration `PackageBehavior.go_package_name` removed
+- **Breaking:** SDK declaration `PackageBehavior.license_text` removed
+- **Breaking:** SDK declaration `PackageBehaviorResponse.go_package_name` removed
+- **Breaking:** SDK declaration `PackageBehaviorResponse.license_text` removed
+- **Breaking:** SDK declaration `PackageCheck.commit_sha` removed
+- **Breaking:** SDK declaration `PackageCheck.observed_at` removed
 - SDK declaration `PackageCheck.source` changed
 - SDK declaration `PackageCheck.status` changed
 - **Breaking:** SDK declaration `PackageCheckRead` removed
@@ -831,7 +1180,24 @@
 - SDK declaration `PackagesGenerateError` changed
 - SDK declaration `PackagesResource.download` changed
 - SDK declaration `PackagesResource.generate` changed
+- SDK declaration `Page.new` changed
+- **Breaking:** SDK declaration `PaginationRule.cursor_param` removed
+- **Breaking:** SDK declaration `PaginationRule.has_more_field` removed
+- **Breaking:** SDK declaration `PaginationRule.id_field` removed
+- **Breaking:** SDK declaration `PaginationRule.items_field` removed
+- **Breaking:** SDK declaration `PaginationRule.limit_param` removed
+- **Breaking:** SDK declaration `PaginationRule.next_cursor_field` removed
+- **Breaking:** SDK declaration `PaginationRule.offset_param` removed
+- **Breaking:** SDK declaration `PaginationRule.page_param` removed
 - **Breaking:** SDK declaration `PaginationRuleRead` removed
+- **Breaking:** SDK declaration `PaginationRuleResponse.cursor_param` removed
+- **Breaking:** SDK declaration `PaginationRuleResponse.has_more_field` removed
+- **Breaking:** SDK declaration `PaginationRuleResponse.id_field` removed
+- **Breaking:** SDK declaration `PaginationRuleResponse.items_field` removed
+- **Breaking:** SDK declaration `PaginationRuleResponse.limit_param` removed
+- **Breaking:** SDK declaration `PaginationRuleResponse.next_cursor_field` removed
+- **Breaking:** SDK declaration `PaginationRuleResponse.offset_param` removed
+- **Breaking:** SDK declaration `PaginationRuleResponse.page_param` removed
 - SDK declaration `PaginationRuleResponse.style` changed
 - **Breaking:** SDK declaration `PaginationRuleResponseRead` removed
 - SDK declaration `PayloadTooLargeError` changed
@@ -843,10 +1209,22 @@
 - SDK declaration `PreconditionFailedError` changed
 - SDK declaration `PreconditionFailedError.body` changed
 - SDK declaration `PreconditionFailedError.new` changed
+- **Breaking:** SDK declaration `Project.auto_generate` removed
+- **Breaking:** SDK declaration `Project.created_at` removed
 - SDK declaration `Project.object` changed
+- **Breaking:** SDK declaration `Project.request_id` removed
+- **Breaking:** SDK declaration `Project.spec_id` removed
+- **Breaking:** SDK declaration `Project.updated_at` removed
+- **Breaking:** SDK declaration `ProjectConfig.docs_index_url` removed
+- **Breaking:** SDK declaration `ProjectConfig.docs_url` removed
 - **Breaking:** SDK declaration `ProjectConfigRead` removed
+- **Breaking:** SDK declaration `ProjectConfigResponse.docs_index_url` removed
+- **Breaking:** SDK declaration `ProjectConfigResponse.docs_url` removed
 - **Breaking:** SDK declaration `ProjectConfigResponseRead` removed
+- **Breaking:** SDK declaration `ProjectList.has_more` removed
+- **Breaking:** SDK declaration `ProjectList.next_cursor` removed
 - SDK declaration `ProjectList.object` changed
+- **Breaking:** SDK declaration `ProjectList.request_id` removed
 - **Breaking:** SDK declaration `ProjectListRead` removed
 - **Breaking:** SDK declaration `ProjectListWrite` removed
 - **Breaking:** SDK declaration `ProjectRead` removed
@@ -865,33 +1243,68 @@
 - SDK declaration `ProjectsResource.list` changed
 - SDK declaration `ProjectsResource.update` changed
 - SDK declaration `ProjectsUpdateError` changed
+- **Breaking:** SDK declaration `Publication.artifact_digest` removed
+- **Breaking:** SDK declaration `Publication.created_at` removed
+- **Breaking:** SDK declaration `Publication.finished_at` removed
+- **Breaking:** SDK declaration `Publication.registry_url` removed
+- **Breaking:** SDK declaration `Publication.run_url` removed
+- **Breaking:** SDK declaration `Publication.runtime_ms` removed
+- **Breaking:** SDK declaration `Publication.started_at` removed
 - SDK declaration `Publication.status` changed
 - SDK declaration `Publication.type` changed
+- **Breaking:** SDK declaration `Publication.updated_at` removed
 - **Breaking:** SDK declaration `PublicationRead` removed
-- SDK declaration `RateLimitedError` changed
+- **Breaking:** SDK declaration `RateLimitedError` removed
+- **Breaking:** SDK declaration `ReadmeBehavior.quickstart_operation` removed
+- **Breaking:** SDK declaration `ReadmeBehaviorResponse.quickstart_operation` removed
+- **Breaking:** SDK declaration `Release.commit_sha` removed
+- **Breaking:** SDK declaration `Release.created_at` removed
+- **Breaking:** SDK declaration `Release.generation_id` removed
+- **Breaking:** SDK declaration `Release.import_provenance` removed
 - SDK declaration `Release.object` changed
 - SDK declaration `Release.origin` changed
-- SDK declaration `Release.release_channel` changed
+- **Breaking:** SDK declaration `Release.release_channel` removed
+- **Breaking:** SDK declaration `Release.request_id` removed
+- **Breaking:** SDK declaration `Release.spec_revision_id` removed
+- **Breaking:** SDK declaration `Release.target_id` removed
+- **Breaking:** SDK declaration `Release.updated_at` removed
+- **Breaking:** SDK declaration `ReleaseList.has_more` removed
+- **Breaking:** SDK declaration `ReleaseList.next_cursor` removed
 - SDK declaration `ReleaseList.object` changed
+- **Breaking:** SDK declaration `ReleaseList.request_id` removed
 - **Breaking:** SDK declaration `ReleaseListRead` removed
 - **Breaking:** SDK declaration `ReleaseRead` removed
 - **Breaking:** SDK declaration `ReleaseResponseRead` removed
 - SDK declaration `ReleasesGetError` changed
 - SDK declaration `ReleasesListError` changed
+- **Breaking:** SDK declaration `ReleasesListParams.target_id` removed
 - SDK declaration `ReleasesResource.get` changed
 - SDK declaration `ReleasesResource.list` changed
 - SDK declaration `ReleasesResource.retry` changed
 - SDK declaration `ReleasesRetryError` changed
+- **Breaking:** SDK declaration `RepositoryDelivery.created_at` removed
+- **Breaking:** SDK declaration `RepositoryDelivery.last_event` removed
 - SDK declaration `RepositoryDelivery.object` changed
+- **Breaking:** SDK declaration `RepositoryDelivery.required_checks` removed
 - SDK declaration `RepositoryDelivery.status` changed
+- **Breaking:** SDK declaration `RepositoryDelivery.target_id` removed
+- **Breaking:** SDK declaration `RepositoryDelivery.updated_at` removed
+- **Breaking:** SDK declaration `RepositoryDeliveryCreateRequest.target_id` removed
 - **Breaking:** SDK declaration `RepositoryDeliveryCreateRequestRead` removed
+- **Breaking:** SDK declaration `RepositoryDeliveryEvent.created_at` removed
 - SDK declaration `RepositoryDeliveryEvent.status` changed
 - **Breaking:** SDK declaration `RepositoryDeliveryEventRead` removed
 - **Breaking:** SDK declaration `RepositoryDeliveryInputRead` removed
 - SDK declaration `RepositoryDeliveryIssue.code` changed
 - **Breaking:** SDK declaration `RepositoryDeliveryIssueRead` removed
 - **Breaking:** SDK declaration `RepositoryDeliveryRead` removed
+- **Breaking:** SDK declaration `RepositoryDeliverySettings.module_path` removed
+- **Breaking:** SDK declaration `RepositoryDeliverySettings.package_name` removed
 - SDK declaration `RepositoryDeliverySettings.provider` changed
+- **Breaking:** SDK declaration `RepositoryDeliverySettings.publish_on_merge` removed
+- **Breaking:** SDK declaration `RepositoryDeliverySettingsInput.module_path` removed
+- **Breaking:** SDK declaration `RepositoryDeliverySettingsInput.package_name` removed
+- **Breaking:** SDK declaration `RepositoryDeliverySettingsInput.publish_on_merge` removed
 - **Breaking:** SDK declaration `RepositoryDeliverySettingsInputRead` removed
 - **Breaking:** SDK declaration `RepositoryDeliverySettingsRead` removed
 - SDK declaration `RepositoryReferenceResponse.provider` changed
@@ -903,22 +1316,54 @@
 - SDK declaration `RepositorySpecSourceSettings.provider` changed
 - **Breaking:** SDK declaration `RepositorySpecSourceSettingsInputRead` removed
 - **Breaking:** SDK declaration `RepositorySpecSourceSettingsRead` removed
+- **Breaking:** SDK declaration `ResponseMetadata.request_id` removed
+- **Breaking:** SDK declaration `RetryTuning.initial_delay_ms` removed
+- **Breaking:** SDK declaration `RetryTuning.max_delay_ms` removed
+- **Breaking:** SDK declaration `RetryTuning.max_retries` removed
+- SDK declaration `RetryTuning.operations` changed
+- **Breaking:** SDK declaration `RetryTuning.retry_non_idempotent` removed
+- **Breaking:** SDK declaration `RetryTuningResponse.initial_delay_ms` removed
+- **Breaking:** SDK declaration `RetryTuningResponse.max_delay_ms` removed
+- **Breaking:** SDK declaration `RetryTuningResponse.max_retries` removed
+- SDK declaration `RetryTuningResponse.operations` changed
+- **Breaking:** SDK declaration `RetryTuningResponse.retry_non_idempotent` removed
+- **Breaking:** SDK declaration `Spec.created_at` removed
+- **Breaking:** SDK declaration `Spec.diagnostic_policy` removed
 - SDK declaration `Spec.format` changed
 - SDK declaration `Spec.object` changed
+- **Breaking:** SDK declaration `Spec.project_id` removed
+- **Breaking:** SDK declaration `Spec.request_id` removed
+- **Breaking:** SDK declaration `Spec.revision_latest_id` removed
 - SDK declaration `Spec.source` changed
+- **Breaking:** SDK declaration `Spec.updated_at` removed
+- **Breaking:** SDK declaration `SpecFields.diagnostic_policy` removed
 - **Breaking:** SDK declaration `SpecFieldsRead` removed
 - **Breaking:** SDK declaration `SpecInputRead` removed
 - **Breaking:** SDK declaration `SpecPatchRead` removed
 - SDK declaration `SpecPatchResponse.op` changed
 - **Breaking:** SDK declaration `SpecPatchResponseRead` removed
 - **Breaking:** SDK declaration `SpecRead` removed
+- **Breaking:** SDK declaration `SpecRevision.created_at` removed
+- **Breaking:** SDK declaration `SpecRevision.diagnostic_summary` removed
+- **Breaking:** SDK declaration `SpecRevision.file_count` removed
 - SDK declaration `SpecRevision.format` changed
 - SDK declaration `SpecRevision.object` changed
+- **Breaking:** SDK declaration `SpecRevision.patch_diagnostics` removed
+- **Breaking:** SDK declaration `SpecRevision.project_id` removed
+- **Breaking:** SDK declaration `SpecRevision.request_id` removed
+- **Breaking:** SDK declaration `SpecRevision.size_bytes` removed
+- **Breaking:** SDK declaration `SpecRevision.spec_id` removed
 - SDK declaration `SpecRevisionFile` changed
+- **Breaking:** SDK declaration `SpecRevisionFileList.has_more` removed
+- **Breaking:** SDK declaration `SpecRevisionFileList.next_cursor` removed
 - SDK declaration `SpecRevisionFileList.object` changed
+- **Breaking:** SDK declaration `SpecRevisionFileList.request_id` removed
 - **Breaking:** SDK declaration `SpecRevisionFileListRead` removed
 - **Breaking:** SDK declaration `SpecRevisionFileRead` removed
+- **Breaking:** SDK declaration `SpecRevisionList.has_more` removed
+- **Breaking:** SDK declaration `SpecRevisionList.next_cursor` removed
 - SDK declaration `SpecRevisionList.object` changed
+- **Breaking:** SDK declaration `SpecRevisionList.request_id` removed
 - **Breaking:** SDK declaration `SpecRevisionListRead` removed
 - **Breaking:** SDK declaration `SpecRevisionRead` removed
 - **Breaking:** SDK declaration `SpecRevisionResponseRead` removed
@@ -928,6 +1373,7 @@
 - SDK declaration `SpecRevisionsListError` changed
 - **Breaking:** SDK declaration `SpecRevisionsListFilesError` removed
 - **Breaking:** SDK declaration `SpecRevisionsListFilesParams` removed
+- **Breaking:** SDK declaration `SpecRevisionsListParams.spec_id` removed
 - SDK declaration `SpecRevisionsResource.get` changed
 - SDK declaration `SpecRevisionsResource.list` changed
 - **Breaking:** SDK declaration `SpecRevisionsResource.listFiles` removed
@@ -935,6 +1381,7 @@
 - **Breaking:** SDK declaration `SpecSourceInputRead` removed
 - **Breaking:** SDK declaration `SpecSourceRead` removed
 - **Breaking:** SDK declaration `SpecSourceWrite` removed
+- **Breaking:** SDK declaration `SpecUpdateRequest.diagnostic_policy` removed
 - **Breaking:** SDK declaration `SpecUpdateRequestRead` removed
 - **Breaking:** SDK declaration `SpecWrite` removed
 - SDK declaration `SpecsGetError` changed
@@ -943,28 +1390,61 @@
 - SDK declaration `SpecsResource.refresh` changed
 - SDK declaration `SpecsResource.update` changed
 - SDK declaration `SpecsUpdateError` changed
+- **Breaking:** SDK declaration `Target.created_at` removed
 - **Breaking:** SDK declaration `Target.dependency` removed
+- **Breaking:** SDK declaration `Target.draft_id` removed
 - SDK declaration `Target.object` changed
-- SDK declaration `Target.release_channel` changed
+- **Breaking:** SDK declaration `Target.project_id` removed
+- **Breaking:** SDK declaration `Target.release_channel` removed
+- **Breaking:** SDK declaration `Target.request_id` removed
+- **Breaking:** SDK declaration `Target.spec_id` removed
 - SDK declaration `Target.status` changed
 - SDK declaration `Target.type` changed
+- **Breaking:** SDK declaration `Target.updated_at` removed
+- **Breaking:** SDK declaration `Target.version_current` removed
+- **Breaking:** SDK declaration `TargetAuthenticationConfig.oauth_application` removed
+- **Breaking:** SDK declaration `TargetAuthenticationConfigResponse.oauth_application` removed
+- **Breaking:** SDK declaration `TargetAuthenticationEnvironment.oauth_application` removed
+- **Breaking:** SDK declaration `TargetAuthenticationEnvironmentResponse.oauth_application` removed
+- **Breaking:** SDK declaration `TargetChecks.repository_required` removed
 - **Breaking:** SDK declaration `TargetChecksRead` removed
 - SDK declaration `TargetChecksResponse.generated` changed
+- **Breaking:** SDK declaration `TargetChecksResponse.repository_required` removed
 - **Breaking:** SDK declaration `TargetChecksResponseRead` removed
+- **Breaking:** SDK declaration `TargetCliBehavior.changelog_url` removed
+- **Breaking:** SDK declaration `TargetCliBehavior.command_name` removed
+- **Breaking:** SDK declaration `TargetCliBehavior.mcp_url` removed
+- **Breaking:** SDK declaration `TargetCliBehavior.skills_repo` removed
+- **Breaking:** SDK declaration `TargetCliBehavior.support_url` removed
 - **Breaking:** SDK declaration `TargetCliBehavior.update_notice` removed
+- **Breaking:** SDK declaration `TargetCliBehaviorResponse.changelog_url` removed
+- **Breaking:** SDK declaration `TargetCliBehaviorResponse.command_name` removed
+- **Breaking:** SDK declaration `TargetCliBehaviorResponse.mcp_url` removed
+- **Breaking:** SDK declaration `TargetCliBehaviorResponse.skills_repo` removed
+- **Breaking:** SDK declaration `TargetCliBehaviorResponse.support_url` removed
 - **Breaking:** SDK declaration `TargetCliBehaviorResponse.update_notice` removed
+- **Breaking:** SDK declaration `TargetConfig.docs_index_url` removed
+- **Breaking:** SDK declaration `TargetConfig.docs_url` removed
 - **Breaking:** SDK declaration `TargetConfigRead` removed
+- **Breaking:** SDK declaration `TargetConfigResponse.docs_index_url` removed
+- **Breaking:** SDK declaration `TargetConfigResponse.docs_url` removed
 - **Breaking:** SDK declaration `TargetConfigResponseRead` removed
+- **Breaking:** SDK declaration `TargetCreateRequest.project_id` removed
+- **Breaking:** SDK declaration `TargetCreateRequest.release_channel` removed
 - SDK declaration `TargetCreateRequest.type` changed
 - **Breaking:** SDK declaration `TargetCreateRequestRead` removed
 - **Breaking:** SDK declaration `TargetDependency` removed
 - **Breaking:** SDK declaration `TargetDependencyRead` removed
+- **Breaking:** SDK declaration `TargetList.has_more` removed
+- **Breaking:** SDK declaration `TargetList.next_cursor` removed
 - SDK declaration `TargetList.object` changed
+- **Breaking:** SDK declaration `TargetList.request_id` removed
 - **Breaking:** SDK declaration `TargetListRead` removed
 - **Breaking:** SDK declaration `TargetListWrite` removed
 - **Breaking:** SDK declaration `TargetRead` removed
 - **Breaking:** SDK declaration `TargetResponseRead` removed
 - **Breaking:** SDK declaration `TargetResponseWrite` removed
+- **Breaking:** SDK declaration `TargetUpdateRequest.release_channel` removed
 - **Breaking:** SDK declaration `TargetUpdateRequestRead` removed
 - **Breaking:** SDK declaration `TargetWrite` removed
 - SDK declaration `TargetsAdoptError` changed
@@ -972,6 +1452,7 @@
 - SDK declaration `TargetsDeleteError` changed
 - SDK declaration `TargetsGetError` changed
 - SDK declaration `TargetsListError` changed
+- **Breaking:** SDK declaration `TargetsListParams.project_id` removed
 - SDK declaration `TargetsResource.adopt` changed
 - SDK declaration `TargetsResource.create` changed
 - SDK declaration `TargetsResource.delete` changed
@@ -979,6 +1460,7 @@
 - SDK declaration `TargetsResource.list` changed
 - SDK declaration `TargetsResource.update` changed
 - SDK declaration `TargetsUpdateError` changed
+- SDK declaration `TransportError.code` changed
 - SDK declaration `TypeshipClient.apiKeys.get` changed
 - SDK declaration `TypeshipClient.apiKeys.list` changed
 - SDK declaration `TypeshipClient.apiKeys.revoke` changed
@@ -1022,60 +1504,519 @@
 - SDK declaration `TypeshipClient.targets.get` changed
 - SDK declaration `TypeshipClient.targets.list` changed
 - SDK declaration `TypeshipClient.targets.update` changed
+- **Breaking:** SDK declaration `UpdateProjectRequest.auto_generate` removed
 - **Breaking:** SDK declaration `UpdateProjectRequestRead` removed
 - **Breaking:** SDK declaration `UrlSpecInputRead` removed
 - **Breaking:** SDK declaration `UrlSpecSourceInputRead` removed
+- **Breaking:** SDK declaration `UrlSpecSourceSettings.headers_configured` removed
 - **Breaking:** SDK declaration `UrlSpecSourceSettingsInputRead` removed
 - **Breaking:** SDK declaration `UrlSpecSourceSettingsWrite` removed
 - **Breaking:** SDK declaration `UrlSpecSourceWrite` removed
+- SDK declaration `ApiError.attempts` added
+- SDK declaration `ApiError.docsUrl` added
+- **Breaking:** SDK declaration `ApiError.errors` added
+- SDK declaration `ApiError.field` added
+- SDK declaration `ApiError.idempotencyKey` added
+- SDK declaration `ApiError.idempotent` added
+- SDK declaration `ApiError.retryable` added
+- SDK declaration `ApiError.suggestedAction` added
+- SDK declaration `ApiError.type` added
+- SDK declaration `ApiErrorEntry` added
+- **Breaking:** SDK declaration `ApiKey.createdAt` added
+- **Breaking:** SDK declaration `ApiKey.lastUsedAt` added
+- SDK declaration `ApiKey.requestId` added
+- **Breaking:** SDK declaration `ApiKey.updatedAt` added
+- **Breaking:** SDK declaration `ApiKeyList.hasMore` added
+- **Breaking:** SDK declaration `ApiKeyList.nextCursor` added
+- **Breaking:** SDK declaration `ApiKeyList.requestId` added
 - SDK declaration `ApiPromise` added
+- SDK declaration `ApiResponseError.attempts` added
+- SDK declaration `ApiResponseError.docsUrl` added
+- **Breaking:** SDK declaration `ApiResponseError.errors` added
+- SDK declaration `ApiResponseError.field` added
+- SDK declaration `ApiResponseError.idempotencyKey` added
+- SDK declaration `ApiResponseError.idempotent` added
+- SDK declaration `ApiResponseError.retryable` added
+- SDK declaration `ApiResponseError.suggestedAction` added
+- SDK declaration `ApiResponseError.type` added
+- SDK declaration `AuthenticationConfig.approvalUrl` added
+- SDK declaration `AuthenticationConfig.credentialParameters` added
+- SDK declaration `AuthenticationConfig.credentialVariables` added
+- SDK declaration `AuthenticationConfig.identityVerification` added
+- SDK declaration `AuthenticationConfig.oauthApplication` added
+- SDK declaration `AuthenticationConfig.oauthApplications` added
+- SDK declaration `AuthenticationConfig.oauthServer` added
+- SDK declaration `AuthenticationConfigResponse.approvalUrl` added
+- SDK declaration `AuthenticationConfigResponse.credentialParameters` added
+- SDK declaration `AuthenticationConfigResponse.credentialVariables` added
+- SDK declaration `AuthenticationConfigResponse.identityVerification` added
+- SDK declaration `AuthenticationConfigResponse.oauthApplication` added
+- SDK declaration `AuthenticationConfigResponse.oauthApplications` added
+- SDK declaration `AuthenticationConfigResponse.oauthServer` added
+- SDK declaration `AuthenticationEnvironment.oauthApplication` added
+- SDK declaration `AuthenticationEnvironmentResponse.oauthApplication` added
+- SDK declaration `BadRequestError.attempts` added
+- SDK declaration `BadRequestError.docsUrl` added
+- **Breaking:** SDK declaration `BadRequestError.errors` added
+- SDK declaration `BadRequestError.field` added
+- SDK declaration `BadRequestError.idempotencyKey` added
+- SDK declaration `BadRequestError.idempotent` added
+- SDK declaration `BadRequestError.retryable` added
+- SDK declaration `BadRequestError.suggestedAction` added
+- SDK declaration `BadRequestError.type` added
 - SDK declaration `BasicCredentialVariables` added
 - SDK declaration `BasicCredentialVariablesResponse` added
+- SDK declaration `CliBehavior.changelogUrl` added
+- SDK declaration `CliBehavior.commandName` added
+- SDK declaration `CliBehavior.mcpUrl` added
+- SDK declaration `CliBehavior.skillsRepo` added
+- SDK declaration `CliBehavior.supportUrl` added
+- SDK declaration `CliBehaviorResponse.changelogUrl` added
+- SDK declaration `CliBehaviorResponse.commandName` added
+- SDK declaration `CliBehaviorResponse.mcpUrl` added
+- SDK declaration `CliBehaviorResponse.skillsRepo` added
+- SDK declaration `CliBehaviorResponse.supportUrl` added
+- **Breaking:** SDK declaration `CompatibilityApproval.approvedAt` added
+- **Breaking:** SDK declaration `CompatibilityApproval.approvedBy` added
+- **Breaking:** SDK declaration `CompatibilityApproval.approvedSha` added
+- SDK declaration `Config.docsIndexUrl` added
+- SDK declaration `Config.docsUrl` added
 - SDK declaration `Config.naming` added
-- **Breaking:** SDK declaration `Draft.conflict_count` added
-- **Breaking:** SDK declaration `Draft.conflict_decided_count` added
-- **Breaking:** SDK declaration `Draft.customized_file_count` added
-- **Breaking:** SDK declaration `Draft.version_bump_required` added
-- **Breaking:** SDK declaration `Draft.version_correct` added
-- **Breaking:** SDK declaration `Draft.version_previous` added
+- SDK declaration `ConflictError.attempts` added
+- SDK declaration `ConflictError.docsUrl` added
+- **Breaking:** SDK declaration `ConflictError.errors` added
+- SDK declaration `ConflictError.field` added
+- SDK declaration `ConflictError.idempotencyKey` added
+- SDK declaration `ConflictError.idempotent` added
+- SDK declaration `ConflictError.retryable` added
+- SDK declaration `ConflictError.suggestedAction` added
+- SDK declaration `ConflictError.type` added
+- SDK declaration `CreateProjectRequest.autoGenerate` added
+- **Breaking:** SDK declaration `DeletedDelivery.requestId` added
+- **Breaking:** SDK declaration `DeletedProject.requestId` added
+- **Breaking:** SDK declaration `DeletedTarget.requestId` added
+- SDK declaration `DeliveriesListParams.targetId` added
+- **Breaking:** SDK declaration `DeliveryList.hasMore` added
+- **Breaking:** SDK declaration `DeliveryList.nextCursor` added
+- **Breaking:** SDK declaration `DeliveryList.requestId` added
+- **Breaking:** SDK declaration `DeliveryResponse.createdAt` added
+- SDK declaration `DeliveryResponse.hostedMcp` added
+- SDK declaration `DeliveryResponse.lastEvent` added
+- **Breaking:** SDK declaration `DeliveryResponse.requestId` added
+- SDK declaration `DeliveryResponse.requiredChecks` added
+- **Breaking:** SDK declaration `DeliveryResponse.targetId` added
+- **Breaking:** SDK declaration `DeliveryResponse.updatedAt` added
+- **Breaking:** SDK declaration `Diagnostic.authoringBrief` added
+- **Breaking:** SDK declaration `Diagnostic.ownerDecisionRequired` added
+- SDK declaration `DiagnosticLocation.fileId` added
+- SDK declaration `DiagnosticLocation.filePath` added
+- **Breaking:** SDK declaration `DiagnosticPolicy.failOn` added
+- **Breaking:** SDK declaration `DiagnosticPolicy.onlyNew` added
+- **Breaking:** SDK declaration `DiagnosticPolicyResponse.failOn` added
+- **Breaking:** SDK declaration `DiagnosticPolicyResponse.onlyNew` added
+- **Breaking:** SDK declaration `DiagnosticSummary.baselineSpecRevisionId` added
+- **Breaking:** SDK declaration `DiagnosticSummary.blockingCount` added
+- **Breaking:** SDK declaration `DiagnosticSummary.errorCount` added
+- **Breaking:** SDK declaration `DiagnosticSummary.suggestionCount` added
+- **Breaking:** SDK declaration `DiagnosticSummary.warningCount` added
+- **Breaking:** SDK declaration `DiagnosticSuppression.ruleId` added
+- **Breaking:** SDK declaration `DiagnosticSuppressionResponse.ruleId` added
+- **Breaking:** SDK declaration `Draft.conflictCount` added
+- **Breaking:** SDK declaration `Draft.conflictDecidedCount` added
+- **Breaking:** SDK declaration `Draft.createdAt` added
+- **Breaking:** SDK declaration `Draft.customizedFileCount` added
+- **Breaking:** SDK declaration `Draft.generationId` added
+- **Breaking:** SDK declaration `Draft.headSha` added
+- SDK declaration `Draft.historyRecovery` added
+- **Breaking:** SDK declaration `Draft.projectId` added
+- **Breaking:** SDK declaration `Draft.pullRequest` added
+- **Breaking:** SDK declaration `Draft.releaseId` added
+- SDK declaration `Draft.requestId` added
+- **Breaking:** SDK declaration `Draft.targetId` added
+- **Breaking:** SDK declaration `Draft.updatedAt` added
+- **Breaking:** SDK declaration `Draft.versionBumpRequired` added
+- **Breaking:** SDK declaration `Draft.versionCorrect` added
+- **Breaking:** SDK declaration `Draft.versionNext` added
+- **Breaking:** SDK declaration `Draft.versionPrevious` added
+- **Breaking:** SDK declaration `Draft.versionSource` added
 - SDK declaration `DraftContentDecision` added
 - SDK declaration `DraftDeleteDecision` added
+- **Breaking:** SDK declaration `DraftFileHistory.draftDiffers` added
+- **Breaking:** SDK declaration `DraftFileList.hasMore` added
+- **Breaking:** SDK declaration `DraftFileList.nextCursor` added
+- **Breaking:** SDK declaration `DraftFileList.requestId` added
+- **Breaking:** SDK declaration `DraftHistoryRecovery.defaultSha` added
+- **Breaking:** SDK declaration `DraftHistoryRecovery.headSha` added
+- **Breaking:** SDK declaration `DraftHistoryRecovery.preservedBranch` added
 - SDK declaration `DraftKeepDecision` added
+- **Breaking:** SDK declaration `DraftList.hasMore` added
+- **Breaking:** SDK declaration `DraftList.nextCursor` added
+- **Breaking:** SDK declaration `DraftList.requestId` added
+- **Breaking:** SDK declaration `DraftRecoverRequest.expectedDefaultSha` added
+- **Breaking:** SDK declaration `DraftRecoverRequest.expectedHeadSha` added
+- **Breaking:** SDK declaration `DraftResolveRequest.expectedHeadSha` added
+- **Breaking:** SDK declaration `DraftUpdateRequest.versionNext` added
 - SDK declaration `DraftsFilesListError` added
 - SDK declaration `DraftsFilesListParams` added
 - SDK declaration `DraftsFilesResource` added
 - SDK declaration `DraftsGetParams` added
+- SDK declaration `DraftsListParams.targetId` added
 - SDK declaration `DraftsResource.files` added
+- **Breaking:** SDK declaration `ErrorDetail.docsUrl` added
+- **Breaking:** SDK declaration `ErrorDetail.suggestedAction` added
+- SDK declaration `ErrorDetail.targetId` added
+- **Breaking:** SDK declaration `ErrorModel.requestId` added
 - SDK declaration `FileChange` added
-- **Breaking:** SDK declaration `GenerationCoverage.generated_count` added
-- **Breaking:** SDK declaration `GenerationCoverage.omitted_count` added
-- **Breaking:** SDK declaration `GenerationCoverage.total_count` added
+- **Breaking:** SDK declaration `FileList.hasMore` added
+- **Breaking:** SDK declaration `FileList.nextCursor` added
+- **Breaking:** SDK declaration `FileList.requestId` added
+- **Breaking:** SDK declaration `FileModel.createdAt` added
+- **Breaking:** SDK declaration `FileModel.sizeBytes` added
+- SDK declaration `ForbiddenError.attempts` added
+- SDK declaration `ForbiddenError.docsUrl` added
+- **Breaking:** SDK declaration `ForbiddenError.errors` added
+- SDK declaration `ForbiddenError.field` added
+- SDK declaration `ForbiddenError.idempotencyKey` added
+- SDK declaration `ForbiddenError.idempotent` added
+- SDK declaration `ForbiddenError.retryable` added
+- SDK declaration `ForbiddenError.suggestedAction` added
+- SDK declaration `ForbiddenError.type` added
+- SDK declaration `GenerateProjectRequest.targetId` added
+- SDK declaration `GenerateRequest.modulePath` added
+- SDK declaration `GenerateRequest.packageName` added
+- **Breaking:** SDK declaration `Generation.createdAt` added
+- **Breaking:** SDK declaration `Generation.fileCount` added
+- **Breaking:** SDK declaration `Generation.projectId` added
+- **Breaking:** SDK declaration `Generation.runtimeMs` added
+- **Breaking:** SDK declaration `Generation.specRevisionId` added
+- **Breaking:** SDK declaration `Generation.targetId` added
+- **Breaking:** SDK declaration `Generation.updatedAt` added
+- **Breaking:** SDK declaration `GenerationBatch.requestId` added
+- **Breaking:** SDK declaration `GenerationCoverage.generatedCount` added
+- **Breaking:** SDK declaration `GenerationCoverage.omittedCount` added
+- **Breaking:** SDK declaration `GenerationCoverage.omittedOperations` added
+- SDK declaration `GenerationCoverage.signupUrl` added
+- **Breaking:** SDK declaration `GenerationCoverage.totalCount` added
+- SDK declaration `GenerationCoverage.upgradeUrl` added
+- **Breaking:** SDK declaration `GenerationDownload.expiresAt` added
+- **Breaking:** SDK declaration `GenerationDownload.fileCount` added
+- **Breaking:** SDK declaration `GenerationDownload.sizeBytes` added
+- **Breaking:** SDK declaration `GenerationList.hasMore` added
+- **Breaking:** SDK declaration `GenerationList.nextCursor` added
+- **Breaking:** SDK declaration `GenerationList.requestId` added
+- **Breaking:** SDK declaration `GenerationResult.requestId` added
 - SDK declaration `GenerationsFilesListError` added
 - SDK declaration `GenerationsFilesListParams` added
 - SDK declaration `GenerationsFilesResource` added
+- SDK declaration `GenerationsListParams.projectId` added
+- SDK declaration `GenerationsListParams.targetId` added
 - SDK declaration `GenerationsResource.files` added
 - SDK declaration `GitSha` added
 - SDK declaration `GitShaInput` added
+- SDK declaration `GraphqlSettings.apiKeyHeader` added
+- SDK declaration `GraphqlSettings.errorTypes` added
+- SDK declaration `GraphqlSettings.pageSize` added
+- SDK declaration `GraphqlSettingsResponse.apiKeyHeader` added
+- SDK declaration `GraphqlSettingsResponse.errorTypes` added
+- SDK declaration `GraphqlSettingsResponse.pageSize` added
+- **Breaking:** SDK declaration `HostedMcpDelivery.createdAt` added
+- **Breaking:** SDK declaration `HostedMcpDelivery.hostedMcp` added
+- **Breaking:** SDK declaration `HostedMcpDelivery.targetId` added
+- **Breaking:** SDK declaration `HostedMcpDelivery.updatedAt` added
+- **Breaking:** SDK declaration `HostedMcpDeliveryCreateRequest.targetId` added
+- SDK declaration `InitialTargetFields.releaseChannel` added
+- SDK declaration `McpBehavior.referenceResolvers` added
+- SDK declaration `McpBehavior.registryName` added
+- SDK declaration `McpBehavior.toolDescriptions` added
+- SDK declaration `McpBehavior.toolMode` added
+- SDK declaration `McpBehaviorResponse.referenceResolvers` added
+- SDK declaration `McpBehaviorResponse.registryName` added
+- SDK declaration `McpBehaviorResponse.toolDescriptions` added
+- SDK declaration `McpBehaviorResponse.toolMode` added
 - SDK declaration `NamingConfig` added
 - SDK declaration `NamingConfigResponse` added
+- SDK declaration `NotFoundError.attempts` added
+- SDK declaration `NotFoundError.docsUrl` added
+- **Breaking:** SDK declaration `NotFoundError.errors` added
+- SDK declaration `NotFoundError.field` added
+- SDK declaration `NotFoundError.idempotencyKey` added
+- SDK declaration `NotFoundError.idempotent` added
+- SDK declaration `NotFoundError.retryable` added
+- SDK declaration `NotFoundError.suggestedAction` added
+- SDK declaration `NotFoundError.type` added
+- SDK declaration `NotModifiedError.attempts` added
+- SDK declaration `NotModifiedError.docsUrl` added
+- **Breaking:** SDK declaration `NotModifiedError.errors` added
+- SDK declaration `NotModifiedError.field` added
+- SDK declaration `NotModifiedError.idempotencyKey` added
+- SDK declaration `NotModifiedError.idempotent` added
+- SDK declaration `NotModifiedError.retryable` added
+- SDK declaration `NotModifiedError.suggestedAction` added
+- SDK declaration `NotModifiedError.type` added
+- SDK declaration `OAuthApplication.clientAuthMethod` added
+- **Breaking:** SDK declaration `OAuthApplication.clientId` added
+- SDK declaration `OAuthApplication.loginMethod` added
+- SDK declaration `OAuthApplication.organizationParameter` added
+- SDK declaration `OAuthApplication.redirectUri` added
+- SDK declaration `OAuthApplicationResponse.clientAuthMethod` added
+- **Breaking:** SDK declaration `OAuthApplicationResponse.clientId` added
+- SDK declaration `OAuthApplicationResponse.loginMethod` added
+- SDK declaration `OAuthApplicationResponse.organizationParameter` added
+- SDK declaration `OAuthApplicationResponse.redirectUri` added
+- SDK declaration `OAuthServer.authorizationUrl` added
+- SDK declaration `OAuthServer.deviceAuthorizationUrl` added
+- SDK declaration `OAuthServer.discoveryUrl` added
+- SDK declaration `OAuthServer.tokenUrl` added
+- SDK declaration `OAuthServerResponse.authorizationUrl` added
+- SDK declaration `OAuthServerResponse.deviceAuthorizationUrl` added
+- SDK declaration `OAuthServerResponse.discoveryUrl` added
+- SDK declaration `OAuthServerResponse.tokenUrl` added
+- **Breaking:** SDK declaration `Organization.createdAt` added
+- **Breaking:** SDK declaration `Organization.requestId` added
+- **Breaking:** SDK declaration `Organization.updatedAt` added
+- SDK declaration `PackageBehavior.goPackageName` added
+- SDK declaration `PackageBehavior.licenseText` added
+- SDK declaration `PackageBehaviorResponse.goPackageName` added
+- SDK declaration `PackageBehaviorResponse.licenseText` added
+- **Breaking:** SDK declaration `PackageCheck.commitSha` added
+- **Breaking:** SDK declaration `PackageCheck.observedAt` added
+- SDK declaration `PaginationRule.cursorParam` added
+- SDK declaration `PaginationRule.hasMoreField` added
+- SDK declaration `PaginationRule.idField` added
+- **Breaking:** SDK declaration `PaginationRule.itemsField` added
+- SDK declaration `PaginationRule.limitParam` added
+- SDK declaration `PaginationRule.nextCursorField` added
+- SDK declaration `PaginationRule.offsetParam` added
+- SDK declaration `PaginationRule.pageParam` added
+- SDK declaration `PaginationRuleResponse.cursorParam` added
+- SDK declaration `PaginationRuleResponse.hasMoreField` added
+- SDK declaration `PaginationRuleResponse.idField` added
+- **Breaking:** SDK declaration `PaginationRuleResponse.itemsField` added
+- SDK declaration `PaginationRuleResponse.limitParam` added
+- SDK declaration `PaginationRuleResponse.nextCursorField` added
+- SDK declaration `PaginationRuleResponse.offsetParam` added
+- SDK declaration `PaginationRuleResponse.pageParam` added
+- SDK declaration `PayloadError.attempts` added
+- SDK declaration `PayloadError.docsUrl` added
+- **Breaking:** SDK declaration `PayloadError.errors` added
+- SDK declaration `PayloadError.field` added
+- SDK declaration `PayloadError.idempotencyKey` added
+- SDK declaration `PayloadError.idempotent` added
+- SDK declaration `PayloadError.retryable` added
+- SDK declaration `PayloadError.suggestedAction` added
+- SDK declaration `PayloadError.type` added
+- SDK declaration `PayloadTooLargeError.attempts` added
+- SDK declaration `PayloadTooLargeError.docsUrl` added
+- **Breaking:** SDK declaration `PayloadTooLargeError.errors` added
+- SDK declaration `PayloadTooLargeError.field` added
+- SDK declaration `PayloadTooLargeError.idempotencyKey` added
+- SDK declaration `PayloadTooLargeError.idempotent` added
+- SDK declaration `PayloadTooLargeError.retryable` added
+- SDK declaration `PayloadTooLargeError.suggestedAction` added
+- SDK declaration `PayloadTooLargeError.type` added
+- SDK declaration `PaymentRequiredError.attempts` added
+- SDK declaration `PaymentRequiredError.docsUrl` added
+- **Breaking:** SDK declaration `PaymentRequiredError.errors` added
+- SDK declaration `PaymentRequiredError.field` added
+- SDK declaration `PaymentRequiredError.idempotencyKey` added
+- SDK declaration `PaymentRequiredError.idempotent` added
+- SDK declaration `PaymentRequiredError.retryable` added
+- SDK declaration `PaymentRequiredError.suggestedAction` added
+- SDK declaration `PaymentRequiredError.type` added
+- SDK declaration `PreconditionFailedError.attempts` added
+- SDK declaration `PreconditionFailedError.docsUrl` added
+- **Breaking:** SDK declaration `PreconditionFailedError.errors` added
+- SDK declaration `PreconditionFailedError.field` added
+- SDK declaration `PreconditionFailedError.idempotencyKey` added
+- SDK declaration `PreconditionFailedError.idempotent` added
+- SDK declaration `PreconditionFailedError.retryable` added
+- SDK declaration `PreconditionFailedError.suggestedAction` added
+- SDK declaration `PreconditionFailedError.type` added
+- **Breaking:** SDK declaration `Project.autoGenerate` added
+- **Breaking:** SDK declaration `Project.createdAt` added
+- SDK declaration `Project.requestId` added
+- **Breaking:** SDK declaration `Project.specId` added
+- **Breaking:** SDK declaration `Project.updatedAt` added
+- SDK declaration `ProjectConfig.docsIndexUrl` added
+- SDK declaration `ProjectConfig.docsUrl` added
 - SDK declaration `ProjectConfig.naming` added
+- SDK declaration `ProjectConfigResponse.docsIndexUrl` added
+- SDK declaration `ProjectConfigResponse.docsUrl` added
 - SDK declaration `ProjectConfigResponse.naming` added
+- **Breaking:** SDK declaration `ProjectList.hasMore` added
+- **Breaking:** SDK declaration `ProjectList.nextCursor` added
+- **Breaking:** SDK declaration `ProjectList.requestId` added
+- **Breaking:** SDK declaration `Publication.artifactDigest` added
+- **Breaking:** SDK declaration `Publication.createdAt` added
+- **Breaking:** SDK declaration `Publication.finishedAt` added
+- **Breaking:** SDK declaration `Publication.registryUrl` added
+- **Breaking:** SDK declaration `Publication.runUrl` added
+- **Breaking:** SDK declaration `Publication.runtimeMs` added
+- **Breaking:** SDK declaration `Publication.startedAt` added
+- **Breaking:** SDK declaration `Publication.updatedAt` added
+- SDK declaration `RateLimitError.attempts` added
+- SDK declaration `RateLimitError.docsUrl` added
+- **Breaking:** SDK declaration `RateLimitError.errors` added
+- SDK declaration `RateLimitError.field` added
+- SDK declaration `RateLimitError.idempotencyKey` added
+- SDK declaration `RateLimitError.idempotent` added
+- SDK declaration `RateLimitError.retryable` added
+- SDK declaration `RateLimitError.suggestedAction` added
+- SDK declaration `RateLimitError.type` added
+- SDK declaration `ReadmeBehavior.quickstartOperation` added
+- SDK declaration `ReadmeBehaviorResponse.quickstartOperation` added
 - SDK declaration `ReferenceResolver` added
 - SDK declaration `ReferenceResolverResponse` added
-- SDK declaration `RetryTuning.idempotency_header` added
-- SDK declaration `RetryTuningResponse.idempotency_header` added
+- **Breaking:** SDK declaration `Release.commitSha` added
+- **Breaking:** SDK declaration `Release.createdAt` added
+- **Breaking:** SDK declaration `Release.generationId` added
+- **Breaking:** SDK declaration `Release.importProvenance` added
+- **Breaking:** SDK declaration `Release.releaseChannel` added
+- SDK declaration `Release.requestId` added
+- **Breaking:** SDK declaration `Release.specRevisionId` added
+- **Breaking:** SDK declaration `Release.targetId` added
+- **Breaking:** SDK declaration `Release.updatedAt` added
+- **Breaking:** SDK declaration `ReleaseList.hasMore` added
+- **Breaking:** SDK declaration `ReleaseList.nextCursor` added
+- **Breaking:** SDK declaration `ReleaseList.requestId` added
+- SDK declaration `ReleasesListParams.targetId` added
+- **Breaking:** SDK declaration `RepositoryDelivery.createdAt` added
+- **Breaking:** SDK declaration `RepositoryDelivery.lastEvent` added
+- **Breaking:** SDK declaration `RepositoryDelivery.requiredChecks` added
+- **Breaking:** SDK declaration `RepositoryDelivery.targetId` added
+- **Breaking:** SDK declaration `RepositoryDelivery.updatedAt` added
+- **Breaking:** SDK declaration `RepositoryDeliveryCreateRequest.targetId` added
+- **Breaking:** SDK declaration `RepositoryDeliveryEvent.createdAt` added
+- **Breaking:** SDK declaration `RepositoryDeliverySettings.modulePath` added
+- **Breaking:** SDK declaration `RepositoryDeliverySettings.packageName` added
+- **Breaking:** SDK declaration `RepositoryDeliverySettings.publishOnMerge` added
+- SDK declaration `RepositoryDeliverySettingsInput.modulePath` added
+- SDK declaration `RepositoryDeliverySettingsInput.packageName` added
+- SDK declaration `RepositoryDeliverySettingsInput.publishOnMerge` added
+- **Breaking:** SDK declaration `ResponseMetadata.requestId` added
+- SDK declaration `RetryTuning.idempotencyHeader` added
+- SDK declaration `RetryTuning.initialDelayMs` added
+- SDK declaration `RetryTuning.maxDelayMs` added
+- SDK declaration `RetryTuning.maxRetries` added
+- SDK declaration `RetryTuning.retryNonIdempotent` added
+- SDK declaration `RetryTuningResponse.idempotencyHeader` added
+- SDK declaration `RetryTuningResponse.initialDelayMs` added
+- SDK declaration `RetryTuningResponse.maxDelayMs` added
+- SDK declaration `RetryTuningResponse.maxRetries` added
+- SDK declaration `RetryTuningResponse.retryNonIdempotent` added
+- SDK declaration `ServerError.attempts` added
+- SDK declaration `ServerError.docsUrl` added
+- **Breaking:** SDK declaration `ServerError.errors` added
+- SDK declaration `ServerError.field` added
+- SDK declaration `ServerError.idempotencyKey` added
+- SDK declaration `ServerError.idempotent` added
+- SDK declaration `ServerError.retryable` added
+- SDK declaration `ServerError.suggestedAction` added
+- SDK declaration `ServerError.type` added
+- **Breaking:** SDK declaration `Spec.createdAt` added
+- **Breaking:** SDK declaration `Spec.diagnosticPolicy` added
+- **Breaking:** SDK declaration `Spec.projectId` added
+- **Breaking:** SDK declaration `Spec.requestId` added
+- **Breaking:** SDK declaration `Spec.revisionLatestId` added
+- **Breaking:** SDK declaration `Spec.updatedAt` added
+- SDK declaration `SpecFields.diagnosticPolicy` added
+- **Breaking:** SDK declaration `SpecRevision.createdAt` added
+- SDK declaration `SpecRevision.diagnosticSummary` added
+- **Breaking:** SDK declaration `SpecRevision.fileCount` added
+- SDK declaration `SpecRevision.patchDiagnostics` added
+- **Breaking:** SDK declaration `SpecRevision.projectId` added
+- SDK declaration `SpecRevision.requestId` added
+- **Breaking:** SDK declaration `SpecRevision.sizeBytes` added
+- **Breaking:** SDK declaration `SpecRevision.specId` added
+- **Breaking:** SDK declaration `SpecRevisionFileList.hasMore` added
+- **Breaking:** SDK declaration `SpecRevisionFileList.nextCursor` added
+- **Breaking:** SDK declaration `SpecRevisionFileList.requestId` added
+- **Breaking:** SDK declaration `SpecRevisionList.hasMore` added
+- **Breaking:** SDK declaration `SpecRevisionList.nextCursor` added
+- **Breaking:** SDK declaration `SpecRevisionList.requestId` added
 - SDK declaration `SpecRevisionsFilesListError` added
 - SDK declaration `SpecRevisionsFilesListParams` added
 - SDK declaration `SpecRevisionsFilesResource` added
+- SDK declaration `SpecRevisionsListParams.specId` added
 - SDK declaration `SpecRevisionsResource.files` added
-- SDK declaration `TargetCliBehavior.unit_tests` added
-- SDK declaration `TargetCliBehaviorResponse.unit_tests` added
+- SDK declaration `SpecUpdateRequest.diagnosticPolicy` added
+- **Breaking:** SDK declaration `Target.createdAt` added
+- **Breaking:** SDK declaration `Target.draftId` added
+- **Breaking:** SDK declaration `Target.projectId` added
+- **Breaking:** SDK declaration `Target.releaseChannel` added
+- SDK declaration `Target.requestId` added
+- **Breaking:** SDK declaration `Target.specId` added
+- **Breaking:** SDK declaration `Target.updatedAt` added
+- **Breaking:** SDK declaration `Target.versionCurrent` added
+- SDK declaration `TargetAuthenticationConfig.oauthApplication` added
+- SDK declaration `TargetAuthenticationConfigResponse.oauthApplication` added
+- SDK declaration `TargetAuthenticationEnvironment.oauthApplication` added
+- SDK declaration `TargetAuthenticationEnvironmentResponse.oauthApplication` added
+- SDK declaration `TargetChecks.repositoryRequired` added
+- SDK declaration `TargetChecksResponse.repositoryRequired` added
+- SDK declaration `TargetCliBehavior.changelogUrl` added
+- SDK declaration `TargetCliBehavior.commandName` added
+- SDK declaration `TargetCliBehavior.mcpUrl` added
+- SDK declaration `TargetCliBehavior.skillsRepo` added
+- SDK declaration `TargetCliBehavior.supportUrl` added
+- SDK declaration `TargetCliBehavior.unitTests` added
+- SDK declaration `TargetCliBehaviorResponse.changelogUrl` added
+- SDK declaration `TargetCliBehaviorResponse.commandName` added
+- SDK declaration `TargetCliBehaviorResponse.mcpUrl` added
+- SDK declaration `TargetCliBehaviorResponse.skillsRepo` added
+- SDK declaration `TargetCliBehaviorResponse.supportUrl` added
+- SDK declaration `TargetCliBehaviorResponse.unitTests` added
+- SDK declaration `TargetConfig.docsIndexUrl` added
+- SDK declaration `TargetConfig.docsUrl` added
 - SDK declaration `TargetConfig.naming` added
+- SDK declaration `TargetConfigResponse.docsIndexUrl` added
+- SDK declaration `TargetConfigResponse.docsUrl` added
 - SDK declaration `TargetConfigResponse.naming` added
+- **Breaking:** SDK declaration `TargetCreateRequest.projectId` added
+- SDK declaration `TargetCreateRequest.releaseChannel` added
+- **Breaking:** SDK declaration `TargetList.hasMore` added
+- **Breaking:** SDK declaration `TargetList.nextCursor` added
+- **Breaking:** SDK declaration `TargetList.requestId` added
 - SDK declaration `TargetType` added
+- SDK declaration `TargetUpdateRequest.releaseChannel` added
+- SDK declaration `TargetsListParams.projectId` added
+- SDK declaration `TooManyRedirectsError` added
+- SDK declaration `TransportError.attempts` added
+- SDK declaration `TransportError.idempotencyKey` added
+- SDK declaration `TransportError.idempotent` added
 - SDK declaration `TypeshipClient.drafts.files` added
 - SDK declaration `TypeshipClient.generations.files` added
 - SDK declaration `TypeshipClient.specRevisions.files` added
+- SDK declaration `UnauthorizedError.attempts` added
+- SDK declaration `UnauthorizedError.docsUrl` added
+- **Breaking:** SDK declaration `UnauthorizedError.errors` added
+- SDK declaration `UnauthorizedError.field` added
+- SDK declaration `UnauthorizedError.idempotencyKey` added
+- SDK declaration `UnauthorizedError.idempotent` added
+- SDK declaration `UnauthorizedError.retryable` added
+- SDK declaration `UnauthorizedError.suggestedAction` added
+- SDK declaration `UnauthorizedError.type` added
+- SDK declaration `UnexpectedApiError.attempts` added
+- SDK declaration `UnexpectedApiError.docsUrl` added
+- **Breaking:** SDK declaration `UnexpectedApiError.errors` added
+- SDK declaration `UnexpectedApiError.field` added
+- SDK declaration `UnexpectedApiError.idempotencyKey` added
+- SDK declaration `UnexpectedApiError.idempotent` added
+- SDK declaration `UnexpectedApiError.retryable` added
+- SDK declaration `UnexpectedApiError.suggestedAction` added
+- SDK declaration `UnexpectedApiError.type` added
+- SDK declaration `UnprocessableEntityError.attempts` added
+- SDK declaration `UnprocessableEntityError.docsUrl` added
+- **Breaking:** SDK declaration `UnprocessableEntityError.errors` added
+- SDK declaration `UnprocessableEntityError.field` added
+- SDK declaration `UnprocessableEntityError.idempotencyKey` added
+- SDK declaration `UnprocessableEntityError.idempotent` added
+- SDK declaration `UnprocessableEntityError.retryable` added
+- SDK declaration `UnprocessableEntityError.suggestedAction` added
+- SDK declaration `UnprocessableEntityError.type` added
+- SDK declaration `UpdateProjectRequest.autoGenerate` added
+- **Breaking:** SDK declaration `UrlSpecSourceSettings.headersConfigured` added
+
 ## 0.27.0 (2026-09-30) (7 breaking)
 
 ### Package contract (breaking)

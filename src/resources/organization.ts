@@ -30,6 +30,10 @@ export class OrganizationResource {
       security: [{"apiKey":[]}],
       idempotent: true,
       schemaKey: "organization.get",
+      codec: {
+        response: "Organization",
+        errors: { "401": "ErrorModel", "403": "ErrorModel", "429": "ErrorModel", "500": "ErrorModel" },
+      },
       options,
     });
   }

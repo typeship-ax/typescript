@@ -55,11 +55,21 @@ export class DraftsResource {
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
-        target_id: params?.target_id,
+        target_id: params?.targetId,
         status: params?.status,
       },
       idempotent: true,
       schemaKey: "drafts.list",
+      codec: {
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     }, {
       style: "cursor",
@@ -68,6 +78,8 @@ export class DraftsResource {
       nextCursorField: "next_cursor",
       hasMoreField: "has_more",
       limitParam: "limit",
+      itemCodec: "Draft",
+      paramNames: { target_id: "targetId" },
     });
   }
 
@@ -92,6 +104,17 @@ export class DraftsResource {
       },
       idempotent: true,
       schemaKey: "drafts.get",
+      codec: {
+        response: "DraftResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -134,6 +157,22 @@ export class DraftsResource {
       body,
       errors: { "412": PreconditionFailedError },
       schemaKey: "drafts.update",
+      codec: {
+        body: "DraftUpdateRequest",
+        response: "DraftResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "412": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          "502": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -158,6 +197,19 @@ export class DraftsResource {
       security: [{"apiKey":[]}],
       body,
       schemaKey: "drafts.resolve",
+      codec: {
+        body: "DraftResolveRequest",
+        response: "DraftResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -180,6 +232,19 @@ export class DraftsResource {
       security: [{"apiKey":[]}],
       body,
       schemaKey: "drafts.recover",
+      codec: {
+        body: "DraftRecoverRequest",
+        response: "DraftResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -202,7 +267,7 @@ export interface DraftsListParams {
    */
   cursor?: string;
   /** Only Drafts of this Target. */
-  target_id?: TargetId;
+  targetId?: TargetId;
   /** Only Drafts with this status. */
   status?: DraftStatus;
 }

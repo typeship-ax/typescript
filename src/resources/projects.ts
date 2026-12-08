@@ -67,9 +67,24 @@ export class ProjectsResource {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
       body,
-      errors: { "402": PaymentRequiredError },
+      errors: { "402": PaymentRequiredError, "413": PayloadTooLargeError },
       idempotencyKey: "Idempotency-Key",
       schemaKey: "projects.create",
+      codec: {
+        body: "CreateProjectRequest",
+        response: "ProjectResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "402": "ErrorModel",
+          "403": "ErrorModel",
+          "409": "ErrorModel",
+          "413": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -91,6 +106,15 @@ export class ProjectsResource {
       },
       idempotent: true,
       schemaKey: "projects.list",
+      codec: {
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     }, {
       style: "cursor",
@@ -99,6 +123,7 @@ export class ProjectsResource {
       nextCursorField: "next_cursor",
       hasMoreField: "has_more",
       limitParam: "limit",
+      itemCodec: "Project",
     });
   }
 
@@ -116,6 +141,16 @@ export class ProjectsResource {
       security: [{"apiKey":[]}],
       idempotent: true,
       schemaKey: "projects.get",
+      codec: {
+        response: "ProjectResponse",
+        errors: {
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -155,6 +190,23 @@ export class ProjectsResource {
       body,
       errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
       schemaKey: "projects.update",
+      codec: {
+        body: "UpdateProjectRequest",
+        response: "ProjectResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "402": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "412": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          "502": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -184,6 +236,19 @@ export class ProjectsResource {
       errors: { "412": PreconditionFailedError },
       idempotent: true,
       schemaKey: "projects.delete",
+      codec: {
+        response: "DeletedProject",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "412": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          "502": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -222,6 +287,23 @@ export class ProjectsResource {
       errors: { "402": PaymentRequiredError, "413": PayloadTooLargeError },
       idempotencyKey: "Idempotency-Key",
       schemaKey: "projects.generate",
+      codec: {
+        body: "GenerateProjectRequest",
+        response: "GenerationBatch",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "402": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "413": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          "502": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -244,6 +326,7 @@ export type ProjectsCreateError =
   | PaymentRequiredError
   | ForbiddenError<ErrorModel>
   | ConflictError<ErrorModel>
+  | PayloadTooLargeError
   | UnprocessableEntityError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>

@@ -41,10 +41,20 @@ export class ReleasesResource {
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
-        target_id: params?.target_id,
+        target_id: params?.targetId,
       },
       idempotent: true,
       schemaKey: "releases.list",
+      codec: {
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     }, {
       style: "cursor",
@@ -53,6 +63,8 @@ export class ReleasesResource {
       nextCursorField: "next_cursor",
       hasMoreField: "has_more",
       limitParam: "limit",
+      itemCodec: "Release",
+      paramNames: { target_id: "targetId" },
     });
   }
 
@@ -67,6 +79,16 @@ export class ReleasesResource {
       security: [{"apiKey":[]}],
       idempotent: true,
       schemaKey: "releases.get",
+      codec: {
+        response: "ReleaseResponse",
+        errors: {
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -102,6 +124,19 @@ export class ReleasesResource {
       },
       idempotencyKey: "Idempotency-Key",
       schemaKey: "releases.retry",
+      codec: {
+        response: "ReleaseResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          "502": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -124,7 +159,7 @@ export interface ReleasesListParams {
    */
   cursor?: string;
   /** Only releases of this Target. */
-  target_id?: TargetId;
+  targetId?: TargetId;
 }
 
 /** Typed errors `list` can throw. */

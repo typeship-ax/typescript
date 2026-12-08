@@ -62,6 +62,21 @@ export class PackagesResource {
       errors: { "413": PayloadTooLargeError, default: ApiResponseError },
       idempotencyKey: "Idempotency-Key",
       schemaKey: "packages.generate",
+      codec: {
+        body: "GenerateRequest",
+        response: "GenerationResult",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "409": "ErrorModel",
+          "413": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          default: "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -88,6 +103,9 @@ export class PackagesResource {
       },
       idempotent: true,
       schemaKey: "packages.download",
+      codec: {
+        errors: { "400": "ErrorModel", "404": "ErrorModel", "429": "ErrorModel", "500": "ErrorModel" },
+      },
       options,
     });
   }

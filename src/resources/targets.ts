@@ -60,6 +60,21 @@ export class TargetsResource {
       errors: { "402": PaymentRequiredError },
       idempotencyKey: "Idempotency-Key",
       schemaKey: "targets.create",
+      codec: {
+        body: "TargetCreateRequest",
+        response: "TargetResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "402": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -78,10 +93,20 @@ export class TargetsResource {
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
-        project_id: params?.project_id,
+        project_id: params?.projectId,
       },
       idempotent: true,
       schemaKey: "targets.list",
+      codec: {
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     }, {
       style: "cursor",
@@ -90,6 +115,8 @@ export class TargetsResource {
       nextCursorField: "next_cursor",
       hasMoreField: "has_more",
       limitParam: "limit",
+      itemCodec: "Target",
+      paramNames: { project_id: "projectId" },
     });
   }
 
@@ -104,6 +131,16 @@ export class TargetsResource {
       security: [{"apiKey":[]}],
       idempotent: true,
       schemaKey: "targets.get",
+      codec: {
+        response: "TargetResponse",
+        errors: {
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -145,6 +182,23 @@ export class TargetsResource {
       body,
       errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
       schemaKey: "targets.update",
+      codec: {
+        body: "TargetUpdateRequest",
+        response: "TargetResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "402": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "412": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+          "502": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -175,6 +229,19 @@ export class TargetsResource {
       errors: { "412": PreconditionFailedError },
       idempotent: true,
       schemaKey: "targets.delete",
+      codec: {
+        response: "DeletedTarget",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "412": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -205,6 +272,19 @@ export class TargetsResource {
       body,
       idempotencyKey: "Idempotency-Key",
       schemaKey: "targets.adopt",
+      codec: {
+        response: "ReleaseResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "409": "ErrorModel",
+          "422": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -254,7 +334,7 @@ export interface TargetsListParams {
    */
   cursor?: string;
   /** Only Targets in this Project. */
-  project_id?: ProjectId;
+  projectId?: ProjectId;
 }
 
 /** Typed errors `list` can throw. */

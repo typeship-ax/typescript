@@ -51,10 +51,20 @@ export class SpecRevisionsResource {
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
-        spec_id: params?.spec_id,
+        spec_id: params?.specId,
       },
       idempotent: true,
       schemaKey: "specRevisions.list",
+      codec: {
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     }, {
       style: "cursor",
@@ -63,6 +73,8 @@ export class SpecRevisionsResource {
       nextCursorField: "next_cursor",
       hasMoreField: "has_more",
       limitParam: "limit",
+      itemCodec: "SpecRevision",
+      paramNames: { spec_id: "specId" },
     });
   }
 
@@ -91,6 +103,17 @@ export class SpecRevisionsResource {
       },
       idempotent: true,
       schemaKey: "specRevisions.get",
+      codec: {
+        response: "SpecRevisionResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     });
   }
@@ -113,7 +136,7 @@ export interface SpecRevisionsListParams {
    */
   cursor?: string;
   /** Only revisions of this Spec. */
-  spec_id?: SpecId;
+  specId?: SpecId;
 }
 
 /** Typed errors `list` can throw. */

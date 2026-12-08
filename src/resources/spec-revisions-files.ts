@@ -48,6 +48,16 @@ export class SpecRevisionsFilesResource {
       },
       idempotent: true,
       schemaKey: "specRevisions.files.list",
+      codec: {
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
       options,
     }, {
       style: "cursor",
@@ -56,6 +66,7 @@ export class SpecRevisionsFilesResource {
       nextCursorField: "next_cursor",
       hasMoreField: "has_more",
       limitParam: "limit",
+      itemCodec: "SpecRevisionFile",
     });
   }
 }

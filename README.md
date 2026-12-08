@@ -31,6 +31,10 @@ console.log(result);
 
 `defaultHeaders` adds headers to every request (API version headers, tenant ids); `onRequest` can rewrite any request before it is sent.
 
+## Field names and dates
+
+Fields are camelCase: a snake_case name the API sends, such as `created_at`, is `createdAt` in arguments and results, and the client converts both ways. Other names, map keys, and fields the spec does not declare pass through as the API spells them, so an extra request field or a new response field still works. `date-time` values are `Date` objects, sent back as ISO 8601 in UTC with millisecond precision; calendar dates stay strings. `response.rawBody` from `.withResponse()`, and `page.body` on a page, are the parsed JSON as the API sent it, with wire names and date strings.
+
 ## Error handling
 
 Awaiting a call returns the response data. Failures throw typed errors.

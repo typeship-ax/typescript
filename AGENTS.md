@@ -33,6 +33,7 @@ const client = new TypeshipClient({ /* auth options above */ });
 - Paginated methods return a `PagePromise`: awaiting it returns the first `Page`; `for await (const item of client.x.list())` walks every page and throws the typed error if a page fails.
 - Every method takes a last `{ timeoutMs, maxRetries, headers, signal }` argument for per-call overrides. Errors carry `code`, `status`, `requestId`, `body`, and an actionable message; pages carry response metadata.
 - Uploads take a `Blob` (a `File` for a filename).
+- Fields are camelCase: a snake_case wire name such as `created_at` is `createdAt` in arguments and results. Other names, map keys, and fields the spec does not declare stay as the API spells them. `api.md` shows TypeScript names; `api.json` shows wire names. `date-time` values are `Date`s; `(await call.withResponse()).response.rawBody` is the parsed JSON as the API sent it.
 - `debug: true` (or a function) on the client logs one redacted line per request.
 
 ## Safety

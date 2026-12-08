@@ -24,7 +24,7 @@ Free includes one saved Project, all selected Targets, and the first 25 operatio
 Safety: **write** · Authentication: **required**
 
 ```ts
-const result = await client.projects.create({ name: "Parcel API", spec: { source: { type: "url", url: { url: "https://api.parcel.example/openapi.json" } } }, targets: [{ name: "Parcel CLI", type: "cli", deliveries: [{ type: "repository", repository: { provider: "github", identifier: "parcel-example/parcel-client", module_path: "github.com/parcel-example/parcel-client", publish_on_merge: false } }] }] });
+const result = await client.projects.create({ name: "Parcel API", spec: { source: { type: "url", url: { url: "https://api.parcel.example/openapi.json" } } }, targets: [{ name: "Parcel CLI", type: "cli", deliveries: [{ type: "repository", repository: { provider: "github", identifier: "parcel-example/parcel-client", modulePath: "github.com/parcel-example/parcel-client", publishOnMerge: false } }] }] });
 console.log(result);
 ```
 
@@ -39,11 +39,11 @@ Body `CreateProjectRequest` (required):
 | `name` | `string` | yes | — |
 | `spec` | `SpecFields` | yes | — |
 | `targets` | `InitialTargetFields[]` | yes | Initial first-class Targets. More than one may use the same type with different identities or Deliveries. |
-| `auto_generate` | `boolean` | no | Whether Typeship should regenerate automatically when the source or saved configuration changes. |
+| `autoGenerate` | `boolean` | no | Whether Typeship should regenerate automatically when the source or saved configuration changes. |
 | `config` | `ProjectConfig \| null` | no | Shared defaults inherited by every Target. GraphQL settings belong in spec.graphql. |
 
 Returns: `ProjectResponse`
-Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `ConflictError` (409), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500)
+Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `ConflictError` (409), `PayloadTooLargeError` (413), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500)
 
 ### `client.projects.list(params)`
 
@@ -106,7 +106,7 @@ See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writ
 Safety: **write** · Authentication: **required**
 
 ```ts
-const result = await client.projects.update("prj_4f8k2m7x9q1v6b3n", { auto_generate: false });
+const result = await client.projects.update("prj_4f8k2m7x9q1v6b3n", { autoGenerate: false });
 console.log(result);
 ```
 
@@ -120,7 +120,7 @@ Body `UpdateProjectRequest` (required):
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | no | — |
-| `auto_generate` | `boolean` | no | — |
+| `autoGenerate` | `boolean` | no | — |
 | `config` | `ProjectConfig \| null` | no | Replaces the Project's shared Target defaults. Send null to clear them. |
 
 Returns: `ProjectResponse`
@@ -163,7 +163,7 @@ If the package already matches a destination and no Draft is open, delivery crea
 Safety: **write** · Authentication: **required**
 
 ```ts
-const result = await client.projects.generate("prj_4f8k2m7x9q1v6b3n", { target_id: "tgt_5m8q2v7k1p9d4h6c" });
+const result = await client.projects.generate("prj_4f8k2m7x9q1v6b3n", { targetId: "tgt_5m8q2v7k1p9d4h6c" });
 console.log(result);
 ```
 
@@ -176,7 +176,7 @@ Body `GenerateProjectRequest`:
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `target_id` | `TargetId` | no | Generate only this active Target. Omit to generate all active Targets in the Project. |
+| `targetId` | `TargetId` | no | Generate only this active Target. Omit to generate all active Targets in the Project. |
 
 Returns: `GenerationBatch`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PayloadTooLargeError` (413), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -239,10 +239,10 @@ Body `SpecUpdateRequest` (required):
 | `source` | `SpecSourceInput` | no | — |
 | `patches` | `SpecPatch[]` | no | Replace all patches in order. An empty array removes every patch; null is invalid. |
 | `graphql` | `GraphqlSettings \| null` | no | Replace all GraphQL settings. Null or an empty object clears them. |
-| `diagnostic_policy` | `DiagnosticPolicy` | no | Replace the complete policy and suppression list. Null and an empty object are invalid. |
+| `diagnosticPolicy` | `DiagnosticPolicy` | no | Replace the complete policy and suppression list. Null and an empty object are invalid. |
 
 Returns: `Spec`
-Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
+Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `PayloadTooLargeError` (413), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
 ### `client.specs.refresh(specId, params)`
 
@@ -289,7 +289,7 @@ for await (const item of client.specRevisions.list()) {
 | --- | --- | --- | --- | --- |
 | `limit` | query | `number` | no | Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits representing an integer from 1 to 100. Empty, malformed, or out-of-range values return 400 input_invalid. List query parameters must appear only once; repeated or unrecognized parameters return 400 query_param_invalid. |
 | `cursor` | query | `string` | no | Opaque cursor from the preceding page's next_cursor. Valid only for the same organization, operation, filters, and ordering that issued it. Omit to start at the first page. Empty or malformed cursors, and cursors issued for different filters, return 400 cursor_invalid; start again from the first page. Repeated cursors return 400 query_param_invalid. The page limit may change between requests. |
-| `spec_id` | query | `SpecId` | no | Only revisions of this Spec. |
+| `specId` | query | `SpecId` | no | Only revisions of this Spec. |
 
 Returns: `PagePromise<SpecRevision>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
@@ -358,7 +358,7 @@ Creates a Target with its own configuration, Deliveries, and release history. Mu
 Safety: **write** · Authentication: **required**
 
 ```ts
-const result = await client.targets.create({ project_id: "prj_4f8k2m7x9q1v6b3n", name: "Parcel CLI", type: "cli", config: { cli: { command_name: "parcel" } }, deliveries: [{ type: "repository", repository: { provider: "github", identifier: "parcel-example/parcel-client", module_path: "github.com/parcel-example/parcel-client", publish_on_merge: false } }] });
+const result = await client.targets.create({ projectId: "prj_4f8k2m7x9q1v6b3n", name: "Parcel CLI", type: "cli", config: { cli: { commandName: "parcel" } }, deliveries: [{ type: "repository", repository: { provider: "github", identifier: "parcel-example/parcel-client", modulePath: "github.com/parcel-example/parcel-client", publishOnMerge: false } }] });
 console.log(result);
 ```
 
@@ -370,11 +370,11 @@ Body `TargetCreateRequest` (required):
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `project_id` | `ProjectId` | yes | — |
+| `projectId` | `ProjectId` | yes | — |
 | `name` | `string` | yes | — |
 | `type` | `TargetType` | yes | — |
 | `status` | `"active" \| "disabled"` | no | — |
-| `release_channel` | `"stable" \| "prerelease"` | no | — |
+| `releaseChannel` | `"stable" \| "prerelease"` | no | — |
 | `checks` | `TargetChecks` | no | — |
 | `config` | `TargetConfig \| null` | no | Target-specific overrides merged over Project.config. GraphQL settings are rejected here and belong to the Spec. |
 | `deliveries` | `DeliveryInput[]` | no | — |
@@ -400,7 +400,7 @@ for await (const item of client.targets.list()) {
 | --- | --- | --- | --- | --- |
 | `limit` | query | `number` | no | Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits representing an integer from 1 to 100. Empty, malformed, or out-of-range values return 400 input_invalid. List query parameters must appear only once; repeated or unrecognized parameters return 400 query_param_invalid. |
 | `cursor` | query | `string` | no | Opaque cursor from the preceding page's next_cursor. Valid only for the same organization, operation, filters, and ordering that issued it. Omit to start at the first page. Empty or malformed cursors, and cursors issued for different filters, return 400 cursor_invalid; start again from the first page. Repeated cursors return 400 query_param_invalid. The page limit may change between requests. |
-| `project_id` | query | `ProjectId` | no | Only Targets in this Project. |
+| `projectId` | query | `ProjectId` | no | Only Targets in this Project. |
 
 Returns: `PagePromise<Target>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
@@ -458,7 +458,7 @@ Body `TargetUpdateRequest` (required):
 | --- | --- | --- | --- |
 | `name` | `string` | no | — |
 | `status` | `"active" \| "disabled"` | no | — |
-| `release_channel` | `"stable" \| "prerelease"` | no | — |
+| `releaseChannel` | `"stable" \| "prerelease"` | no | — |
 | `checks` | `TargetChecks` | no | — |
 | `config` | `TargetConfig \| null` | no | Replaces the complete stored override object. Send null or an empty object to resume Project inheritance. Effective values merge over Project.config; GraphQL settings belong to the Spec. |
 
@@ -537,7 +537,7 @@ A `502 follow_up_failed` means the Delivery was saved, but retiring an obsolete 
 Safety: **write** · Authentication: **required**
 
 ```ts
-const result = await client.deliveries.create({ target_id: "tgt_5m8q2v7k1p9d4h6c", type: "repository", repository: { provider: "github", identifier: "parcel-example/parcel-client", module_path: "github.com/parcel-example/parcel-client", publish_on_merge: false } });
+const result = await client.deliveries.create({ targetId: "tgt_5m8q2v7k1p9d4h6c", type: "repository", repository: { provider: "github", identifier: "parcel-example/parcel-client", modulePath: "github.com/parcel-example/parcel-client", publishOnMerge: false } });
 console.log(result);
 ```
 
@@ -568,7 +568,7 @@ for await (const item of client.deliveries.list()) {
 | --- | --- | --- | --- | --- |
 | `limit` | query | `number` | no | Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits representing an integer from 1 to 100. Empty, malformed, or out-of-range values return 400 input_invalid. List query parameters must appear only once; repeated or unrecognized parameters return 400 query_param_invalid. |
 | `cursor` | query | `string` | no | Opaque cursor from the preceding page's next_cursor. Valid only for the same organization, operation, filters, and ordering that issued it. Omit to start at the first page. Empty or malformed cursors, and cursors issued for different filters, return 400 cursor_invalid; start again from the first page. Repeated cursors return 400 query_param_invalid. The page limit may change between requests. |
-| `target_id` | query | `TargetId` | no | Only Deliveries of this Target. |
+| `targetId` | query | `TargetId` | no | Only Deliveries of this Target. |
 
 Returns: `PagePromise<Delivery>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
@@ -612,7 +612,7 @@ See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writ
 Safety: **write** · Authentication: **required**
 
 ```ts
-const result = await client.deliveries.update("dlv_4q8m2v7k1p9d5h6c", { repository: { provider: "github", identifier: "parcel-example/parcel-client", module_path: "github.com/parcel-example/parcel-client", publish_on_merge: true } });
+const result = await client.deliveries.update("dlv_4q8m2v7k1p9d5h6c", { repository: { provider: "github", identifier: "parcel-example/parcel-client", modulePath: "github.com/parcel-example/parcel-client", publishOnMerge: true } });
 console.log(result);
 ```
 
@@ -698,8 +698,8 @@ for await (const item of client.generations.list()) {
 | --- | --- | --- | --- | --- |
 | `limit` | query | `number` | no | Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits representing an integer from 1 to 100. Empty, malformed, or out-of-range values return 400 input_invalid. List query parameters must appear only once; repeated or unrecognized parameters return 400 query_param_invalid. |
 | `cursor` | query | `string` | no | Opaque cursor from the preceding page's next_cursor. Valid only for the same organization, operation, filters, and ordering that issued it. Omit to start at the first page. Empty or malformed cursors, and cursors issued for different filters, return 400 cursor_invalid; start again from the first page. Repeated cursors return 400 query_param_invalid. The page limit may change between requests. |
-| `project_id` | query | `ProjectId` | no | Only Generations in this Project. |
-| `target_id` | query | `TargetId` | no | Only Generations of this Target. |
+| `projectId` | query | `ProjectId` | no | Only Generations in this Project. |
+| `targetId` | query | `TargetId` | no | Only Generations of this Target. |
 | `status` | query | `GenerationStatus` | no | Only Generations with this status. |
 
 Returns: `PagePromise<Generation>` — auto-paginating (`for await` walks every page)
@@ -754,7 +754,7 @@ for await (const item of client.drafts.list()) {
 | --- | --- | --- | --- | --- |
 | `limit` | query | `number` | no | Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits representing an integer from 1 to 100. Empty, malformed, or out-of-range values return 400 input_invalid. List query parameters must appear only once; repeated or unrecognized parameters return 400 query_param_invalid. |
 | `cursor` | query | `string` | no | Opaque cursor from the preceding page's next_cursor. Valid only for the same organization, operation, filters, and ordering that issued it. Omit to start at the first page. Empty or malformed cursors, and cursors issued for different filters, return 400 cursor_invalid; start again from the first page. Repeated cursors return 400 query_param_invalid. The page limit may change between requests. |
-| `target_id` | query | `TargetId` | no | Only Drafts of this Target. |
+| `targetId` | query | `TargetId` | no | Only Drafts of this Target. |
 | `status` | query | `DraftStatus` | no | Only Drafts with this status. |
 
 Returns: `PagePromise<Draft>` — auto-paginating (`for await` walks every page)
@@ -800,7 +800,7 @@ See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writ
 Safety: **write** · Authentication: **required**
 
 ```ts
-const result = await client.drafts.update("drf_3q7m1v8k2p5d9h4c", { version_next: "1.1.0" });
+const result = await client.drafts.update("drf_3q7m1v8k2p5d9h4c", { versionNext: "1.1.0" });
 console.log(result);
 ```
 
@@ -813,7 +813,7 @@ Body `DraftUpdateRequest` (required):
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `version_next` | `string \| null` | yes | Exact SemVer, or null to return to automatic selection. |
+| `versionNext` | `string \| null` | yes | Exact SemVer, or null to return to automatic selection. |
 
 Returns: `DraftResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -831,7 +831,7 @@ Conflict decisions are saved together and can be replaced until applied. Choosin
 Safety: **write** · Authentication: **required**
 
 ```ts
-const result = await client.drafts.resolve("drf_3q7m1v8k2p5d9h4c", { expected_head_sha: "0123456789abcdef0123456789abcdef01234567", resolutions: [{ path: "src/index.ts", keep: "content", mode: "100644", content: "export { ParcelClient } from \"./client.js\";\nexport type { Shipment, Label } from \"./types.js\";\nexport { createParcelClient } from \"./helper.js\";\n" }] });
+const result = await client.drafts.resolve("drf_3q7m1v8k2p5d9h4c", { expectedHeadSha: "0123456789abcdef0123456789abcdef01234567", resolutions: [{ path: "src/index.ts", keep: "content", mode: "100644", content: "export { ParcelClient } from \"./client.js\";\nexport type { Shipment, Label } from \"./types.js\";\nexport { createParcelClient } from \"./helper.js\";\n" }] });
 console.log(result);
 ```
 
@@ -843,7 +843,7 @@ Body `DraftResolveRequest` (required):
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `expected_head_sha` | `GitShaInput` | yes | The Draft's head_sha. A newer Draft commit returns 409 resource_changed without saving. |
+| `expectedHeadSha` | `GitShaInput` | yes | The Draft's head_sha. A newer Draft commit returns 409 resource_changed without saving. |
 | `resolutions` | `DraftConflictDecision[]` | yes | Unique current conflict or customized paths. Choose generated to discard a customization, including a Draft-only file. Final file content must total at most 2 MiB. Decisions apply together or not at all. |
 
 Returns: `DraftResponse`
@@ -860,7 +860,7 @@ When the Draft has status `action_required` and reason `history_rewritten`, revi
 Safety: **write** · Authentication: **required**
 
 ```ts
-const result = await client.drafts.recover("drf_3q7m1v8k2p5d9h4c", { expected_default_sha: "89abcdef0123456789abcdef0123456789abcdef", expected_head_sha: "0123456789abcdef0123456789abcdef01234567" });
+const result = await client.drafts.recover("drf_3q7m1v8k2p5d9h4c", { expectedDefaultSha: "89abcdef0123456789abcdef0123456789abcdef", expectedHeadSha: "0123456789abcdef0123456789abcdef01234567" });
 console.log(result);
 ```
 
@@ -872,8 +872,8 @@ Body `DraftRecoverRequest` (required):
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `expected_default_sha` | `GitShaInput` | yes | The Draft's history_recovery.default_sha. |
-| `expected_head_sha` | `GitShaInput \| null` | yes | The Draft's history_recovery.head_sha; null when the Draft branch is absent. |
+| `expectedDefaultSha` | `GitShaInput` | yes | The Draft's history_recovery.default_sha. |
+| `expectedHeadSha` | `GitShaInput \| null` | yes | The Draft's history_recovery.head_sha; null when the Draft branch is absent. |
 
 Returns: `DraftResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `RateLimitError` (429), `ServerError` (500)
@@ -928,7 +928,7 @@ for await (const item of client.releases.list()) {
 | --- | --- | --- | --- | --- |
 | `limit` | query | `number` | no | Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits representing an integer from 1 to 100. Empty, malformed, or out-of-range values return 400 input_invalid. List query parameters must appear only once; repeated or unrecognized parameters return 400 query_param_invalid. |
 | `cursor` | query | `string` | no | Opaque cursor from the preceding page's next_cursor. Valid only for the same organization, operation, filters, and ordering that issued it. Omit to start at the first page. Empty or malformed cursors, and cursors issued for different filters, return 400 cursor_invalid; start again from the first page. Repeated cursors return 400 query_param_invalid. The page limit may change between requests. |
-| `target_id` | query | `TargetId` | no | Only releases of this Target. |
+| `targetId` | query | `TargetId` | no | Only releases of this Target. |
 
 Returns: `PagePromise<Release>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
@@ -1040,8 +1040,8 @@ Body `GenerateRequest` (required):
 | --- | --- | --- | --- |
 | `spec` | `SpecInput` | yes | — |
 | `target` | `{ type: TargetType; }` | yes | One-shot Target descriptor; no persisted Target is created. |
-| `package_name` | `string` | no | npm package or Python distribution override. Valid only for the TypeScript and Python SDK targets. |
-| `module_path` | `string` | no | Go module path override for the generated artifact's own module. Valid only for the Go SDK and CLI Targets. Projects derive this from the Go destination repository by default. |
+| `packageName` | `string` | no | npm package or Python distribution override. Valid only for the TypeScript and Python SDK targets. |
+| `modulePath` | `string` | no | Go module path override for the generated artifact's own module. Valid only for the Go SDK and CLI Targets. Projects derive this from the Go destination repository by default. |
 | `config` | `Config` | no | — |
 
 Returns: `GenerationResult`
@@ -1151,7 +1151,7 @@ Revokes a key immediately. The key stays listed with `status: revoked`. Repeatin
 With OAuth, members can revoke their own keys; organization admins can revoke any key. Organization API keys can revoke any key in their organization.
 See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag and If-Match.
 
-Safety: **write** · Authentication: **required**
+Safety: **destructive** · Authentication: **required**
 
 ```ts
 const result = await client.apiKeys.revoke("apikey_2nY8mR6pQ4vK9cH3");
