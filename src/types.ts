@@ -1569,7 +1569,7 @@ export interface GraphqlSettings {
   apiKeyHeader?: string;
   /**
    * The API's name; drives the package and client names ("Acme" gives acme and AcmeClient).
-   * Defaults to a name derived from the endpoint's host.
+   * Defaults to a name derived from the endpoint's host, else the Project's name.
    */
   title?: string;
   /**
@@ -2413,7 +2413,7 @@ export interface GraphqlSettingsResponse {
   apiKeyHeader?: string;
   /**
    * The API's name; drives the package and client names ("Acme" gives acme and AcmeClient).
-   * Defaults to a name derived from the endpoint's host.
+   * Defaults to a name derived from the endpoint's host, else the Project's name.
    */
   title?: string;
   /**
