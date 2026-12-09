@@ -30,6 +30,7 @@ import type {
   TargetId,
   TargetList,
   TargetResponse,
+  TargetType,
   TargetUpdateRequest,
 } from "../types.js";
 
@@ -93,6 +94,8 @@ export class TargetsResource {
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
+        status: params?.status,
+        type: params?.type,
         project_id: params?.projectId,
       },
       idempotent: true,
@@ -134,6 +137,7 @@ export class TargetsResource {
       codec: {
         response: "TargetResponse",
         errors: {
+          "400": "ErrorModel",
           "401": "ErrorModel",
           "403": "ErrorModel",
           "404": "ErrorModel",
@@ -164,6 +168,8 @@ export class TargetsResource {
    * suggested_action fields.
    * See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag
    * and If-Match.
+   *
+   * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `PATCH /targets/{target_id}`
    */
   update(
@@ -178,9 +184,11 @@ export class TargetsResource {
       security: [{"apiKey":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
+        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
       body,
       errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
+      idempotencyKey: "Idempotency-Key",
       schemaKey: "targets.update",
       codec: {
         body: "TargetUpdateRequest",
@@ -333,6 +341,10 @@ export interface TargetsListParams {
    * change between requests.
    */
   cursor?: string;
+  /** Only Targets with this status. */
+  status?: "active" | "disabled";
+  /** Only Targets of this type. */
+  type?: TargetType;
   /** Only Targets in this Project. */
   projectId?: ProjectId;
 }
@@ -353,6 +365,7 @@ export type TargetsListError =
 
 /** Typed errors `get` can throw. */
 export type TargetsGetError =
+  | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
   | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>
@@ -371,6 +384,13 @@ export interface TargetsUpdateParams {
    * version. See https://typeship.dev/docs/typeship-api#conditional-writes.
    */
   ifMatch?: string;
+  /**
+   * Identifies one logical write for 24 hours. The key is scoped to the authenticated organization
+   * and operation; generation without an organization uses a hashed network identity. Retrying the
+   * same method, path, query, If-Match header, and JSON body replays the original response. Reusing
+   * the key with changed intent returns 409. After expiry the key starts a new write.
+   */
+  idempotencyKey?: string;
 }
 
 /** Typed errors `update` can throw. */

@@ -1090,6 +1090,26 @@ export interface Spec {
   createdAt: Date;
   /** Format: date-time */
   updatedAt: Date;
+  requestId?: RequestId;
+}
+
+export type SpecResponse = Spec & ResponseMetadata;
+
+/** The saved Spec and the Generations this write queued. */
+export type SpecWriteResponse = Spec & ResponseMetadata & {
+  /**
+   * The Generations that will apply this write, one per affected active Target. A Target with a
+   * queued or running Generation reuses it. Empty when the write queued nothing. Get each with
+   * getGeneration.
+   */
+  generationIds: GenerationId[];
+};
+
+export interface SpecList {
+  object: ListObject;
+  data: Spec[];
+  hasMore: boolean;
+  nextCursor: string | null;
   requestId: RequestId;
 }
 

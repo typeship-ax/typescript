@@ -8,6 +8,7 @@ import {
   TransportError,
   UnexpectedApiError,
   ValidationError,
+  BadRequestError,
   ForbiddenError,
   ServerError,
   UnauthorizedError,
@@ -32,7 +33,13 @@ export class OrganizationResource {
       schemaKey: "organization.get",
       codec: {
         response: "Organization",
-        errors: { "401": "ErrorModel", "403": "ErrorModel", "429": "ErrorModel", "500": "ErrorModel" },
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
       },
       options,
     });
@@ -41,6 +48,7 @@ export class OrganizationResource {
 
 /** Typed errors `get` can throw. */
 export type OrganizationGetError =
+  | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
   | ForbiddenError<ErrorModel>
   | RateLimitError<ErrorModel>

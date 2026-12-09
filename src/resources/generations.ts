@@ -24,6 +24,7 @@ import type {
   GenerationStatus,
   ProjectId,
   TargetId,
+  TargetType,
 } from "../types.js";
 import { GenerationsFilesResource } from "./generations-files.js";
 
@@ -51,6 +52,7 @@ export class GenerationsResource {
       codec: {
         response: "GenerationResponse",
         errors: {
+          "400": "ErrorModel",
           "401": "ErrorModel",
           "403": "ErrorModel",
           "404": "ErrorModel",
@@ -82,6 +84,7 @@ export class GenerationsResource {
         project_id: params?.projectId,
         target_id: params?.targetId,
         status: params?.status,
+        type: params?.type,
       },
       idempotent: true,
       schemaKey: "generations.list",
@@ -130,6 +133,7 @@ export class GenerationsResource {
 
 /** Typed errors `get` can throw. */
 export type GenerationsGetError =
+  | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
   | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>
@@ -163,6 +167,8 @@ export interface GenerationsListParams {
   targetId?: TargetId;
   /** Only Generations with this status. */
   status?: GenerationStatus;
+  /** Only Generations of this Target type. */
+  type?: TargetType;
 }
 
 /** Typed errors `list` can throw. */

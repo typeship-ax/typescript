@@ -144,6 +144,7 @@ export class ProjectsResource {
       codec: {
         response: "ProjectResponse",
         errors: {
+          "400": "ErrorModel",
           "401": "ErrorModel",
           "403": "ErrorModel",
           "404": "ErrorModel",
@@ -172,6 +173,8 @@ export class ProjectsResource {
    * that update is still desired.
    * See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag
    * and If-Match.
+   *
+   * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `PATCH /projects/{project_id}`
    */
   update(
@@ -186,9 +189,11 @@ export class ProjectsResource {
       security: [{"apiKey":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
+        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
       body,
       errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
+      idempotencyKey: "Idempotency-Key",
       schemaKey: "projects.update",
       codec: {
         body: "UpdateProjectRequest",
@@ -369,6 +374,7 @@ export type ProjectsListError =
 
 /** Typed errors `get` can throw. */
 export type ProjectsGetError =
+  | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
   | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>
@@ -387,6 +393,13 @@ export interface ProjectsUpdateParams {
    * version. See https://typeship.dev/docs/typeship-api#conditional-writes.
    */
   ifMatch?: string;
+  /**
+   * Identifies one logical write for 24 hours. The key is scoped to the authenticated organization
+   * and operation; generation without an organization uses a hashed network identity. Retrying the
+   * same method, path, query, If-Match header, and JSON body replays the original response. Reusing
+   * the key with changed intent returns 409. After expiry the key starts a new write.
+   */
+  idempotencyKey?: string;
 }
 
 /** Typed errors `update` can throw. */

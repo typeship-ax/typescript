@@ -43,18 +43,18 @@ test("an idempotency-protected write retries with one stable generated key", asy
 });
 
 test("a documented status maps to its generated error class", async () => {
-  const mock = await startMock(Array.from({ length: 3 }, () => ({ status: 401, contentType: "application/json", body: JSON.stringify({ code: "test_error", message: "expected failure", request_id: "req_error_body_test" }), headers: { "Request-Id": "req_error_stale" } })));
+  const mock = await startMock(Array.from({ length: 3 }, () => ({ status: 400, contentType: "application/json", body: JSON.stringify({ code: "test_error", message: "expected failure", request_id: "req_error_body_test" }), headers: { "Request-Id": "req_error_stale" } })));
   try {
     const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"apiKey":"test-token"} });
     // A paginated method returns a PagePromise, which is thenable but not
     // a Promise; awaiting it inside a function works for every method.
     await assert.rejects(async () => { await client.organization.get(); }, (error) => {
-      assert.equal(error.constructor.name, "UnauthorizedError");
-      assert.equal(error.status, 401);
+      assert.equal(error.constructor.name, "BadRequestError");
+      assert.equal(error.status, 400);
       assert.equal(error.code, "test_error");
       assert.equal(error.requestId, "req_error_body_test");
       assert.equal(error.body.message, "expected failure");
-      assert.match(error.message, /^HTTP 401: expected failure./);
+      assert.match(error.message, /^HTTP 400: expected failure./);
       return true;
     });
   } finally { mock.close(); }

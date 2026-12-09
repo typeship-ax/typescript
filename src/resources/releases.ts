@@ -18,6 +18,7 @@ import {
 } from "../errors.js";
 import type {
   ErrorModel,
+  ProjectId,
   Release,
   ReleaseId,
   ReleaseList,
@@ -41,6 +42,8 @@ export class ReleasesResource {
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
+        project_id: params?.projectId,
+        release_channel: params?.releaseChannel,
         target_id: params?.targetId,
       },
       idempotent: true,
@@ -64,7 +67,7 @@ export class ReleasesResource {
       hasMoreField: "has_more",
       limitParam: "limit",
       itemCodec: "Release",
-      paramNames: { target_id: "targetId" },
+      paramNames: { project_id: "projectId", release_channel: "releaseChannel", target_id: "targetId" },
     });
   }
 
@@ -82,6 +85,7 @@ export class ReleasesResource {
       codec: {
         response: "ReleaseResponse",
         errors: {
+          "400": "ErrorModel",
           "401": "ErrorModel",
           "403": "ErrorModel",
           "404": "ErrorModel",
@@ -158,6 +162,10 @@ export interface ReleasesListParams {
    * change between requests.
    */
   cursor?: string;
+  /** Only Releases of Targets in this Project. */
+  projectId?: ProjectId;
+  /** Only Releases on this channel. */
+  releaseChannel?: "stable" | "prerelease";
   /** Only releases of this Target. */
   targetId?: TargetId;
 }
@@ -178,6 +186,7 @@ export type ReleasesListError =
 
 /** Typed errors `get` can throw. */
 export type ReleasesGetError =
+  | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
   | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>

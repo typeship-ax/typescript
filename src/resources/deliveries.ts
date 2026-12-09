@@ -28,6 +28,7 @@ import type {
   DeliveryResponse,
   DeliveryUpdateRequest,
   ErrorModel,
+  ProjectId,
   TargetId,
 } from "../types.js";
 
@@ -100,6 +101,9 @@ export class DeliveriesResource {
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
+        project_id: params?.projectId,
+        status: params?.status,
+        type: params?.type,
         target_id: params?.targetId,
       },
       idempotent: true,
@@ -123,7 +127,7 @@ export class DeliveriesResource {
       hasMoreField: "has_more",
       limitParam: "limit",
       itemCodec: "Delivery",
-      paramNames: { target_id: "targetId" },
+      paramNames: { project_id: "projectId", target_id: "targetId" },
     });
   }
 
@@ -144,6 +148,7 @@ export class DeliveriesResource {
       codec: {
         response: "DeliveryResponse",
         errors: {
+          "400": "ErrorModel",
           "401": "ErrorModel",
           "403": "ErrorModel",
           "404": "ErrorModel",
@@ -172,6 +177,8 @@ export class DeliveriesResource {
    * suggested_action fields.
    * See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag
    * and If-Match.
+   *
+   * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `PATCH /deliveries/{delivery_id}`
    */
   update(
@@ -186,9 +193,11 @@ export class DeliveriesResource {
       security: [{"apiKey":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
+        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
       body,
       errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
+      idempotencyKey: "Idempotency-Key",
       schemaKey: "deliveries.update",
       codec: {
         body: "DeliveryUpdateRequest",
@@ -304,6 +313,12 @@ export interface DeliveriesListParams {
    * change between requests.
    */
   cursor?: string;
+  /** Only Deliveries of Targets in this Project. */
+  projectId?: ProjectId;
+  /** Only Deliveries with this status. */
+  status?: "active" | "action_required" | "disabled";
+  /** Only Deliveries of this type. */
+  type?: "repository" | "hosted_mcp";
   /** Only Deliveries of this Target. */
   targetId?: TargetId;
 }
@@ -324,6 +339,7 @@ export type DeliveriesListError =
 
 /** Typed errors `get` can throw. */
 export type DeliveriesGetError =
+  | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
   | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>
@@ -342,6 +358,13 @@ export interface DeliveriesUpdateParams {
    * version. See https://typeship.dev/docs/typeship-api#conditional-writes.
    */
   ifMatch?: string;
+  /**
+   * Identifies one logical write for 24 hours. The key is scoped to the authenticated organization
+   * and operation; generation without an organization uses a hashed network identity. Retrying the
+   * same method, path, query, If-Match header, and JSON body replays the original response. Reusing
+   * the key with changed intent returns 409. After expiry the key starts a new write.
+   */
+  idempotencyKey?: string;
 }
 
 /** Typed errors `update` can throw. */

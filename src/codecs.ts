@@ -451,6 +451,17 @@ export const CODECS: CodecTable = {
       request_id: "requestId",
     },
   },
+  "SpecResponse": { all: ["Spec", "ResponseMetadata"] },
+  "SpecWriteResponse": { all: ["Spec", "ResponseMetadata", { props: { generation_ids: "generationIds" } }] },
+  "SpecList": {
+    props: {
+      object: "object",
+      data: ["data", { items: "Spec" }],
+      has_more: "hasMore",
+      next_cursor: "nextCursor",
+      request_id: "requestId",
+    },
+  },
   "SpecUpdateRequest": {
     props: {
       source: "source",

@@ -78,6 +78,7 @@ export class ApiKeysResource {
       codec: {
         response: "ApiKeyResponse",
         errors: {
+          "400": "ErrorModel",
           "401": "ErrorModel",
           "403": "ErrorModel",
           "404": "ErrorModel",
@@ -167,6 +168,7 @@ export type ApiKeysListError =
 
 /** Typed errors `get` can throw. */
 export type ApiKeysGetError =
+  | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
   | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>

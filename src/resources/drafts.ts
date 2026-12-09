@@ -28,6 +28,7 @@ import type {
   DraftStatus,
   DraftUpdateRequest,
   ErrorModel,
+  ProjectId,
   TargetId,
 } from "../types.js";
 import { DraftsFilesResource } from "./drafts-files.js";
@@ -55,6 +56,7 @@ export class DraftsResource {
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
+        project_id: params?.projectId,
         target_id: params?.targetId,
         status: params?.status,
       },
@@ -79,7 +81,7 @@ export class DraftsResource {
       hasMoreField: "has_more",
       limitParam: "limit",
       itemCodec: "Draft",
-      paramNames: { target_id: "targetId" },
+      paramNames: { project_id: "projectId", target_id: "targetId" },
     });
   }
 
@@ -139,6 +141,8 @@ export class DraftsResource {
    * choose a new version, and retry.
    * See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag
    * and If-Match.
+   *
+   * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `PATCH /drafts/{draft_id}`
    */
   update(
@@ -153,9 +157,11 @@ export class DraftsResource {
       security: [{"apiKey":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
+        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
       body,
       errors: { "412": PreconditionFailedError },
+      idempotencyKey: "Idempotency-Key",
       schemaKey: "drafts.update",
       codec: {
         body: "DraftUpdateRequest",
@@ -266,6 +272,8 @@ export interface DraftsListParams {
    * change between requests.
    */
   cursor?: string;
+  /** Only Drafts of Targets in this Project. */
+  projectId?: ProjectId;
   /** Only Drafts of this Target. */
   targetId?: TargetId;
   /** Only Drafts with this status. */
@@ -315,6 +323,13 @@ export interface DraftsUpdateParams {
    * version. See https://typeship.dev/docs/typeship-api#conditional-writes.
    */
   ifMatch?: string;
+  /**
+   * Identifies one logical write for 24 hours. The key is scoped to the authenticated organization
+   * and operation; generation without an organization uses a hashed network identity. Retrying the
+   * same method, path, query, If-Match header, and JSON body replays the original response. Reusing
+   * the key with changed intent returns 409. After expiry the key starts a new write.
+   */
+  idempotencyKey?: string;
 }
 
 /** Typed errors `update` can throw. */

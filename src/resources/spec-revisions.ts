@@ -17,6 +17,7 @@ import {
 } from "../errors.js";
 import type {
   ErrorModel,
+  ProjectId,
   SpecId,
   SpecRevision,
   SpecRevisionId,
@@ -51,6 +52,7 @@ export class SpecRevisionsResource {
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
+        project_id: params?.projectId,
         spec_id: params?.specId,
       },
       idempotent: true,
@@ -74,7 +76,7 @@ export class SpecRevisionsResource {
       hasMoreField: "has_more",
       limitParam: "limit",
       itemCodec: "SpecRevision",
-      paramNames: { spec_id: "specId" },
+      paramNames: { project_id: "projectId", spec_id: "specId" },
     });
   }
 
@@ -135,6 +137,8 @@ export interface SpecRevisionsListParams {
    * change between requests.
    */
   cursor?: string;
+  /** Only revisions in this Project. */
+  projectId?: ProjectId;
   /** Only revisions of this Spec. */
   specId?: SpecId;
 }
