@@ -5,7 +5,7 @@
 
 
 
-## 0.28.0 (2026-12-09) (686 breaking)
+## 0.28.0 (2026-12-09) (669 breaking)
 
 ### Added
 - `specs.list()`: GET `/specs`
@@ -20,6 +20,7 @@
 
 ### Changed
 - `projects.create()`
+  - **breaking** `body-field-type-changed`: request body.spec.diagnostic\_policy removed \(was DiagnosticPolicy\)
   - **breaking** `body-field-type-changed`: request body.targets\[\].config.cli.update\_notice removed \(was boolean\)
   - `body-field-type-changed`: request body.targets\[\].config.cli.unit\_tests added: boolean \(optional\)
   - **breaking** `body-field-type-changed`: request body.targets\[\].config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
@@ -186,6 +187,7 @@
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `specs.update()`
+  - **breaking** `body-field-removed`: request body.diagnostic\_policy removed \(was DiagnosticPolicy\)
   - **breaking** `return-type-changed`: response type changed: Spec -&gt; SpecWriteResponse
   - `return-type-changed`: response intersection added: \{ /\*\* \* The Generations that will apply this write, one p...
   - `return-type-changed`: response intersection added: ResponseMetadata
@@ -245,8 +247,9 @@
 - `specRevisions.list()`
   - `param-added`: request parameter.project\_id added: ProjectId \(optional\)
   - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
-  - `return-type-changed`: response.data\[\].diagnostic\_summary.status enum value removed: "blocked"
-  - **breaking** `return-type-changed`: response.data\[\].diagnostic\_summary.status enum value added: "failed"
+  - **breaking** `return-type-changed`: response.data\[\].diagnostic\_summary removed \(was DiagnosticSummary\)
+  - **breaking** `return-type-changed`: response.data\[\].diagnostics removed \(was Diagnostic\[\]\)
+  - **breaking** `return-type-changed`: response.data\[\].patch\_diagnostics removed \(was DiagnosticWarning\[\]\)
   - **breaking** `return-type-changed`: response.data\[\].source.repository.commit\_sha variant added: GitSha
   - **breaking** `return-type-changed`: response.data\[\].source.repository.commit\_sha variant added: null
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -256,9 +259,12 @@
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `specRevisions.get()`
+  - **breaking** `param-removed`: request parameter.include removed \(was "diagnostics"\)
+  - **breaking** `param-removed`: request parameter.filter removed \(was "blocking" \| "introduced"\)
   - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
-  - `return-type-changed`: response.diagnostic\_summary.status enum value removed: "blocked"
-  - **breaking** `return-type-changed`: response.diagnostic\_summary.status enum value added: "failed"
+  - **breaking** `return-type-changed`: response.diagnostic\_summary removed \(was DiagnosticSummary\)
+  - **breaking** `return-type-changed`: response.diagnostics removed \(was Diagnostic\[\]\)
+  - **breaking** `return-type-changed`: response.patch\_diagnostics removed \(was DiagnosticWarning\[\]\)
   - **breaking** `return-type-changed`: response.source.repository.commit\_sha variant added: GitSha
   - **breaking** `return-type-changed`: response.source.repository.commit\_sha variant added: null
   - `documentation-changed`: summary or description changed
@@ -874,6 +880,7 @@
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 
 ### Package contract (breaking)
+- **Breaking:** Package export `.` changed: `{"import":"dist/index.js","types":"dist/index.d.ts"}` -> `{"default":"dist/index.js","types":"dist/index.d.ts"}`
 - **Breaking:** Node.js requirement changed: `>=20` -> `>=22`
 - **Breaking:** SDK declaration `ApiKey.created_at` removed
 - **Breaking:** SDK declaration `ApiKey.last_used_at` removed
@@ -977,33 +984,20 @@
 - **Breaking:** SDK declaration `DeliveryResponse.updated_at` removed
 - **Breaking:** SDK declaration `DeliveryResponseRead` removed
 - **Breaking:** SDK declaration `DeliveryUpdateRequestRead` removed
-- **Breaking:** SDK declaration `Diagnostic.authoring_brief` removed
-- SDK declaration `Diagnostic.category` changed
-- SDK declaration `Diagnostic.object` changed
-- **Breaking:** SDK declaration `Diagnostic.owner_decision_required` removed
-- SDK declaration `Diagnostic.severity` changed
-- SDK declaration `Diagnostic.surfaces` changed
-- SDK declaration `DiagnosticFix.type` changed
+- **Breaking:** SDK declaration `Diagnostic` removed
+- **Breaking:** SDK declaration `DiagnosticFix` removed
 - **Breaking:** SDK declaration `DiagnosticFixRead` removed
-- **Breaking:** SDK declaration `DiagnosticLocation.file_id` removed
-- **Breaking:** SDK declaration `DiagnosticLocation.file_path` removed
-- **Breaking:** SDK declaration `DiagnosticPolicy.fail_on` removed
-- **Breaking:** SDK declaration `DiagnosticPolicy.only_new` removed
+- **Breaking:** SDK declaration `DiagnosticLocation` removed
+- **Breaking:** SDK declaration `DiagnosticPolicy` removed
 - **Breaking:** SDK declaration `DiagnosticPolicyRead` removed
-- **Breaking:** SDK declaration `DiagnosticPolicyResponse.fail_on` removed
-- **Breaking:** SDK declaration `DiagnosticPolicyResponse.only_new` removed
+- **Breaking:** SDK declaration `DiagnosticPolicyResponse` removed
 - **Breaking:** SDK declaration `DiagnosticPolicyResponseRead` removed
 - **Breaking:** SDK declaration `DiagnosticRead` removed
-- **Breaking:** SDK declaration `DiagnosticSummary.baseline_spec_revision_id` removed
-- **Breaking:** SDK declaration `DiagnosticSummary.blocking_count` removed
-- **Breaking:** SDK declaration `DiagnosticSummary.error_count` removed
-- SDK declaration `DiagnosticSummary.status` changed
-- **Breaking:** SDK declaration `DiagnosticSummary.suggestion_count` removed
-- **Breaking:** SDK declaration `DiagnosticSummary.warning_count` removed
+- **Breaking:** SDK declaration `DiagnosticSummary` removed
 - **Breaking:** SDK declaration `DiagnosticSummaryRead` removed
-- **Breaking:** SDK declaration `DiagnosticSuppression.rule_id` removed
-- **Breaking:** SDK declaration `DiagnosticSuppressionResponse.rule_id` removed
-- SDK declaration `DiagnosticWarning.code` changed
+- **Breaking:** SDK declaration `DiagnosticSuppression` removed
+- **Breaking:** SDK declaration `DiagnosticSuppressionResponse` removed
+- **Breaking:** SDK declaration `DiagnosticWarning` removed
 - **Breaking:** SDK declaration `DiagnosticWarningRead` removed
 - SDK declaration `DomainError` changed
 - **Breaking:** SDK declaration `DomainErrorRead` removed
@@ -1151,7 +1145,6 @@
 - SDK declaration `GenerationResult.object` changed
 - **Breaking:** SDK declaration `GenerationResult.request_id` removed
 - **Breaking:** SDK declaration `GenerationResultRead` removed
-- SDK declaration `GenerationStatus` changed
 - **Breaking:** SDK declaration `GenerationWrite` removed
 - SDK declaration `GenerationsGetError` changed
 - SDK declaration `GenerationsListError` changed
@@ -1409,6 +1402,7 @@
 - **Breaking:** SDK declaration `SpecRead` removed
 - **Breaking:** SDK declaration `SpecRevision.created_at` removed
 - **Breaking:** SDK declaration `SpecRevision.diagnostic_summary` removed
+- **Breaking:** SDK declaration `SpecRevision.diagnostics` removed
 - **Breaking:** SDK declaration `SpecRevision.file_count` removed
 - SDK declaration `SpecRevision.format` changed
 - SDK declaration `SpecRevision.object` changed
@@ -1434,6 +1428,7 @@
 - SDK declaration `SpecRevisionSource` changed
 - **Breaking:** SDK declaration `SpecRevisionSourceRead` removed
 - SDK declaration `SpecRevisionsGetError` changed
+- **Breaking:** SDK declaration `SpecRevisionsGetParams` removed
 - SDK declaration `SpecRevisionsListError` changed
 - **Breaking:** SDK declaration `SpecRevisionsListFilesError` removed
 - **Breaking:** SDK declaration `SpecRevisionsListFilesParams` removed
@@ -1674,21 +1669,6 @@
 - SDK declaration `DeliveryResponse.requiredChecks` added
 - **Breaking:** SDK declaration `DeliveryResponse.targetId` added
 - **Breaking:** SDK declaration `DeliveryResponse.updatedAt` added
-- **Breaking:** SDK declaration `Diagnostic.authoringBrief` added
-- **Breaking:** SDK declaration `Diagnostic.ownerDecisionRequired` added
-- SDK declaration `DiagnosticLocation.fileId` added
-- SDK declaration `DiagnosticLocation.filePath` added
-- **Breaking:** SDK declaration `DiagnosticPolicy.failOn` added
-- **Breaking:** SDK declaration `DiagnosticPolicy.onlyNew` added
-- **Breaking:** SDK declaration `DiagnosticPolicyResponse.failOn` added
-- **Breaking:** SDK declaration `DiagnosticPolicyResponse.onlyNew` added
-- **Breaking:** SDK declaration `DiagnosticSummary.baselineSpecRevisionId` added
-- **Breaking:** SDK declaration `DiagnosticSummary.blockingCount` added
-- **Breaking:** SDK declaration `DiagnosticSummary.errorCount` added
-- **Breaking:** SDK declaration `DiagnosticSummary.suggestionCount` added
-- **Breaking:** SDK declaration `DiagnosticSummary.warningCount` added
-- **Breaking:** SDK declaration `DiagnosticSuppression.ruleId` added
-- **Breaking:** SDK declaration `DiagnosticSuppressionResponse.ruleId` added
 - **Breaking:** SDK declaration `Draft.conflictCount` added
 - **Breaking:** SDK declaration `Draft.conflictDecidedCount` added
 - **Breaking:** SDK declaration `Draft.createdAt` added
@@ -1935,6 +1915,7 @@
 - SDK declaration `RateLimitError.retryable` added
 - SDK declaration `RateLimitError.suggestedAction` added
 - SDK declaration `RateLimitError.type` added
+- SDK declaration `RawRequest` added
 - SDK declaration `ReadmeBehavior.quickstartOperation` added
 - SDK declaration `ReadmeBehaviorResponse.quickstartOperation` added
 - SDK declaration `ReferenceResolver` added
@@ -1967,6 +1948,8 @@
 - SDK declaration `RepositoryDeliverySettingsInput.modulePath` added
 - SDK declaration `RepositoryDeliverySettingsInput.packageName` added
 - SDK declaration `RepositoryDeliverySettingsInput.publishOnMerge` added
+- SDK declaration `RequestOptions.extraBody` added
+- SDK declaration `RequestOptions.extraQuery` added
 - **Breaking:** SDK declaration `ResponseMetadata.requestId` added
 - SDK declaration `RetryTuning.idempotencyHeader` added
 - SDK declaration `RetryTuning.initialDelayMs` added
@@ -1988,18 +1971,14 @@
 - SDK declaration `ServerError.suggestedAction` added
 - SDK declaration `ServerError.type` added
 - **Breaking:** SDK declaration `Spec.createdAt` added
-- **Breaking:** SDK declaration `Spec.diagnosticPolicy` added
 - **Breaking:** SDK declaration `Spec.projectId` added
 - SDK declaration `Spec.requestId` added
 - **Breaking:** SDK declaration `Spec.revisionLatestId` added
 - **Breaking:** SDK declaration `Spec.updatedAt` added
-- SDK declaration `SpecFields.diagnosticPolicy` added
 - SDK declaration `SpecList` added
 - SDK declaration `SpecResponse` added
 - **Breaking:** SDK declaration `SpecRevision.createdAt` added
-- SDK declaration `SpecRevision.diagnosticSummary` added
 - **Breaking:** SDK declaration `SpecRevision.fileCount` added
-- SDK declaration `SpecRevision.patchDiagnostics` added
 - **Breaking:** SDK declaration `SpecRevision.projectId` added
 - SDK declaration `SpecRevision.requestId` added
 - **Breaking:** SDK declaration `SpecRevision.sizeBytes` added
@@ -2016,7 +1995,6 @@
 - SDK declaration `SpecRevisionsListParams.projectId` added
 - SDK declaration `SpecRevisionsListParams.specId` added
 - SDK declaration `SpecRevisionsResource.files` added
-- SDK declaration `SpecUpdateRequest.diagnosticPolicy` added
 - SDK declaration `SpecWriteResponse` added
 - SDK declaration `SpecsListError` added
 - SDK declaration `SpecsListParams` added
@@ -2070,8 +2048,10 @@
 - SDK declaration `TransportError.idempotent` added
 - SDK declaration `TypeshipClient.drafts.files` added
 - SDK declaration `TypeshipClient.generations.files` added
+- SDK declaration `TypeshipClient.request` added
 - SDK declaration `TypeshipClient.specRevisions.files` added
 - SDK declaration `TypeshipClient.specs.list` added
+- SDK declaration `TypeshipClient.withOptions` added
 - SDK declaration `UnauthorizedError.attempts` added
 - SDK declaration `UnauthorizedError.docsUrl` added
 - **Breaking:** SDK declaration `UnauthorizedError.errors` added

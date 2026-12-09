@@ -132,7 +132,6 @@ export type PackagesGenerateError =
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
   | ApiResponseError
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -149,7 +148,6 @@ export type PackagesDownloadError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError

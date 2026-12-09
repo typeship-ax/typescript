@@ -178,7 +178,6 @@ export type ReleasesListError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -192,7 +191,6 @@ export type ReleasesGetError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -217,7 +215,6 @@ export type ReleasesRetryError =
   | ConflictError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError

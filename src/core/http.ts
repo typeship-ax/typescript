@@ -22,6 +22,16 @@ export interface RequestOptions {
    * rate-limit state) once a response arrives, whether the call succeeded
    * or failed. A 304 Not Modified raises `NotModifiedError`. */
   onResponse?: (response: ResponseMeta) => void;
+  /** Query parameters to send that the method does not take, such as one
+   * the API added after this SDK was generated. A key the call already
+   * sends is replaced; `undefined` leaves it out. Keys and values are sent
+   * as written, by their wire names (`created_after`, not `createdAfter`). */
+  extraQuery?: Record<string, unknown>;
+  /** Body fields to send that the method does not take. They are merged
+   * into the request body (or make one), after request validation; a field
+   * the call already sends is replaced. Keys and values are sent as
+   * written, by their wire names, with no camelCase or Date conversion. */
+  extraBody?: Record<string, unknown>;
 }
 
 export interface ResponseMeta {
@@ -980,6 +990,63 @@ export interface SchemaTables {
   DEFS: Record<string, unknown>;
 }
 
+/** A call this SDK has no method for: an endpoint added after it was
+ * generated, or one the spec leaves out. */
+export interface RawRequest {
+  /** GET, HEAD, POST, PUT, PATCH, DELETE or OPTIONS. */
+  method: string;
+  /** Relative to the client's base URL, beginning with exactly one "/",
+   * with no query or fragment: pass query values in `query`. */
+  path: string;
+  /** Query values, encoded as a method's are (arrays repeat the key). */
+  query?: Record<string, unknown>;
+  /** A JSON value, a string (sent as text), or bytes (a Blob, an
+   * ArrayBuffer or a typed array). */
+  body?: unknown;
+  headers?: Record<string, string | undefined>;
+  /** The credential to send: by default the API's default credential, the
+   * one its typed methods send, else the named scheme's, or none.
+   * With `{ none: true }` the request may carry its own credential headers. */
+  auth?: { scheme: string } | { none: true };
+}
+
+/** What the generated client tells raw() about its API. */
+export interface RawPolicy {
+  /** The API's default credential, which a raw request sends unless it names another. */
+  security: Record<string, string[]>[];
+  /** The security schemes `auth.scheme` may name. */
+  schemes: string[];
+  /** Lowercased header and query names that carry credentials. */
+  credentialHeaders: string[];
+  credentialQuery: string[];
+}
+
+const RAW_METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"];
+const RAW_TRANSPORT_HEADERS = ["host", "content-length", "transfer-encoding", "connection"];
+
+function hasControlCharacter(text: string): boolean {
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    if (code < 0x20 || code === 0x7f) return true;
+  }
+  return false;
+}
+
+/** Why a raw path is refused, or undefined: the rules of Go's Client.Raw. */
+export function rawPathProblem(path: unknown): string | undefined {
+  if (typeof path !== "string" || !path.startsWith("/") || path.startsWith("//")) return "path must be relative and begin with exactly one '/': " + JSON.stringify(path);
+  if (/[?#]/.test(path)) return "path must not carry a query or fragment; pass query values as query: " + JSON.stringify(path);
+  if (path.includes("\\")) return "path must not contain backslashes: " + JSON.stringify(path);
+  if (/%(2f|5c)/i.test(path)) return "path must not percent-encode path separators: " + JSON.stringify(path);
+  if (/%2e/i.test(path)) return "path must not percent-encode path dots: " + JSON.stringify(path);
+  if (hasControlCharacter(path)) return "path must not contain control characters: " + JSON.stringify(path);
+  let decoded: string;
+  try { decoded = decodeURIComponent(path); } catch { return "path has an invalid %-escape: " + JSON.stringify(path); }
+  if (hasControlCharacter(decoded)) return "path must not percent-encode control characters: " + JSON.stringify(path);
+  if (decoded.split("/").some((segment) => segment === "." || segment === "..")) return "path must not contain '.' or '..' segments: " + JSON.stringify(path);
+  return undefined;
+}
+
 export class HttpCore {
   readonly config: CoreConfig;
   private schemaTables?: Promise<SchemaTables>;
@@ -1064,6 +1131,27 @@ export class HttpCore {
           return { ok: false, error };
         }
       }
+    }
+
+    // Fields the spec does not list are merged after validation, so a
+    // closed schema does not reject them. An empty object adds nothing, so
+    // it is never refused.
+    const extraBody = req.options?.extraBody;
+    if (extraBody !== undefined && Object.keys(extraBody).length > 0) {
+      const body = req.body ?? {};
+      const method = req.method.toUpperCase();
+      const binary = (typeof Blob !== "undefined" && body instanceof Blob) || body instanceof ArrayBuffer || ArrayBuffer.isView(body);
+      const problem = method === "GET" || method === "HEAD"
+        ? "cannot be sent with a " + method + " request, which has no body"
+        : typeof body !== "object" || body === null || Array.isArray(body) || binary
+          ? "needs a request body that is an object; this call sends " + (Array.isArray(body) ? "an array" : binary ? "binary data" : typeof body)
+          : undefined;
+      if (problem) {
+        const error = new ValidationError("request", [{ path: "extraBody", message: problem }]) as unknown as E;
+        await this.config.onError?.(error, { method: req.method, path: req.path });
+        return { ok: false, error };
+      }
+      req = { ...req, body: { ...(body as Record<string, unknown>), ...extraBody } };
     }
 
     let lastError: unknown;
@@ -1297,6 +1385,47 @@ export class HttpCore {
     return new ApiPromise<T>(this.request<T, E>(req));
   }
 
+  /** A raw request through the same pipeline as every method, after the
+   * checks Go's Client.Raw makes: a relative path, an API verb, and no
+   * credential the caller did not opt into with `auth: { none: true }`. */
+  raw<T>(input: RawRequest, policy: RawPolicy, options?: RequestOptions): ApiPromise<T> {
+    const refuse = (message: string) => new ApiPromise<T>(Promise.resolve({ ok: false, error: new TypeError("request: " + message) }));
+    const method = String(input.method ?? "").trim().toUpperCase();
+    if (!RAW_METHODS.includes(method)) return refuse("method " + JSON.stringify(input.method) + " is not supported (CONNECT and TRACE are never permitted)");
+    const pathProblem = rawPathProblem(input.path);
+    if (pathProblem) return refuse(pathProblem);
+    if (options?.extraBody !== undefined && Object.keys(options.extraBody).length > 0) return refuse("extraBody does not apply; put every field in body");
+    const auth = input.auth;
+    const none = auth !== undefined && "none" in auth && auth.none === true;
+    let security = policy.security;
+    if (auth !== undefined && !none) {
+      const scheme = "scheme" in auth ? auth.scheme : undefined;
+      if (typeof scheme !== "string" || !policy.schemes.includes(scheme)) return refuse("auth names " + JSON.stringify(scheme) + ", which is not one of this API's security schemes: " + policy.schemes.join(", "));
+      if (!Object.hasOwn(this.config.credentials ?? {}, scheme)) return refuse("auth names " + scheme + ", but this client has no credential for it");
+      security = [{ [scheme]: [] }];
+    }
+    for (const name of [...Object.keys(input.headers ?? {}), ...Object.keys(options?.headers ?? {})]) {
+      const lower = name.toLowerCase();
+      if (RAW_TRANSPORT_HEADERS.includes(lower)) return refuse("headers may not set " + name + "; the transport sets it");
+      if (!none && policy.credentialHeaders.includes(lower)) return refuse("headers may not carry " + name + "; credentials come from the client, or pass auth: { none: true } to send your own");
+    }
+    for (const name of [...Object.keys(input.query ?? {}), ...Object.keys(options?.extraQuery ?? {})]) {
+      if (!none && policy.credentialQuery.includes(name.toLowerCase())) return refuse("query may not carry " + name + "; credentials come from the client, or pass auth: { none: true } to send your own");
+    }
+    const body = input.body;
+    const binary = (typeof Blob !== "undefined" && body instanceof Blob) || body instanceof ArrayBuffer || ArrayBuffer.isView(body);
+    return this.requestData<T, unknown>({
+      method,
+      path: input.path,
+      query: input.query,
+      headers: input.headers,
+      ...(body === undefined ? {} : { body, bodyKind: binary ? "binary" : typeof body === "string" ? "text" : "json" }),
+      security: none ? [] : security,
+      idempotent: method === "GET" || method === "HEAD",
+      options,
+    });
+  }
+
   private async send(
     req: CoreRequest,
     timeoutMs: number,
@@ -1420,7 +1549,9 @@ export class HttpCore {
   private async buildUrl(req: CoreRequest, authQuery?: Record<string, AuthValue>): Promise<string> {
     const base = this.config.baseUrl.replace(/\/+$/, "");
     const url = req.url !== undefined ? new URL(req.url, base) : new URL(base + req.path);
-    for (const [k, v] of Object.entries(req.query ?? {})) {
+    const extraQuery = req.options?.extraQuery ?? {};
+    for (const k of Object.keys(extraQuery)) url.searchParams.delete(k);
+    for (const [k, v] of Object.entries({ ...req.query, ...extraQuery })) {
       if (v === undefined || v === null) continue;
       if (Array.isArray(v) && !req.deepObjectQuery?.includes(k)) {
         // form/explode, the OpenAPI default, repeats the key: ids=a&ids=b
@@ -1431,6 +1562,9 @@ export class HttpCore {
       }
     }
     for (const [k, v] of Object.entries({ ...this.config.query, ...authQuery })) {
+      // An extraQuery key replaces a credential of the same name, as it
+      // replaces any other parameter the call sends.
+      if (Object.hasOwn(extraQuery, k)) continue;
       url.searchParams.append(k, await resolveAuthValue(v));
     }
     return url.toString();

@@ -2,8 +2,8 @@
 
 Instructions for coding agents that call the Typeship API through this TypeScript SDK (API version 1.0.0, package version 0.28.0).
 
-Resolve an OpenAPI or GraphQL Spec, diagnose it, and keep every
-selected CLI, MCP, and SDK Target current.
+Resolve an OpenAPI or GraphQL Spec and keep every selected CLI, MCP,
+and SDK Target current.
 
 Every operation but one requires a bearer credential: an organization
 API key from the console, or an OAuth access token carrying the operation's
@@ -31,7 +31,7 @@ const client = new TypeshipClient({ /* auth options above */ });
 ```
 - Awaiting a call returns the response data or throws a typed error. Catch `ApiError` for HTTP failures, `ResponseParseError` for malformed successful JSON, or `TransportError` for connection failures.
 - Paginated methods return a `PagePromise`: awaiting it returns the first `Page`; `for await (const item of client.x.list())` walks every page and throws the typed error if a page fails.
-- Every method takes a last `{ timeoutMs, maxRetries, headers, signal }` argument for per-call overrides. Errors carry `code`, `status`, `requestId`, `body`, and an actionable message; pages carry response metadata.
+- Every method takes a last `{ timeoutMs, maxRetries, headers, signal }` argument for per-call overrides, plus `extraQuery` and `extraBody` for a parameter or field the SDK does not list. `client.request({ method, path, query, body })` calls an endpoint it has no method for. Errors carry `code`, `status`, `requestId`, `body`, and an actionable message; pages carry response metadata.
 - Uploads take a `Blob` (a `File` for a filename).
 - Fields are camelCase: a snake_case wire name such as `created_at` is `createdAt` in arguments and results. Other names, map keys, and fields the spec does not declare stay as the API spells them. `api.md` shows TypeScript names; `api.json` shows wire names. `date-time` values are `Date`s; `(await call.withResponse()).response.rawBody` is the parsed JSON as the API sent it.
 - `debug: true` (or a function) on the client logs one redacted line per request.

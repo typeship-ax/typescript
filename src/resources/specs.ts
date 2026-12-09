@@ -171,11 +171,10 @@ export class SpecsResource {
    * Refresh a Spec
    *
    * Fetches the configured source now and creates a new Spec Revision only when its content
-   * changes. Diagnostics then reads that revision. If automatic generation is enabled and the
-   * refreshed Spec differs from the one last generated, refresh queues generation for active
-   * Targets. An unchanged Spec queues nothing; use `POST /projects/{project_id}/generate` to force
-   * generation. A `502 follow_up_failed` means the new Spec Revision was recorded but generation
-   * could not be queued.
+   * changes. If automatic generation is enabled and the refreshed Spec differs from the one last
+   * generated, refresh queues generation for active Targets. An unchanged Spec queues nothing; use
+   * `POST /projects/{project_id}/generate` to force generation. A `502 follow_up_failed` means the
+   * new Spec Revision was recorded but generation could not be queued.
    *
    * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `POST /specs/{spec_id}/refresh`
@@ -243,7 +242,6 @@ export type SpecsListError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -257,7 +255,6 @@ export type SpecsGetError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -291,7 +288,6 @@ export type SpecsUpdateError =
   | UnprocessableEntityError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -318,7 +314,6 @@ export type SpecsRefreshError =
   | UnprocessableEntityError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError

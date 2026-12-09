@@ -139,7 +139,6 @@ export type GenerationsGetError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -179,7 +178,6 @@ export type GenerationsListError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError

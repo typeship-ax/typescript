@@ -12,6 +12,10 @@ import {
   readsEnvironmentCredentials,
   withoutEnvironmentCredentials,
   usesWireNames,
+  type ApiPromise,
+  type RawPolicy,
+  type RawRequest,
+  type RequestOptions,
   withWireNames,
 } from "./core/http.js";
 import { CODECS } from "./codecs.js";
@@ -106,11 +110,14 @@ export interface ClientOptions {
   validate?: boolean | { requests?: boolean; responses?: boolean; mode?: "throw" | "warn" };
 }
 
+/** What client.request authenticates with and refuses. */
+const RAW_POLICY: RawPolicy = {"security":[{"apiKey":[]}],"schemes":["apiKey"],"credentialHeaders":["authorization","cookie","cookie2","proxy-authorization","www-authenticate"],"credentialQuery":[]};
+
 /**
  * Typeship — v0.28.0
  *
- * Resolve an OpenAPI or GraphQL Spec, diagnose it, and keep every
- * selected CLI, MCP, and SDK Target current.
+ * Resolve an OpenAPI or GraphQL Spec and keep every selected CLI, MCP,
+ * and SDK Target current.
  *
  * Every operation but one requires a bearer credential: an organization
  * API key from the console, or an OAuth access token carrying the operation's
@@ -137,7 +144,9 @@ export class TypeshipClient {
   readonly organization: OrganizationResource;
   readonly apiKeys: ApiKeysResource;
   private readonly _options: ClientOptions;
+  private readonly _core: HttpCore;
   private readonly _wireNames = usesWireNames();
+  private readonly _readsEnvironment = readsEnvironmentCredentials();
 
   constructor(options: ClientOptions = {}) {
     this._options = options;
@@ -203,6 +212,7 @@ export class TypeshipClient {
       loadSchemas: validate ? () => import("./schemas.js") : undefined,
       codecs: usesWireNames() ? undefined : CODECS,
     });
+    this._core = core;
     this.projects = new ProjectsResource(core);
     this.specs = new SpecsResource(core);
     this.specRevisions = new SpecRevisionsResource(core);
@@ -215,6 +225,30 @@ export class TypeshipClient {
     this.packages = new PackagesResource(core);
     this.organization = new OrganizationResource(core);
     this.apiKeys = new ApiKeysResource(core);
+  }
+
+  /**
+   * A new client with this client's options and these overrides, such as a
+   * longer timeout for a batch job: `client.withOptions({ timeoutMs: 120_000 })`.
+   * The original keeps its own settings.
+   */
+  withOptions(options: Partial<ClientOptions>): TypeshipClient {
+    const make = () => new TypeshipClient({ ...this._options, ...options });
+    const build = () => this._readsEnvironment ? make() : withoutEnvironmentCredentials(make);
+    return this._wireNames ? withWireNames(build) : build();
+  }
+
+  /**
+   * A call this SDK has no method for, such as an endpoint added after it
+   * was generated, with the same credentials, retries, hooks and errors:
+   * `await client.request({ method: "GET", path: "/v1/things" })`. It
+   * resolves to the parsed body (`.withResponse()` adds the status and
+   * headers) and throws the API's error as a method does. The path is
+   * relative to the base URL; credential headers are refused unless
+   * `auth: { none: true }`.
+   */
+  request<T = unknown>(input: RawRequest, options?: RequestOptions): ApiPromise<T> {
+    return this._core.raw<T>(input, RAW_POLICY, options);
   }
 
   /**
@@ -238,6 +272,7 @@ export {
   type AuthValue,
   type CredentialContext,
   type DebugEvent,
+  type RawRequest,
   type RequestContext,
   type RequestOptions,
   type ResponseMeta,

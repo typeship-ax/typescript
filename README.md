@@ -2,12 +2,12 @@
 
 TypeScript SDK for the Typeship API. [API reference](./api.md)
 
-Resolve an OpenAPI or GraphQL Spec, diagnose it, and keep every selected CLI, MCP, and SDK Target current.
+Resolve an OpenAPI or GraphQL Spec and keep every selected CLI, MCP, and SDK Target current.
 
 ## Installation
 
 ```sh
-npm install @typeship-ax/sdk@0.28.0
+npm install @typeship-ax/sdk
 ```
 
 Requires Node.js 22+ or a modern browser or edge runtime with `fetch`, `AbortController`, and Web Streams. The package is ESM.
@@ -59,7 +59,7 @@ try {
 
 ```
 
-Every error exposes `code`, `status`, `requestId`, `body`, and an actionable `message`. Every failure throws; no method returns an error as a value.
+Every error exposes `code`, `status`, `requestId`, `body`, and an actionable `message`.
 
 ## Pagination
 
@@ -98,10 +98,16 @@ new TypeshipClient({
 
 Per-call overrides ride on the last argument: `{ timeoutMs, maxRetries, headers, signal }`.
 
+For a parameter or field this SDK does not list yet, pass `extraQuery` or `extraBody` in the same argument. `client.withOptions({ timeoutMs: 120_000 })` returns a client with different defaults. `client.request({ method, path, query, body })` calls an endpoint the SDK has no method for, with the same credentials, retries, and errors.
+
 `validate: true` checks request and response bodies against the spec's schemas at runtime, with no added dependencies.
 
 Timeouts apply to each attempt. By default, the client makes up to two retries for `408`, `429`, `500`, `502`, `503`, and `504`; non-idempotent calls retry only on `429`, when the operation declares an idempotency key, or when explicitly enabled. `Retry-After` takes precedence over exponential backoff.
 
 Use `onRequest`, `onResponse`, and `onError` for instrumentation. `debug` receives one structured event per attempt and never includes headers or bodies.
+
+## Versioning
+
+Releases follow [semantic versioning](https://semver.org/). Until 1.0.0, a minor release can change the public API, so depend on a single minor version.
 
 Generated from the OpenAPI spec by [Typeship](https://typeship.dev).

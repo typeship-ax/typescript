@@ -288,7 +288,6 @@ export type DraftsListError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -310,7 +309,6 @@ export type DraftsGetError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -343,7 +341,6 @@ export type DraftsUpdateError =
   | UnprocessableEntityError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -358,7 +355,6 @@ export type DraftsResolveError =
   | ConflictError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -373,7 +369,6 @@ export type DraftsRecoverError =
   | ConflictError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError

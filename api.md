@@ -265,7 +265,6 @@ Body `SpecUpdateRequest` (required):
 | `source` | `SpecSourceInput` | no | — |
 | `patches` | `SpecPatch[]` | no | Replace all patches in order. An empty array removes every patch; null is invalid. |
 | `graphql` | `GraphqlSettings \| null` | no | Replace all GraphQL settings. Null or an empty object clears them. |
-| `diagnosticPolicy` | `DiagnosticPolicy` | no | Replace the complete policy and suppression list. Null and an empty object are invalid. |
 
 Returns: `SpecWriteResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `PayloadTooLargeError` (413), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -276,7 +275,7 @@ Refresh a Spec
 
 `POST /specs/{spec_id}/refresh`
 
-Fetches the configured source now and creates a new Spec Revision only when its content changes. Diagnostics then reads that revision. If automatic generation is enabled and the refreshed Spec differs from the one last generated, refresh queues generation for active Targets. An unchanged Spec queues nothing; use `POST /projects/{project_id}/generate` to force generation. A `502 follow_up_failed` means the new Spec Revision was recorded but generation could not be queued.
+Fetches the configured source now and creates a new Spec Revision only when its content changes. If automatic generation is enabled and the refreshed Spec differs from the one last generated, refresh queues generation for active Targets. An unchanged Spec queues nothing; use `POST /projects/{project_id}/generate` to force generation. A `502 follow_up_failed` means the new Spec Revision was recorded but generation could not be queued.
 
 Safety: **write** · Authentication: **required**
 
@@ -321,13 +320,13 @@ for await (const item of client.specRevisions.list()) {
 Returns: `PagePromise<SpecRevision>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.specRevisions.get(specRevisionId, params)`
+### `client.specRevisions.get(specRevisionId)`
 
 Get a Spec Revision
 
 `GET /spec-revisions/{spec_revision_id}`
 
-Returns metadata for a saved Spec Revision with a Diagnostics summary. Pass `include=diagnostics` to add every Diagnostic, evaluated with the Spec's current patches and Diagnostic policy. Add `filter=blocking` to receive only the locations that fail the policy, which is what to fix when `diagnostic_summary.status` is `failed`. List its source files and resolved document with listSpecRevisionFiles.
+Returns metadata for a saved Spec Revision. List its source files and resolved document with listSpecRevisionFiles.
 
 Safety: **read** · Authentication: **required**
 
@@ -339,8 +338,6 @@ console.log(result);
 | Parameter | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `specRevisionId` | path | `SpecRevisionId` | yes | — |
-| `include` | query | `"diagnostics"` | no | Add related data to the response. `diagnostics` adds the `diagnostics` and `patch_diagnostics` arrays. |
-| `filter` | query | `"blocking" | "introduced"` | no | Narrow the included Diagnostics to matching locations. Requires include=diagnostics. blocking: locations that fail the Diagnostic policy. introduced: locations new since the baseline. A Diagnostic with no matching location is omitted. diagnostic_summary always describes the complete revision. |
 
 Returns: `SpecRevisionResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)

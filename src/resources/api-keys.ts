@@ -160,7 +160,6 @@ export type ApiKeysListError =
   | ForbiddenError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -174,7 +173,6 @@ export type ApiKeysGetError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
@@ -198,7 +196,6 @@ export type ApiKeysRevokeError =
   | PreconditionFailedError
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError

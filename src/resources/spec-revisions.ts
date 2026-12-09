@@ -83,26 +83,15 @@ export class SpecRevisionsResource {
   /**
    * Get a Spec Revision
    *
-   * Returns metadata for a saved Spec Revision with a Diagnostics summary. Pass
-   * `include=diagnostics` to add every Diagnostic, evaluated with the Spec's current patches and
-   * Diagnostic policy. Add `filter=blocking` to receive only the locations that fail the policy,
-   * which is what to fix when `diagnostic_summary.status` is `failed`. List its source files and
-   * resolved document with listSpecRevisionFiles.
+   * Returns metadata for a saved Spec Revision. List its source files and resolved document with
+   * listSpecRevisionFiles.
    * `GET /spec-revisions/{spec_revision_id}`
    */
-  get(
-    specRevisionId: SpecRevisionId,
-    params?: SpecRevisionsGetParams,
-    options?: RequestOptions,
-  ): ApiPromise<SpecRevisionResponse> {
+  get(specRevisionId: SpecRevisionId, options?: RequestOptions): ApiPromise<SpecRevisionResponse> {
     return this._core.requestData<SpecRevisionResponse, SpecRevisionsGetError>({
       method: "GET",
       path: `/spec-revisions/${encodeURIComponent(String(specRevisionId))}`,
       security: [{"apiKey":[]}],
-      query: {
-        include: params?.include,
-        filter: params?.filter,
-      },
       idempotent: true,
       schemaKey: "specRevisions.get",
       codec: {
@@ -151,26 +140,10 @@ export type SpecRevisionsListError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
   | ValidationError;
-
-export interface SpecRevisionsGetParams {
-  /**
-   * Add related data to the response. `diagnostics` adds the `diagnostics` and `patch_diagnostics`
-   * arrays.
-   */
-  include?: "diagnostics";
-  /**
-   * Narrow the included Diagnostics to matching locations. Requires include=diagnostics. blocking:
-   * locations that fail the Diagnostic policy. introduced: locations new since the baseline. A
-   * Diagnostic with no matching location is omitted. diagnostic_summary always describes the
-   * complete revision.
-   */
-  filter?: "blocking" | "introduced";
-}
 
 /** Typed errors `get` can throw. */
 export type SpecRevisionsGetError =
@@ -180,7 +153,6 @@ export type SpecRevisionsGetError =
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | RateLimitError
   | UnexpectedApiError
   | ResponseParseError
   | TransportError

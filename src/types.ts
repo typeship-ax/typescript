@@ -345,160 +345,6 @@ export interface SpecPatch {
   reason?: string | null;
 }
 
-/**
- * One exact place where a Diagnostic rule found evidence, with its own state under the Spec's
- * Diagnostic policy.
- */
-export interface DiagnosticLocation {
-  /**
-   * Whether this location fails the Spec's Diagnostic policy. Fix these locations to pass the
-   * policy.
-   */
-  blocking: boolean;
-  /**
-   * Whether this location is new since baseline_spec_revision_id in the Diagnostic summary. Always
-   * true when there is no baseline.
-   */
-  introduced: boolean;
-  /**
-   * Whether a reviewed exception in the Spec's Diagnostic policy covers this location, by its path
-   * or for the whole rule. Suppressed locations never block.
-   */
-  suppressed: boolean;
-  /** Source file path from the Spec Revision when the finding maps to a captured file. */
-  filePath?: string;
-  /** The captured source file, present with file_path. Read it with getFile. */
-  fileId?: FileId;
-  /** JSON Pointer for OpenAPI, or schema coordinate for GraphQL. */
-  path: string;
-  /** Human-readable operation coordinate when the location belongs to an operation. */
-  operation?: string;
-  /** Occurrence-specific evidence. This is not a remediation instruction. */
-  evidence?: string;
-}
-
-/** A reviewable remediation that does not invent API behavior. */
-export interface DiagnosticFix {
-  /** Concise action for the API author. */
-  title: string;
-  /**
-   * spec_patch is an exact OpenAPI edit Typeship can derive; source_edit requires author intent or
-   * a lossless GraphQL source edit.
-   */
-  type: ("spec_patch" | "source_edit") | (string & {});
-  /** Exact patches when type is spec_patch. */
-  patches?: SpecPatchResponse[];
-  /** Source-level guidance when an exact patch would invent intent. */
-  instructions?: string;
-}
-
-/**
- * Every occurrence of one Diagnostic rule in a Spec Revision, grouped into one decision.
- * Diagnostics are evaluated when read, using the Spec's current patches and Diagnostic policy.
- */
-export interface Diagnostic {
-  /** Stable rule identifier, unique within a Spec Revision. Suppressions name it as rule_id. */
-  id: string;
-  object: "diagnostic" | (string & {});
-  /**
-   * Whether any location fails the Spec's Diagnostic policy. Each location's blocking field names
-   * which ones. Suppressed locations and, when only_new is set, locations present in the baseline
-   * never block.
-   */
-  blocking: boolean;
-  /**
-   * Whether any location is new since baseline_spec_revision_id in the Diagnostic summary. Each
-   * location's introduced field names which ones. Always true when there is no baseline.
-   */
-  introduced: boolean;
-  /** Whether the rule reports invalid behavior, material risk, or an improvement. */
-  severity: ("error" | "warning" | "suggestion") | (string & {});
-  /** Product dimension affected by the diagnostic. */
-  category: ("correctness" | "sdk_ergonomics" | "agent_usability" | "safety") | (string & {});
-  /** Concise statement of the root cause. */
-  title: string;
-  /** One explanation of the finding and why it matters. */
-  message: string;
-  /** Public surfaces affected by the root cause. */
-  surfaces: Array<("api" | "sdk" | "cli" | "mcp") | (string & {})>;
-  /** Whether remediation requires intent that the Spec cannot prove. */
-  ownerDecisionRequired: boolean;
-  /**
-   * The affected coordinates, kept under one grouped Diagnostic. With a filter, only the matching
-   * locations.
-   */
-  locations: DiagnosticLocation[];
-  fix?: DiagnosticFix;
-  /**
-   * Grounded instructions an agent can use to edit the source. The brief preserves existing
-   * behavior and requires owner input when the contract cannot prove the missing product decision.
-   */
-  authoringBrief: string;
-}
-
-/**
- * Counts of grouped Diagnostics, one per rule. Retrieve the revision with include=diagnostics for
- * each Diagnostic.
- */
-export interface DiagnosticSummary {
-  /**
-   * passed: no Diagnostic fails the Spec's Diagnostic policy. failed: at least one does; retrieve
-   * with include=diagnostics and fix those marked blocking.
-   */
-  status: ("passed" | "failed") | (string & {});
-  /** Diagnostics reporting invalid behavior. */
-  errorCount: number;
-  /** Diagnostics reporting material risk. */
-  warningCount: number;
-  /** Diagnostics suggesting an improvement. */
-  suggestionCount: number;
-  /** Diagnostics that fail the Spec's Diagnostic policy. */
-  blockingCount: number;
-  /**
-   * The previous revision of this Spec that introduced Diagnostics are compared with, or null for
-   * the first revision.
-   */
-  baselineSpecRevisionId: SpecRevisionId | null;
-}
-
-export interface DiagnosticSuppression {
-  ruleId: string;
-  /** Exact schema coordinate. Omit only to suppress every occurrence of the rule. */
-  path?: string;
-  /** The reviewed product decision behind this exception. */
-  reason: string;
-}
-
-/**
- * Source pull-request enforcement threshold, new-versus-complete baseline, and explicitly reviewed
- * rule or location exceptions.
- */
-export interface DiagnosticPolicy {
-  /**
-   * Severity threshold that fails the API change review check.
-   * Default: "error"
-   */
-  failOn: "never" | "error" | "warning";
-  /**
-   * Enforce only occurrences introduced by the proposed source change.
-   * Default: true
-   */
-  onlyNew: boolean;
-  /** Default: [] */
-  suppressions: DiagnosticSuppression[];
-}
-
-export interface DiagnosticWarning {
-  code: ("unsupported_format"
-    | "invalid_document"
-    | "invalid_patch"
-    | "no_match"
-    | "append_target_type"
-    | "rename_target_type"
-    | "rename_conflict") | (string & {});
-  message: string;
-}
-
 export interface RepositoryDeliverySettingsInput {
   provider: RepositoryProvider;
   identifier: RepositoryIdentifier;
@@ -1073,7 +919,6 @@ export interface SpecFields {
   patches?: SpecPatch[];
   /** GraphQL-only endpoint, auth, environment, title, and scalar settings. */
   graphql?: GraphqlSettings | null;
-  diagnosticPolicy?: DiagnosticPolicy;
 }
 
 export interface Spec {
@@ -1084,7 +929,6 @@ export interface Spec {
   format: ("openapi" | "graphql" | null) | (string & {}) | null;
   patches: SpecPatchResponse[];
   graphql: GraphqlSettingsResponse | null;
-  diagnosticPolicy: DiagnosticPolicyResponse;
   revisionLatestId: SpecRevisionId | null;
   /** Format: date-time */
   createdAt: Date;
@@ -1124,8 +968,6 @@ export interface SpecUpdateRequest {
   patches?: SpecPatch[];
   /** Replace all GraphQL settings. Null or an empty object clears them. */
   graphql?: GraphqlSettings | null;
-  /** Replace the complete policy and suppression list. Null and an empty object are invalid. */
-  diagnosticPolicy?: DiagnosticPolicy;
 }
 
 /**
@@ -1915,15 +1757,6 @@ export interface SpecRevision {
   sizeBytes: number;
   /** Origin recorded when this immutable revision was created. */
   source: SpecRevisionSource | null;
-  /** Present on retrieve; list responses omit it. */
-  diagnosticSummary?: DiagnosticSummary;
-  /** Present only with include=diagnostics. Ordered by severity, then rule identifier. */
-  diagnostics?: Diagnostic[];
-  /**
-   * Present only with include=diagnostics. Coded misses or conflicts from applying the Spec's
-   * patches to this revision.
-   */
-  patchDiagnostics?: DiagnosticWarning[];
   /** Format: date-time */
   createdAt: Date;
   requestId?: RequestId;
@@ -2121,33 +1954,6 @@ export interface SpecPatchResponse {
   /** rename only; the new key name. */
   to?: string | null;
   reason?: string | null;
-}
-
-export interface DiagnosticSuppressionResponse {
-  ruleId: string;
-  /** Exact schema coordinate. Omit only to suppress every occurrence of the rule. */
-  path?: string;
-  /** The reviewed product decision behind this exception. */
-  reason: string;
-}
-
-/**
- * Source pull-request enforcement threshold, new-versus-complete baseline, and explicitly reviewed
- * rule or location exceptions.
- */
-export interface DiagnosticPolicyResponse {
-  /**
-   * Severity threshold that fails the API change review check.
-   * Default: "error"
-   */
-  failOn: ("never" | "error" | "warning") | (string & {});
-  /**
-   * Enforce only occurrences introduced by the proposed source change.
-   * Default: true
-   */
-  onlyNew: boolean;
-  /** Default: [] */
-  suppressions: DiagnosticSuppressionResponse[];
 }
 
 /**

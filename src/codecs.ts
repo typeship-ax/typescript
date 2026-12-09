@@ -91,53 +91,6 @@ export const CODECS: CodecTable = {
     tag: "type",
     variants: { url: "UrlSpecSource", repository: { props: { type: "type", repository: "repository" } } },
   },
-  "DiagnosticLocation": {
-    props: {
-      blocking: "blocking",
-      introduced: "introduced",
-      suppressed: "suppressed",
-      file_path: "filePath",
-      file_id: "fileId",
-      path: "path",
-      operation: "operation",
-      evidence: "evidence",
-    },
-  },
-  "Diagnostic": {
-    props: {
-      id: "id",
-      object: "object",
-      blocking: "blocking",
-      introduced: "introduced",
-      severity: "severity",
-      category: "category",
-      title: "title",
-      message: "message",
-      surfaces: "surfaces",
-      owner_decision_required: "ownerDecisionRequired",
-      locations: ["locations", { items: "DiagnosticLocation" }],
-      fix: "fix",
-      authoring_brief: "authoringBrief",
-    },
-  },
-  "DiagnosticSummary": {
-    props: {
-      status: "status",
-      error_count: "errorCount",
-      warning_count: "warningCount",
-      suggestion_count: "suggestionCount",
-      blocking_count: "blockingCount",
-      baseline_spec_revision_id: "baselineSpecRevisionId",
-    },
-  },
-  "DiagnosticSuppression": { props: { rule_id: "ruleId", path: "path", reason: "reason" } },
-  "DiagnosticPolicy": {
-    props: {
-      fail_on: "failOn",
-      only_new: "onlyNew",
-      suppressions: ["suppressions", { items: "DiagnosticSuppression" }],
-    },
-  },
   "RepositoryDeliverySettingsInput": {
     props: {
       provider: "provider",
@@ -432,7 +385,6 @@ export const CODECS: CodecTable = {
       source: "source",
       patches: "patches",
       graphql: ["graphql", { one: ["GraphqlSettings", {}] }],
-      diagnostic_policy: ["diagnosticPolicy", "DiagnosticPolicy"],
     },
   },
   "Spec": {
@@ -444,7 +396,6 @@ export const CODECS: CodecTable = {
       format: "format",
       patches: "patches",
       graphql: ["graphql", { one: ["GraphqlSettingsResponse", {}] }],
-      diagnostic_policy: ["diagnosticPolicy", "DiagnosticPolicyResponse"],
       revision_latest_id: "revisionLatestId",
       created_at: ["createdAt", { date: true }],
       updated_at: ["updatedAt", { date: true }],
@@ -467,7 +418,6 @@ export const CODECS: CodecTable = {
       source: "source",
       patches: "patches",
       graphql: ["graphql", { one: ["GraphqlSettings", {}] }],
-      diagnostic_policy: ["diagnosticPolicy", "DiagnosticPolicy"],
     },
   },
   "Project": {
@@ -763,9 +713,6 @@ export const CODECS: CodecTable = {
       sha256: "sha256",
       size_bytes: "sizeBytes",
       source: ["source", { one: ["SpecRevisionSource", {}] }],
-      diagnostic_summary: ["diagnosticSummary", "DiagnosticSummary"],
-      diagnostics: ["diagnostics", { items: "Diagnostic" }],
-      patch_diagnostics: "patchDiagnostics",
       created_at: ["createdAt", { date: true }],
       request_id: "requestId",
     },
@@ -821,14 +768,6 @@ export const CODECS: CodecTable = {
       retryable: "retryable",
       suggested_action: "suggestedAction",
       docs_url: "docsUrl",
-    },
-  },
-  "DiagnosticSuppressionResponse": { props: { rule_id: "ruleId", path: "path", reason: "reason" } },
-  "DiagnosticPolicyResponse": {
-    props: {
-      fail_on: "failOn",
-      only_new: "onlyNew",
-      suppressions: ["suppressions", { items: "DiagnosticSuppressionResponse" }],
     },
   },
   "TargetChecksResponse": {
