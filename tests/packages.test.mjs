@@ -3,31 +3,49 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { TypeshipClient } from "../dist/index.js";
-import { startMock } from "./helper.mjs";
+import { queryValues, startMock } from "./helper.mjs";
 
-test("packages.generate POST /generate", async () => {
-  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"package\",\"files\":[{\"path\":\"path/to/file.txt\",\"content\":\"Hello, world!\",\"mode\":\"100644\"}],\"download\":{\"url\":\"https://example.com\",\"expires_at\":\"2026-01-15T12:00:00Z\",\"sha256\":\"abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789\",\"size_bytes\":1,\"file_count\":1},\"warnings\":[{\"code\":\"example\",\"message\":\"Hello, world!\",\"operation\":\"example\"}],\"coverage\":{\"generated\":1,\"omitted\":1,\"total\":1,\"omitted_operations\":[\"example\"],\"reason\":\"anonymous\",\"signup_url\":\"https://example.com\",\"upgrade_url\":\"https://example.com\"},\"claim\":null,\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
+test("packages.create POST /packages", async () => {
+  const mock = await startMock({ status: 201, contentType: "application/json", body: "{\"id\":\"pkg_8m3q7v1k5p2d9h4c\",\"object\":\"package\",\"type\":\"cli\",\"status\":\"completed\",\"identity\":{\"package_name\":\"example\",\"module_path\":\"path/to/file.txt\"},\"spec\":{\"title\":\"Hello, world\",\"format\":\"openapi\",\"openapi_version\":\"2.0\",\"resource_count\":1,\"schema_count\":1},\"file_count\":1,\"archive\":{\"sha256\":\"abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789\",\"size_bytes\":1},\"warnings\":[{\"code\":\"example\",\"message\":\"Hello, world!\",\"operation\":\"example\"}],\"coverage\":{\"generated_count\":1,\"omitted_count\":1,\"total_count\":1,\"omitted_operations\":[\"example\"],\"reason\":\"anonymous\",\"signup_url\":\"https://example.com\",\"upgrade_url\":\"https://example.com\"},\"claim\":{\"url\":\"https://example.com\",\"expires_at\":\"2026-01-15T12:00:00Z\"},\"expires_at\":\"2026-01-15T12:00:00Z\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\",\"token\":\"pkt_ABCDEFGHIJKLMNOPABCDEFGHIJKLMNOPABCDEFGHIJK\"}" });
   try {
-    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"apiKey":"test-token"} });
-    const result = await client.packages.generate({"spec":{"url":"https://example.com","headers":{}},"target":{"type":"cli"},"package_name":"example","module_path":"path/to/file.txt","go_sdk":{"module_path":"path/to/file.txt","version":"1.0.0","spec_digest":"abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789","package_name":"example"},"config":{"globals":["example"],"include":["example"],"exclude":["example"],"retries":{"max_retries":1,"statuses":[1],"initial_delay_ms":1,"max_delay_ms":1,"retry_non_idempotent":true,"disabled":true,"operations":{}},"pagination":{},"graphql":{"endpoint":"https://example.com","environments":[{"name":"example","url":"https://example.com"}],"auth":"bearer","api_key_header":"example","title":"Hello, world","scalars":{},"error_types":["example"],"page_size":100},"auth":{"oauth_server":{"issuer":"https://example.com","discovery_url":"https://example.com","authorization_url":"https://example.com","token_url":"https://example.com","device_authorization_url":"https://example.com","scopes":["S123"],"audience":"example","resource":"https://example.com"},"oauth_applications":{},"oauth_application":"example","identity_verification":{"subject_field":"/id","account_field":"/account_id","organization_field":"/organization_id"},"approval_url":"https://example.com","environments":{},"credential_variables":{},"credential_parameters":{}},"cli":{"command_name":"example","update_notice":true,"changelog_url":"https://example.com","support_url":"https://example.com","mcp_url":"https://example.com","skills_repo":"example"},"mcp":{"registry_name":"example","access":{"issuer":"https://example.com","resource":"https://example.com","jwks_url":"https://example.com","scopes":["example"]},"tool_mode":"auto","instructions":"Hello, world!","tool_descriptions":{},"reference_resolvers":{}},"readme":{"quickstart_operation":"example"},"package":{"title":"Hello, world","homepage":"https://example.com","license":"example","license_text":"example","copyright":"example","go_package_name":"example"},"docs_url":"https://example.com","docs_index_url":"https://example.com"}}, undefined);
+    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
+    const result = await client.packages.create({"type":"cli","source":{"type":"url","url":{"href":"https://example.com","headers":{}}},"identity":{"packageName":"example","modulePath":"path/to/file.txt"},"config":{"globals":["example"],"include":["example"],"exclude":["example"],"retries":{"maxRetries":1,"statuses":[1],"initialDelayMs":1,"maxDelayMs":1,"retryNonIdempotent":true,"idempotencyHeader":"Idempotency-Key","disabled":true,"operations":{}},"pagination":{},"naming":{"operations":{},"resources":{},"models":{},"client":"example"},"graphql":{"endpoint":"https://example.com","environments":[{"name":"example","url":"https://example.com"}],"auth":"bearer","apiKeyHeader":"example","title":"Hello, world","scalars":{},"errorTypes":["example"],"pageSize":100},"auth":{"oauthServer":{"issuer":"https://example.com","discoveryUrl":"https://example.com","authorizationUrl":"https://example.com","tokenUrl":"https://example.com","deviceAuthorizationUrl":"https://example.com","scopes":["S123"],"audience":"example","resource":"https://example.com"},"oauthApplications":{},"oauthApplication":"example","identityVerification":{"subjectField":"/id","accountField":"/account_id","organizationField":"/organization_id"},"approvalUrl":"https://example.com","environments":{},"credentialVariables":{},"credentialParameters":{}},"cli":{"commandName":"example","changelogUrl":"https://example.com","supportUrl":"https://example.com","mcpUrl":"https://example.com","skillsRepo":"example"},"mcp":{"registryName":"example","access":{"issuer":"https://example.com","resource":"https://example.com","jwksUrl":"https://example.com","scopes":["example"]},"toolMode":"auto","instructions":"Hello, world!","toolDescriptions":{},"referenceResolvers":{}},"readme":{"quickstartOperation":"example"},"package":{"title":"Hello, world","homepage":"https://example.com","license":"example","licenseText":"example","copyright":"example","goPackageName":"example"},"docsUrl":"https://example.com","docsIndexUrl":"https://example.com"}}, undefined);
     const request = mock.requests[0];
     assert.equal(request.method, "POST");
-    assert.equal(request.path.split("?")[0], "/generate");
+    assert.equal(request.path.split("?")[0], "/packages");
+    assert.deepEqual(JSON.parse(request.body), {"type":"cli","source":{"type":"url","url":{"href":"https://example.com","headers":{}}},"identity":{"package_name":"example","module_path":"path/to/file.txt"},"config":{"globals":["example"],"include":["example"],"exclude":["example"],"retries":{"max_retries":1,"statuses":[1],"initial_delay_ms":1,"max_delay_ms":1,"retry_non_idempotent":true,"idempotency_header":"Idempotency-Key","disabled":true,"operations":{}},"pagination":{},"naming":{"operations":{},"resources":{},"models":{},"client":"example"},"graphql":{"endpoint":"https://example.com","environments":[{"name":"example","url":"https://example.com"}],"auth":"bearer","api_key_header":"example","title":"Hello, world","scalars":{},"error_types":["example"],"page_size":100},"auth":{"oauth_server":{"issuer":"https://example.com","discovery_url":"https://example.com","authorization_url":"https://example.com","token_url":"https://example.com","device_authorization_url":"https://example.com","scopes":["S123"],"audience":"example","resource":"https://example.com"},"oauth_applications":{},"oauth_application":"example","identity_verification":{"subject_field":"/id","account_field":"/account_id","organization_field":"/organization_id"},"approval_url":"https://example.com","environments":{},"credential_variables":{},"credential_parameters":{}},"cli":{"command_name":"example","changelog_url":"https://example.com","support_url":"https://example.com","mcp_url":"https://example.com","skills_repo":"example"},"mcp":{"registry_name":"example","access":{"issuer":"https://example.com","resource":"https://example.com","jwks_url":"https://example.com","scopes":["example"]},"tool_mode":"auto","instructions":"Hello, world!","tool_descriptions":{},"reference_resolvers":{}},"readme":{"quickstart_operation":"example"},"package":{"title":"Hello, world","homepage":"https://example.com","license":"example","license_text":"example","copyright":"example","go_package_name":"example"},"docs_url":"https://example.com","docs_index_url":"https://example.com"}});
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
   }
 });
 
-test("packages.download GET /generate/download", async () => {
-  const mock = await startMock({ status: 200, contentType: "application/json", body: "\"example\"" });
+test("packages.get GET /packages/{package_id}", async () => {
+  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"pkg_8m3q7v1k5p2d9h4c\",\"object\":\"package\",\"type\":\"cli\",\"status\":\"completed\",\"identity\":{\"package_name\":\"example\",\"module_path\":\"path/to/file.txt\"},\"spec\":{\"title\":\"Hello, world\",\"format\":\"openapi\",\"openapi_version\":\"2.0\",\"resource_count\":1,\"schema_count\":1},\"file_count\":1,\"archive\":{\"sha256\":\"abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789\",\"size_bytes\":1},\"warnings\":[{\"code\":\"example\",\"message\":\"Hello, world!\",\"operation\":\"example\"}],\"coverage\":{\"generated_count\":1,\"omitted_count\":1,\"total_count\":1,\"omitted_operations\":[\"example\"],\"reason\":\"anonymous\",\"signup_url\":\"https://example.com\",\"upgrade_url\":\"https://example.com\"},\"claim\":{\"url\":\"https://example.com\",\"expires_at\":\"2026-01-15T12:00:00Z\"},\"expires_at\":\"2026-01-15T12:00:00Z\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
-    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {} });
-    const result = await client.packages.download({"token":"example"});
+    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
+    const result = await client.packages.get("test-package_id", undefined);
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
-    assert.equal(request.path.split("?")[0], "/generate/download");
+    assert.equal(request.path.split("?")[0], "/packages/test-package_id");
+    assert.deepEqual(queryValues(request), {});
+    assert.equal(request.headers["authorization"], "Bearer test-token");
+  } finally {
+    mock.close();
+  }
+});
 
+test("packages.download GET /packages/{package_id}/download", async () => {
+  const mock = await startMock({ status: 200, contentType: "application/json", body: "\"example\"" });
+  try {
+    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
+    const result = await client.packages.download("test-package_id", undefined);
+    const request = mock.requests[0];
+    assert.equal(request.method, "GET");
+    assert.equal(request.path.split("?")[0], "/packages/test-package_id/download");
+    assert.deepEqual(queryValues(request), {});
+    assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
   }

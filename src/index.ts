@@ -9,7 +9,16 @@ import {
   type DebugEvent,
   type RequestContext,
   bearerAuth,
+  readsEnvironmentCredentials,
+  withoutEnvironmentCredentials,
+  usesWireNames,
+  type ApiPromise,
+  type RawPolicy,
+  type RawRequest,
+  type RequestOptions,
+  withWireNames,
 } from "./core/http.js";
+import { CODECS } from "./codecs.js";
 
 import { ProjectsResource } from "./resources/projects.js";
 import { SpecsResource } from "./resources/specs.js";
@@ -17,24 +26,42 @@ import { SpecRevisionsResource } from "./resources/spec-revisions.js";
 import { TargetsResource } from "./resources/targets.js";
 import { DeliveriesResource } from "./resources/deliveries.js";
 import { GenerationsResource } from "./resources/generations.js";
+import { AuthenticationChecksResource } from "./resources/authentication-checks.js";
+import { HostedOriginsResource } from "./resources/hosted-origins.js";
 import { DraftsResource } from "./resources/drafts.js";
 import { ReleasesResource } from "./resources/releases.js";
 import { FilesResource } from "./resources/files.js";
 import { PackagesResource } from "./resources/packages.js";
 import { OrganizationResource } from "./resources/organization.js";
+import { RepositoriesResource } from "./resources/repositories.js";
 import { ApiKeysResource } from "./resources/api-keys.js";
 
 /** This package's version, also sent as the `User-Agent`. */
-export const VERSION = "0.27.0";
-const USER_AGENT = "@typeship-ax/sdk/0.27.0";
+export const VERSION = "0.28.0";
+const USER_AGENT = "@typeship-ax/sdk/0.28.0";
+
+/** The first of these environment variables that is set, outside browsers.
+ * Read through globalThis so the source compiles without Node's types. */
+function env(...names: string[]): string | undefined {
+  const variables = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
+  for (const name of names) {
+    const value = variables?.[name];
+    if (value) return value;
+  }
+  return undefined;
+}
 
 export interface ClientOptions {
-  /** Override the server URL. Default: `https://typeship.dev/api/v1` */
+  /**
+   * Override the server URL. Default: the `TYPESHIP_BASE_URL` environment variable, else
+   * `https://typeship.dev/api/v1`.
+   */
   baseUrl?: string;
   /**
    * Sent as `Authorization: Bearer <token>`. Pass a callback for tokens that expire; it is resolved
    * before every attempt, and after a 401 it is called once more with `{ rejected: true }` so it
-   * can refresh instead of returning the rejected token.
+   * can refresh instead of returning the rejected token. Defaults to the `TYPESHIP_API_KEY`
+   * environment variable.
    */
   bearerToken?: AuthValue;
   /**
@@ -42,7 +69,7 @@ export interface ClientOptions {
    * for each operation. Named values take precedence over convenience options.
    */
   credentials?: {
-    "apiKey"?: AuthValue;
+    "bearerAuth"?: AuthValue;
   };
   /** Per-attempt timeout in milliseconds. Default: 60000. */
   timeoutMs?: number;
@@ -86,18 +113,22 @@ export interface ClientOptions {
   validate?: boolean | { requests?: boolean; responses?: boolean; mode?: "throw" | "warn" };
 }
 
+/** What client.request authenticates with and refuses. */
+const RAW_POLICY: RawPolicy = {"security":[{"bearerAuth":[]}],"schemes":["bearerAuth"],"credentialHeaders":["authorization","cookie","cookie2","proxy-authorization","www-authenticate"],"credentialQuery":[]};
+
 /**
- * Typeship — v0.27.0
+ * Typeship — v0.28.0
  *
- * Resolve an OpenAPI or GraphQL Spec, diagnose it, and keep every
- * selected CLI, MCP, and SDK Target current.
+ * Resolve an OpenAPI or GraphQL Spec and keep every selected CLI, MCP,
+ * and SDK Target current.
  *
- * Every operation but one requires a bearer credential: an organization
+ * Every operation outside Packages requires a bearer credential: an organization
  * API key from the console, or an OAuth access token carrying the operation's
  * read, generate, or write capability and the organization selected during
  * consent. OAuth grants cannot switch organizations after consent. A browser
- * session is not a credential for this API. The exception is POST /generate,
- * which works anonymously with the free plan's limits.
+ * session is not a credential for this API. The exceptions are Packages:
+ * createPackage works anonymously with the free plan's limits, and the
+ * token it returns reads that one Package.
  *
  * Examples use Parcel, a fictional delivery service. Replace its domains,
  * repository names, and resource identifiers with your own. The hosted
@@ -110,13 +141,19 @@ export class TypeshipClient {
   readonly targets: TargetsResource;
   readonly deliveries: DeliveriesResource;
   readonly generations: GenerationsResource;
+  readonly authenticationChecks: AuthenticationChecksResource;
+  readonly hostedOrigins: HostedOriginsResource;
   readonly drafts: DraftsResource;
   readonly releases: ReleasesResource;
   readonly files: FilesResource;
   readonly packages: PackagesResource;
   readonly organization: OrganizationResource;
+  readonly repositories: RepositoriesResource;
   readonly apiKeys: ApiKeysResource;
   private readonly _options: ClientOptions;
+  private readonly _core: HttpCore;
+  private readonly _wireNames = usesWireNames();
+  private readonly _readsEnvironment = readsEnvironmentCredentials();
 
   constructor(options: ClientOptions = {}) {
     this._options = options;
@@ -124,7 +161,7 @@ export class TypeshipClient {
     // control their own User-Agent); override via defaultHeaders.
     const headers: Record<string, AuthValue> = { "User-Agent": USER_AGENT, ...options.defaultHeaders };
     const debugOption = options.debug
-      ?? (typeof process !== "undefined" && process.env?.["TYPESHIP_DEBUG"] === "1");
+      ?? env("TYPESHIP_DEBUG") === "1";
     const debug = typeof debugOption === "function"
       ? debugOption
       : debugOption === true
@@ -133,20 +170,27 @@ export class TypeshipClient {
     const query: Record<string, AuthValue> = {};
     const authHeaders: Record<string, AuthValue> = {};
     const authQuery: Record<string, AuthValue> = {};
+    // Credentials come from the environment only when no option passes one,
+    // so an explicit key for one scheme never travels with a variable set
+    // for another.
+    const fromEnvironment = readsEnvironmentCredentials()
+      && ["bearerToken","credentials"].every((key) => (options as Record<string, unknown>)[key] === undefined);
+    const credentialEnv = (...names: string[]) => fromEnvironment ? env(...names) : undefined;
 
     let bearerCredential: AuthValue | undefined;
 
-    if (options.bearerToken !== undefined) bearerCredential = bearerAuth(options.bearerToken);
+    const bearerToken = options.bearerToken ?? credentialEnv("TYPESHIP_API_KEY", "TYPESHIP_TOKEN");
+    if (bearerToken !== undefined) bearerCredential = bearerAuth(bearerToken);
 
-    const allowedCredentials = new Set<string>(["apiKey"]);
+    const allowedCredentials = new Set<string>(["bearerAuth"]);
     for (const name of Object.keys(options.credentials ?? {})) {
       if (!allowedCredentials.has(name)) throw new Error("Unknown security scheme: " + name);
     }
     const credentials: Record<string, SecurityCredential> = Object.create(null);
     {
-      const named = options.credentials && Object.hasOwn(options.credentials, "apiKey") ? options.credentials["apiKey"] : undefined;
+      const named = options.credentials && Object.hasOwn(options.credentials, "bearerAuth") ? options.credentials["bearerAuth"] : undefined;
       const value = named !== undefined ? bearerAuth(named) : bearerCredential;
-      if (value !== undefined) credentials["apiKey"] = { headers: { ["Authorization"]: value } };
+      if (value !== undefined) credentials["bearerAuth"] = { headers: { ["Authorization"]: value } };
     }
     const v = options.validate;
     const validate = v
@@ -157,7 +201,7 @@ export class TypeshipClient {
         }
       : undefined;
     const core = new HttpCore({
-      baseUrl: options.baseUrl ?? "https://typeship.dev/api/v1",
+      baseUrl: options.baseUrl ?? env("TYPESHIP_BASE_URL") ?? "https://typeship.dev/api/v1",
       headers,
       query,
       credentials,
@@ -173,19 +217,48 @@ export class TypeshipClient {
       // Loaded on the first validated request, so the schema table costs
       // nothing when validation is off.
       loadSchemas: validate ? () => import("./schemas.js") : undefined,
+      codecs: usesWireNames() ? undefined : CODECS,
     });
+    this._core = core;
     this.projects = new ProjectsResource(core);
     this.specs = new SpecsResource(core);
     this.specRevisions = new SpecRevisionsResource(core);
     this.targets = new TargetsResource(core);
     this.deliveries = new DeliveriesResource(core);
     this.generations = new GenerationsResource(core);
+    this.authenticationChecks = new AuthenticationChecksResource(core);
+    this.hostedOrigins = new HostedOriginsResource(core);
     this.drafts = new DraftsResource(core);
     this.releases = new ReleasesResource(core);
     this.files = new FilesResource(core);
     this.packages = new PackagesResource(core);
     this.organization = new OrganizationResource(core);
+    this.repositories = new RepositoriesResource(core);
     this.apiKeys = new ApiKeysResource(core);
+  }
+
+  /**
+   * A new client with this client's options and these overrides, such as a
+   * longer timeout for a batch job: `client.withOptions({ timeoutMs: 120_000 })`.
+   * The original keeps its own settings.
+   */
+  withOptions(options: Partial<ClientOptions>): TypeshipClient {
+    const make = () => new TypeshipClient({ ...this._options, ...options });
+    const build = () => this._readsEnvironment ? make() : withoutEnvironmentCredentials(make);
+    return this._wireNames ? withWireNames(build) : build();
+  }
+
+  /**
+   * A call this SDK has no method for, such as an endpoint added after it
+   * was generated, with the same credentials, retries, hooks and errors:
+   * `await client.request({ method: "GET", path: "/v1/things" })`. It
+   * resolves to the parsed body (`.withResponse()` adds the status and
+   * headers) and throws the API's error as a method does. The path is
+   * relative to the base URL; credential headers are refused unless
+   * `auth: { none: true }`.
+   */
+  request<T = unknown>(input: RawRequest, options?: RequestOptions): ApiPromise<T> {
+    return this._core.raw<T>(input, RAW_POLICY, options);
   }
 
   /**
@@ -196,7 +269,8 @@ export class TypeshipClient {
   withCredentials(credentials: Pick<ClientOptions, "bearerToken" | "credentials">): TypeshipClient {
     const options: Record<string, unknown> = { ...this._options };
     for (const key of ["bearerToken","credentials"]) delete options[key];
-    return new TypeshipClient({ ...options, ...credentials } as ClientOptions);
+    const build = () => withoutEnvironmentCredentials(() => new TypeshipClient({ ...options, ...credentials } as ClientOptions));
+    return this._wireNames ? withWireNames(build) : build();
   }
 }
 
@@ -204,9 +278,11 @@ export * from "./types.js";
 export * from "./errors.js";
 export {
   formatDebugEvent,
+  type ApiPromise,
   type AuthValue,
   type CredentialContext,
   type DebugEvent,
+  type RawRequest,
   type RequestContext,
   type RequestOptions,
   type ResponseMeta,
@@ -216,12 +292,19 @@ export { Page, PagePromise } from "./core/pagination.js";
 export * from "./resources/projects.js";
 export * from "./resources/specs.js";
 export * from "./resources/spec-revisions.js";
+export * from "./resources/spec-revisions-files.js";
 export * from "./resources/targets.js";
 export * from "./resources/deliveries.js";
 export * from "./resources/generations.js";
+export * from "./resources/generations-files.js";
+export * from "./resources/authentication-checks.js";
+export * from "./resources/hosted-origins.js";
 export * from "./resources/drafts.js";
+export * from "./resources/drafts-files.js";
 export * from "./resources/releases.js";
 export * from "./resources/files.js";
 export * from "./resources/packages.js";
+export * from "./resources/packages-files.js";
 export * from "./resources/organization.js";
+export * from "./resources/repositories.js";
 export * from "./resources/api-keys.js";

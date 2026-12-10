@@ -3,16 +3,32 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { TypeshipClient } from "../dist/index.js";
-import { startMock } from "./helper.mjs";
+import { queryValues, startMock } from "./helper.mjs";
+
+test("specs.list GET /specs", async () => {
+  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"list\",\"data\":[{\"id\":\"spec_2p8m4q7k1v9d6h3c\",\"object\":\"spec\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"source\":{\"type\":\"url\",\"url\":{\"href\":\"https://example.com\",\"headers_configured\":true}},\"format\":\"openapi\",\"patches\":[{\"op\":\"remove\",\"path\":\"/components/schemas/Legacy\"}],\"graphql\":{\"endpoint\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"auth\":\"bearer\",\"api_key_header\":\"example\",\"title\":\"Hello, world\",\"scalars\":{},\"error_types\":[\"example\"],\"page_size\":100},\"revision_latest_id\":\"srev_6m1q8v4k2p9d7h3c\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\"}],\"has_more\":true,\"next_cursor\":\"example\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
+  try {
+    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
+    const result = await client.specs.list(undefined);
+    const request = mock.requests[0];
+    assert.equal(request.method, "GET");
+    assert.equal(request.path.split("?")[0], "/specs");
+    assert.deepEqual(queryValues(request), {});
+    assert.equal(request.headers["authorization"], "Bearer test-token");
+  } finally {
+    mock.close();
+  }
+});
 
 test("specs.get GET /specs/{spec_id}", async () => {
-  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"spec_2p8m4q7k1v9d6h3c\",\"object\":\"spec\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"source\":{\"type\":\"url\",\"url\":{\"url\":\"https://example.com\",\"headers_configured\":true}},\"format\":\"openapi\",\"patches\":[{\"op\":\"remove\",\"path\":\"/components/schemas/Legacy\"}],\"graphql\":{\"endpoint\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"auth\":\"bearer\",\"api_key_header\":\"example\",\"title\":\"Hello, world\",\"scalars\":{},\"error_types\":[\"example\"],\"page_size\":100},\"diagnostic_policy\":{\"fail_on\":\"never\",\"only_new\":true,\"suppressions\":[]},\"revision_latest_id\":\"srev_6m1q8v4k2p9d7h3c\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
+  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"spec_2p8m4q7k1v9d6h3c\",\"object\":\"spec\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"source\":{\"type\":\"url\",\"url\":{\"href\":\"https://example.com\",\"headers_configured\":true}},\"format\":\"openapi\",\"patches\":[{\"op\":\"remove\",\"path\":\"/components/schemas/Legacy\"}],\"graphql\":{\"endpoint\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"auth\":\"bearer\",\"api_key_header\":\"example\",\"title\":\"Hello, world\",\"scalars\":{},\"error_types\":[\"example\"],\"page_size\":100},\"revision_latest_id\":\"srev_6m1q8v4k2p9d7h3c\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\",\"authentication\":{\"available\":true,\"message\":\"Hello, world!\",\"base_url\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"schemes\":{},\"oauth_defaults\":{\"authorization_url\":\"https://example.com\",\"token_url\":\"https://example.com\"},\"identity_operation\":\"example\",\"identity_operations\":[{\"operation\":\"example\",\"auth\":\"none\"}],\"requirements\":[{\"auth\":\"none\",\"schemes\":[{}],\"operation_count\":1,\"examples\":[\"example\"]}],\"excluded_operation_count\":1,\"warnings\":[\"example\"]}}" });
   try {
-    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"apiKey":"test-token"} });
-    const result = await client.specs.get("test-spec_id");
+    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
+    const result = await client.specs.get("test-spec_id", {"include":["authentication"]});
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/specs/test-spec_id");
+    assert.deepEqual(queryValues(request), {"include":["authentication"]});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -20,13 +36,15 @@ test("specs.get GET /specs/{spec_id}", async () => {
 });
 
 test("specs.update PATCH /specs/{spec_id}", async () => {
-  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"spec_2p8m4q7k1v9d6h3c\",\"object\":\"spec\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"source\":{\"type\":\"url\",\"url\":{\"url\":\"https://example.com\",\"headers_configured\":true}},\"format\":\"openapi\",\"patches\":[{\"op\":\"remove\",\"path\":\"/components/schemas/Legacy\"}],\"graphql\":{\"endpoint\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"auth\":\"bearer\",\"api_key_header\":\"example\",\"title\":\"Hello, world\",\"scalars\":{},\"error_types\":[\"example\"],\"page_size\":100},\"diagnostic_policy\":{\"fail_on\":\"never\",\"only_new\":true,\"suppressions\":[]},\"revision_latest_id\":\"srev_6m1q8v4k2p9d7h3c\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
+  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"spec_2p8m4q7k1v9d6h3c\",\"object\":\"spec\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"source\":{\"type\":\"url\",\"url\":{\"href\":\"https://example.com\",\"headers_configured\":true}},\"format\":\"openapi\",\"patches\":[{\"op\":\"remove\",\"path\":\"/components/schemas/Legacy\"}],\"graphql\":{\"endpoint\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"auth\":\"bearer\",\"api_key_header\":\"example\",\"title\":\"Hello, world\",\"scalars\":{},\"error_types\":[\"example\"],\"page_size\":100},\"revision_latest_id\":\"srev_6m1q8v4k2p9d7h3c\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\",\"generation_ids\":[\"gen_7h2p5d9c3m8w1k6q\"]}" });
   try {
-    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"apiKey":"test-token"} });
-    const result = await client.specs.update("test-spec_id", {"source":{"type":"url","url":{"url":"https://example.com","headers":{}}},"patches":[{"op":"remove","path":"/components/schemas/Legacy"}],"graphql":{"endpoint":"https://example.com","environments":[{"name":"example","url":"https://example.com"}],"auth":"bearer","api_key_header":"example","title":"Hello, world","scalars":{},"error_types":["example"],"page_size":100},"diagnostic_policy":{"fail_on":"never","only_new":true,"suppressions":[]}}, undefined);
+    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
+    const result = await client.specs.update("test-spec_id", {"source":{"type":"url","url":{"href":"https://example.com","headers":{}}},"patches":[{"op":"remove","path":"/components/schemas/Legacy"}],"graphql":{"endpoint":"https://example.com","environments":[{"name":"example","url":"https://example.com"}],"auth":"bearer","apiKeyHeader":"example","title":"Hello, world","scalars":{},"errorTypes":["example"],"pageSize":100}}, undefined);
     const request = mock.requests[0];
     assert.equal(request.method, "PATCH");
     assert.equal(request.path.split("?")[0], "/specs/test-spec_id");
+    assert.deepEqual(JSON.parse(request.body), {"source":{"type":"url","url":{"href":"https://example.com","headers":{}}},"patches":[{"op":"remove","path":"/components/schemas/Legacy"}],"graphql":{"endpoint":"https://example.com","environments":[{"name":"example","url":"https://example.com"}],"auth":"bearer","api_key_header":"example","title":"Hello, world","scalars":{},"error_types":["example"],"page_size":100}});
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();
@@ -34,13 +52,14 @@ test("specs.update PATCH /specs/{spec_id}", async () => {
 });
 
 test("specs.refresh POST /specs/{spec_id}/refresh", async () => {
-  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"spec_2p8m4q7k1v9d6h3c\",\"object\":\"spec\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"source\":{\"type\":\"url\",\"url\":{\"url\":\"https://example.com\",\"headers_configured\":true}},\"format\":\"openapi\",\"patches\":[{\"op\":\"remove\",\"path\":\"/components/schemas/Legacy\"}],\"graphql\":{\"endpoint\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"auth\":\"bearer\",\"api_key_header\":\"example\",\"title\":\"Hello, world\",\"scalars\":{},\"error_types\":[\"example\"],\"page_size\":100},\"diagnostic_policy\":{\"fail_on\":\"never\",\"only_new\":true,\"suppressions\":[]},\"revision_latest_id\":\"srev_6m1q8v4k2p9d7h3c\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
+  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"spec_2p8m4q7k1v9d6h3c\",\"object\":\"spec\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"source\":{\"type\":\"url\",\"url\":{\"href\":\"https://example.com\",\"headers_configured\":true}},\"format\":\"openapi\",\"patches\":[{\"op\":\"remove\",\"path\":\"/components/schemas/Legacy\"}],\"graphql\":{\"endpoint\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"auth\":\"bearer\",\"api_key_header\":\"example\",\"title\":\"Hello, world\",\"scalars\":{},\"error_types\":[\"example\"],\"page_size\":100},\"revision_latest_id\":\"srev_6m1q8v4k2p9d7h3c\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\",\"generation_ids\":[\"gen_7h2p5d9c3m8w1k6q\"]}" });
   try {
-    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"apiKey":"test-token"} });
+    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
     const result = await client.specs.refresh("test-spec_id", undefined);
     const request = mock.requests[0];
     assert.equal(request.method, "POST");
     assert.equal(request.path.split("?")[0], "/specs/test-spec_id/refresh");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();

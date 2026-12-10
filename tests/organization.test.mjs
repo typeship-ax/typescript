@@ -3,16 +3,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { TypeshipClient } from "../dist/index.js";
-import { startMock } from "./helper.mjs";
+import { queryValues, startMock } from "./helper.mjs";
 
 test("organization.get GET /organization", async () => {
-  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"id_123\",\"object\":\"organization\",\"name\":\"example\",\"plan\":\"free\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
+  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"org_7k2m9q4v1p8d3h6c\",\"object\":\"organization\",\"name\":\"example\",\"plan\":\"free\",\"limits\":{\"max_projects\":1,\"max_active_targets_per_type\":1,\"max_operations\":1},\"github\":{\"status\":\"active\",\"install_url\":\"https://example.com\"},\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
-    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"apiKey":"test-token"} });
+    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
     const result = await client.organization.get();
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/organization");
+    assert.deepEqual(queryValues(request), {});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();

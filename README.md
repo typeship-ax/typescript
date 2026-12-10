@@ -2,22 +2,24 @@
 
 TypeScript SDK for the Typeship API. [API reference](./api.md)
 
-Resolve an OpenAPI or GraphQL Spec, diagnose it, and keep every selected CLI, MCP, and SDK Target current.
+Resolve an OpenAPI or GraphQL Spec and keep every selected CLI, MCP, and SDK Target current.
 
 ## Installation
 
 ```sh
-npm install @typeship-ax/sdk@0.27.0
+npm install @typeship-ax/sdk
 ```
 
-Requires Node.js 20+ or a modern browser or edge runtime with `fetch`, `AbortController`, and Web Streams. The package is ESM.
+Requires Node.js 22+ or a modern browser or edge runtime with `fetch`, `AbortController`, and Web Streams. The package is ESM.
 
 ## Quickstart
 
 ```ts
 import { TypeshipClient } from "@typeship-ax/sdk";
 
-const client = new TypeshipClient({ bearerToken: process.env.TYPESHIP_TOKEN! });
+const client = new TypeshipClient({
+  bearerToken: process.env["TYPESHIP_API_KEY"], // the default; can be omitted
+});
 
 const result = await client.organization.get();
 console.log(result);
@@ -28,6 +30,10 @@ console.log(result);
 - **Bearer token**: `bearerToken` (a string, or a callback for tokens that expire), sent as `Authorization: Bearer <token>`.
 
 `defaultHeaders` adds headers to every request (API version headers, tenant ids); `onRequest` can rewrite any request before it is sent.
+
+## Field names and dates
+
+Fields are camelCase: a snake_case name the API sends, such as `created_at`, is `createdAt` in arguments and results, and the client converts both ways. Other names, map keys, and fields the spec does not declare pass through as the API spells them, so an extra request field or a new response field still works. `date-time` values are `Date` objects, sent back as ISO 8601 in UTC with millisecond precision; calendar dates stay strings. `response.rawBody` from `.withResponse()`, and `page.body` on a page, are the parsed JSON as the API sent it, with wire names and date strings.
 
 ## Error handling
 
@@ -53,7 +59,7 @@ try {
 
 ```
 
-Every error exposes `code`, `status`, `requestId`, `body`, and an actionable `message`. Every failure throws; no method returns an error as a value.
+Every error exposes `code`, `status`, `requestId`, `body`, and an actionable `message`.
 
 ## Pagination
 
@@ -72,7 +78,12 @@ await page.getNextPage();
 
 ## Response metadata
 
-Paginated pages expose `page.response` with status, headers, request id, and raw body. For other successful calls, use `onResponse` to observe HTTP metadata. HTTP and response-parse errors expose response metadata on `error.response`.
+Call `.withResponse()` on any non-paginated call for the payload together with the response's status, headers, request id, and raw body. Paginated pages expose the same metadata as `page.response`. HTTP and response-parse errors expose it on `error.response`.
+
+```ts
+const { data, response } = await client.organization.get().withResponse();
+console.log(response.status, response.requestId, data);
+```
 
 ## Configuration
 
@@ -87,10 +98,16 @@ new TypeshipClient({
 
 Per-call overrides ride on the last argument: `{ timeoutMs, maxRetries, headers, signal }`.
 
+For a parameter or field this SDK does not list yet, pass `extraQuery` or `extraBody` in the same argument. `client.withOptions({ timeoutMs: 120_000 })` returns a client with different defaults. `client.request({ method, path, query, body })` calls an endpoint the SDK has no method for, with the same credentials, retries, and errors.
+
 `validate: true` checks request and response bodies against the spec's schemas at runtime, with no added dependencies.
 
 Timeouts apply to each attempt. By default, the client makes up to two retries for `408`, `429`, `500`, `502`, `503`, and `504`; non-idempotent calls retry only on `429`, when the operation declares an idempotency key, or when explicitly enabled. `Retry-After` takes precedence over exponential backoff.
 
 Use `onRequest`, `onResponse`, and `onError` for instrumentation. `debug` receives one structured event per attempt and never includes headers or bodies.
+
+## Versioning
+
+Releases follow [semantic versioning](https://semver.org/). Until 1.0.0, a minor release can change the public API, so depend on a single minor version.
 
 Generated from the OpenAPI spec by [Typeship](https://typeship.dev).
