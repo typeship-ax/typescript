@@ -222,11 +222,7 @@ export interface Package {
   /** Generation finished; a Package is created only when it succeeds. */
   status: "completed" | (string & {});
   identity: PackageIdentity;
-  /**
-   * What Typeship read from the Spec it generated this package from. Null for a Package stored
-   * without it.
-   */
-  spec: PackageSpec | null;
+  spec: PackageSpec;
   /** Files in the package. */
   fileCount: number;
   archive: PackageArchive;

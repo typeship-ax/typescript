@@ -71,7 +71,7 @@ export const CODECS: CodecTable = {
       type: "type",
       status: "status",
       identity: ["identity", "PackageIdentity"],
-      spec: ["spec", { one: ["PackageSpec", {}] }],
+      spec: ["spec", "PackageSpec"],
       file_count: "fileCount",
       archive: ["archive", "PackageArchive"],
       warnings: "warnings",
