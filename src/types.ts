@@ -1072,7 +1072,10 @@ export interface UpdateProjectRequest {
  * identity is not part of the API.
  */
 export interface Organization {
-  /** Opaque, output-only organization identifier. Copy it unchanged; its format is not a contract. */
+  /**
+   * Unique identifier for the organization. Typeship issues it; it is never an authentication
+   * provider's organization ID.
+   */
   id: string;
   object: "organization" | (string & {});
   /** The organization's display name. */
