@@ -25,7 +25,7 @@ import type {
   DeletedProject,
   ErrorModel,
   GenerateProjectRequest,
-  GenerationBatch,
+  GenerationList,
   Project,
   ProjectId,
   ProjectList,
@@ -280,8 +280,8 @@ export class ProjectsResource {
     body?: GenerateProjectRequest,
     params?: ProjectsGenerateParams,
     options?: RequestOptions,
-  ): ApiPromise<GenerationBatch> {
-    return this._core.requestData<GenerationBatch, ProjectsGenerateError>({
+  ): ApiPromise<GenerationList> {
+    return this._core.requestData<GenerationList, ProjectsGenerateError>({
       method: "POST",
       path: `/projects/${encodeURIComponent(String(projectId))}/generate`,
       security: [{"bearerAuth":[]}],
@@ -294,7 +294,7 @@ export class ProjectsResource {
       schemaKey: "projects.generate",
       codec: {
         body: "GenerateProjectRequest",
-        response: "GenerationBatch",
+        response: "GenerationList",
         errors: {
           "400": "ErrorModel",
           "401": "ErrorModel",

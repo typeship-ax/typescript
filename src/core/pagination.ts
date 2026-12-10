@@ -52,7 +52,7 @@ export interface PageConfig {
 /** A list response the pagination rules cannot read. */
 export class PaginationError extends SdkError {
   constructor(message: string, response?: ResponseMeta) {
-    super(message, "pagination_error", response?.status ?? null, response?.rawBody, response?.requestId);
+    super(message, "pagination_failed", response?.status ?? null, response?.rawBody, response?.requestId);
   }
 }
 

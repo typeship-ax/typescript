@@ -20,6 +20,22 @@ test("apiKeys.list GET /api-keys", async () => {
   }
 });
 
+test("apiKeys.create POST /api-keys", async () => {
+  const mock = await startMock({ status: 201, contentType: "application/json", body: "{\"id\":\"id_123\",\"object\":\"api_key\",\"name\":\"example\",\"last4\":\"example\",\"status\":\"active\",\"last_used_at\":\"2026-01-15T12:00:00Z\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\",\"secret\":\"example\"}" });
+  try {
+    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
+    const result = await client.apiKeys.create({"name":"example"});
+    const request = mock.requests[0];
+    assert.equal(request.method, "POST");
+    assert.equal(request.path.split("?")[0], "/api-keys");
+    assert.deepEqual(JSON.parse(request.body), {"name":"example"});
+    assert.deepEqual(queryValues(request), {});
+    assert.equal(request.headers["authorization"], "Bearer test-token");
+  } finally {
+    mock.close();
+  }
+});
+
 test("apiKeys.get GET /api-keys/{api_key_id}", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"id_123\",\"object\":\"api_key\",\"name\":\"example\",\"last4\":\"example\",\"status\":\"active\",\"last_used_at\":\"2026-01-15T12:00:00Z\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {

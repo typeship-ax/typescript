@@ -26,11 +26,14 @@ import { SpecRevisionsResource } from "./resources/spec-revisions.js";
 import { TargetsResource } from "./resources/targets.js";
 import { DeliveriesResource } from "./resources/deliveries.js";
 import { GenerationsResource } from "./resources/generations.js";
+import { AuthenticationChecksResource } from "./resources/authentication-checks.js";
+import { HostedOriginsResource } from "./resources/hosted-origins.js";
 import { DraftsResource } from "./resources/drafts.js";
 import { ReleasesResource } from "./resources/releases.js";
 import { FilesResource } from "./resources/files.js";
 import { PackagesResource } from "./resources/packages.js";
 import { OrganizationResource } from "./resources/organization.js";
+import { RepositoriesResource } from "./resources/repositories.js";
 import { ApiKeysResource } from "./resources/api-keys.js";
 
 /** This package's version, also sent as the `User-Agent`. */
@@ -125,7 +128,7 @@ const RAW_POLICY: RawPolicy = {"security":[{"bearerAuth":[]}],"schemes":["bearer
  * consent. OAuth grants cannot switch organizations after consent. A browser
  * session is not a credential for this API. The exceptions are Packages:
  * createPackage works anonymously with the free plan's limits, and the
- * access token it returns reads that one Package.
+ * token it returns reads that one Package.
  *
  * Examples use Parcel, a fictional delivery service. Replace its domains,
  * repository names, and resource identifiers with your own. The hosted
@@ -138,11 +141,14 @@ export class TypeshipClient {
   readonly targets: TargetsResource;
   readonly deliveries: DeliveriesResource;
   readonly generations: GenerationsResource;
+  readonly authenticationChecks: AuthenticationChecksResource;
+  readonly hostedOrigins: HostedOriginsResource;
   readonly drafts: DraftsResource;
   readonly releases: ReleasesResource;
   readonly files: FilesResource;
   readonly packages: PackagesResource;
   readonly organization: OrganizationResource;
+  readonly repositories: RepositoriesResource;
   readonly apiKeys: ApiKeysResource;
   private readonly _options: ClientOptions;
   private readonly _core: HttpCore;
@@ -220,11 +226,14 @@ export class TypeshipClient {
     this.targets = new TargetsResource(core);
     this.deliveries = new DeliveriesResource(core);
     this.generations = new GenerationsResource(core);
+    this.authenticationChecks = new AuthenticationChecksResource(core);
+    this.hostedOrigins = new HostedOriginsResource(core);
     this.drafts = new DraftsResource(core);
     this.releases = new ReleasesResource(core);
     this.files = new FilesResource(core);
     this.packages = new PackagesResource(core);
     this.organization = new OrganizationResource(core);
+    this.repositories = new RepositoriesResource(core);
     this.apiKeys = new ApiKeysResource(core);
   }
 
@@ -288,6 +297,8 @@ export * from "./resources/targets.js";
 export * from "./resources/deliveries.js";
 export * from "./resources/generations.js";
 export * from "./resources/generations-files.js";
+export * from "./resources/authentication-checks.js";
+export * from "./resources/hosted-origins.js";
 export * from "./resources/drafts.js";
 export * from "./resources/drafts-files.js";
 export * from "./resources/releases.js";
@@ -295,4 +306,5 @@ export * from "./resources/files.js";
 export * from "./resources/packages.js";
 export * from "./resources/packages-files.js";
 export * from "./resources/organization.js";
+export * from "./resources/repositories.js";
 export * from "./resources/api-keys.js";

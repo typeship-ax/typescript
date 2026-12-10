@@ -16,15 +16,22 @@ import {
   ServerError,
   UnauthorizedError,
 } from "../errors.js";
-import type { ApiKey, ApiKeyList, ApiKeyResponse, ErrorModel } from "../types.js";
+import type {
+  ApiKey,
+  ApiKeyCreateRequest,
+  ApiKeyCreateResponse,
+  ApiKeyList,
+  ApiKeyResponse,
+  ErrorModel,
+} from "../types.js";
 
 export class ApiKeysResource {
   constructor(private readonly _core: HttpCore) {}
   /**
    * List API keys
    *
-   * Lists key metadata and the last four characters of each key. Full keys are not returned. Create
-   * keys in the Console.
+   * Lists key metadata and the last four characters of each key. Full keys are not returned;
+   * `createApiKey` returns a key's secret once.
    *
    * Auto-paginates: `for await (const item of …)` walks every page.
    * `GET /api-keys`
@@ -63,6 +70,43 @@ export class ApiKeysResource {
   }
 
   /**
+   * Create an API key
+   *
+   * Creates an organization API key and returns its secret once, in `secret`. Typeship keeps only
+   * the last four characters, so store the secret before you discard the response.
+   *
+   * Only a signed-in organization admin can create keys, through the Console or an OAuth grant that
+   * belongs to an admin and holds every Typeship scope. A member gets `403 role_insufficient`, even
+   * with every scope. A key has every capability and keeps working after a grant is revoked, so a
+   * narrower grant gets `403 insufficient_scope`. An organization API key cannot create another
+   * key, so a leaked key cannot mint more; it gets `403 credential_unsupported`.
+   *
+   * It takes no `Idempotency-Key`, because a replay would have to keep the secret. Repeating it
+   * creates another key; revoke a key you don't need with `revokeApiKey`.
+   * `POST /api-keys`
+   */
+  create(body: ApiKeyCreateRequest, options?: RequestOptions): ApiPromise<ApiKeyCreateResponse> {
+    return this._core.requestData<ApiKeyCreateResponse, ApiKeysCreateError>({
+      method: "POST",
+      path: "/api-keys",
+      security: [{"bearerAuth":[]}],
+      body,
+      schemaKey: "apiKeys.create",
+      codec: {
+        response: "ApiKeyCreateResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
+      options,
+    });
+  }
+
+  /**
    * Get an API key
    *
    * Returns the key summary and its ETag for conditional revocation.
@@ -96,8 +140,9 @@ export class ApiKeysResource {
    * Revokes a key immediately. The key stays listed with `status: revoked`. Repeating the request
    * returns the same result.
    *
-   * With OAuth, members can revoke their own keys; organization admins can revoke any key.
-   * Organization API keys can revoke any key in their organization.
+   * Only organization admins can revoke keys through the Console or OAuth; members get `403
+   * role_insufficient`, including for keys they created. Organization API keys, which only admins
+   * can create, can revoke any key in their organization.
    * See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag
    * and If-Match.
    * `POST /api-keys/{api_key_id}/revoke`
@@ -155,6 +200,18 @@ export interface ApiKeysListParams {
 
 /** Typed errors `list` can throw. */
 export type ApiKeysListError =
+  | BadRequestError<ErrorModel>
+  | UnauthorizedError<ErrorModel>
+  | ForbiddenError<ErrorModel>
+  | RateLimitError<ErrorModel>
+  | ServerError<ErrorModel>
+  | UnexpectedApiError
+  | ResponseParseError
+  | TransportError
+  | ValidationError;
+
+/** Typed errors `create` can throw. */
+export type ApiKeysCreateError =
   | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
   | ForbiddenError<ErrorModel>

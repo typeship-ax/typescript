@@ -38,7 +38,7 @@ export class PackagesResource {
    * Generates one package from a Spec without creating a Project and keeps it for 24 hours. Works
    * without an API key.
    *
-   * The response includes `access_token`, which reads this Package and nothing else: send it in the
+   * The response includes `token`, which reads this Package and nothing else: send it in the
    * `Package-Token` header to getPackage, listPackageFiles, downloadPackage, and getFile. An API
    * key from the same organization works as well. Nothing is readable after `expires_at`.
    *
@@ -95,8 +95,8 @@ export class PackagesResource {
   /**
    * Get a Package
    *
-   * Returns one Package until it expires. Send the Package's access token in `Package-Token`, or an
-   * API key from the organization that created it.
+   * Returns one Package until it expires. Send the Package's token in `Package-Token`, or an API
+   * key from the organization that created it.
    * `GET /packages/{package_id}`
    */
   get(
@@ -192,9 +192,8 @@ export type PackagesCreateError =
 
 export interface PackagesGetParams {
   /**
-   * The access_token createPackage returned. Reads that one Package and its files without an API
-   * key until the Package expires. Not needed with an API key from the organization that created
-   * it.
+   * The token createPackage returned. Reads that one Package and its files without an API key until
+   * the Package expires. Not needed with an API key from the organization that created it.
    */
   packageToken?: string;
 }
@@ -214,9 +213,8 @@ export type PackagesGetError =
 
 export interface PackagesDownloadParams {
   /**
-   * The access_token createPackage returned. Reads that one Package and its files without an API
-   * key until the Package expires. Not needed with an API key from the organization that created
-   * it.
+   * The token createPackage returned. Reads that one Package and its files without an API key until
+   * the Package expires. Not needed with an API key from the organization that created it.
    */
   packageToken?: string;
 }

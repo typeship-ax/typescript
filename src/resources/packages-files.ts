@@ -86,9 +86,8 @@ export interface PackagesFilesListParams {
    */
   cursor?: string;
   /**
-   * The access_token createPackage returned. Reads that one Package and its files without an API
-   * key until the Package expires. Not needed with an API key from the organization that created
-   * it.
+   * The token createPackage returned. Reads that one Package and its files without an API key until
+   * the Package expires. Not needed with an API key from the organization that created it.
    */
   packageToken?: string;
 }

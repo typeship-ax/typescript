@@ -25,7 +25,7 @@ export class FilesResource {
    * bytes, base64. When next_cursor is not null, repeat the request with cursor and concatenate the
    * chunks in order. A file ID always returns the same bytes.
    *
-   * A Package's files can also be read with its access token in `Package-Token`, until the Package
+   * A Package's files can also be read with its token in `Package-Token`, until the Package
    * expires.
    * `GET /files/{file_id}`
    */
@@ -62,9 +62,8 @@ export interface FilesGetParams {
   /** next_cursor from the preceding chunk of this file. */
   cursor?: string;
   /**
-   * The access_token createPackage returned. Reads that one Package and its files without an API
-   * key until the Package expires. Not needed with an API key from the organization that created
-   * it.
+   * The token createPackage returned. Reads that one Package and its files without an API key until
+   * the Package expires. Not needed with an API key from the organization that created it.
    */
   packageToken?: string;
 }

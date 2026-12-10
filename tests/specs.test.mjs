@@ -21,14 +21,14 @@ test("specs.list GET /specs", async () => {
 });
 
 test("specs.get GET /specs/{spec_id}", async () => {
-  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"spec_2p8m4q7k1v9d6h3c\",\"object\":\"spec\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"source\":{\"type\":\"url\",\"url\":{\"href\":\"https://example.com\",\"headers_configured\":true}},\"format\":\"openapi\",\"patches\":[{\"op\":\"remove\",\"path\":\"/components/schemas/Legacy\"}],\"graphql\":{\"endpoint\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"auth\":\"bearer\",\"api_key_header\":\"example\",\"title\":\"Hello, world\",\"scalars\":{},\"error_types\":[\"example\"],\"page_size\":100},\"revision_latest_id\":\"srev_6m1q8v4k2p9d7h3c\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
+  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"spec_2p8m4q7k1v9d6h3c\",\"object\":\"spec\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"source\":{\"type\":\"url\",\"url\":{\"href\":\"https://example.com\",\"headers_configured\":true}},\"format\":\"openapi\",\"patches\":[{\"op\":\"remove\",\"path\":\"/components/schemas/Legacy\"}],\"graphql\":{\"endpoint\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"auth\":\"bearer\",\"api_key_header\":\"example\",\"title\":\"Hello, world\",\"scalars\":{},\"error_types\":[\"example\"],\"page_size\":100},\"revision_latest_id\":\"srev_6m1q8v4k2p9d7h3c\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\",\"authentication\":{\"available\":true,\"message\":\"Hello, world!\",\"base_url\":\"https://example.com\",\"environments\":[{\"name\":\"example\",\"url\":\"https://example.com\"}],\"schemes\":{},\"oauth_defaults\":{\"authorization_url\":\"https://example.com\",\"token_url\":\"https://example.com\"},\"identity_operation\":\"example\",\"identity_operations\":[{\"operation\":\"example\",\"auth\":\"none\"}],\"requirements\":[{\"auth\":\"none\",\"schemes\":[{}],\"operation_count\":1,\"examples\":[\"example\"]}],\"excluded_operation_count\":1,\"warnings\":[\"example\"]}}" });
   try {
     const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
-    const result = await client.specs.get("test-spec_id");
+    const result = await client.specs.get("test-spec_id", {"include":["authentication"]});
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/specs/test-spec_id");
-    assert.deepEqual(queryValues(request), {});
+    assert.deepEqual(queryValues(request), {"include":["authentication"]});
     assert.equal(request.headers["authorization"], "Bearer test-token");
   } finally {
     mock.close();

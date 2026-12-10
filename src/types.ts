@@ -40,6 +40,10 @@ export type TargetId = string;
 
 export type DeliveryId = string;
 
+export type HostedOriginId = string;
+
+export type AuthenticationCheckId = string;
+
 /** Unique identifier for a Draft. */
 export type DraftId = string;
 
@@ -220,7 +224,7 @@ export interface Package {
   /** Generation finished; a Package is created only when it succeeds. */
   status: "completed" | (string & {});
   identity: PackageIdentity;
-  spec: PackageSpec;
+  spec: SpecSummary;
   /** Files in the package. */
   fileCount: number;
   archive: PackageArchive;
@@ -245,8 +249,8 @@ export interface Package {
   updatedAt: Date;
 }
 
-/** What Typeship read from a Package's Spec. */
-export interface PackageSpec {
+/** What Typeship read from the Spec a Package or Generation was generated from. */
+export interface SpecSummary {
   /** The Spec's title, or the configured GraphQL title. */
   title: string;
   /** The Spec's format. */
@@ -270,7 +274,7 @@ export type PackageCreateResponse = Package & ResponseMetadata & {
    * Reads this Package, and only this Package, until expires_at. Send it in the Package-Token
    * header. Returned only by createPackage and its replays; keep it private.
    */
-  accessToken: string;
+  token: string;
 };
 
 export interface UrlSpecSourceSettings {
@@ -297,11 +301,43 @@ export type RepositoryProvider = (typeof RepositoryProvider)[keyof typeof Reposi
 /** Provider-native repository identity, opaque outside its adapter. */
 export type RepositoryIdentifier = string;
 
+/**
+ * getSpec adds status, issues, and last_event, which it checks with the repository provider on each
+ * request. listSpecs omits them.
+ */
 export interface RepositorySpecSourceSettings {
   provider: RepositoryProvider | (string & {});
   identifier: RepositoryIdentifier;
   /** Repository-relative Spec entrypoint. */
   path: string;
+  /**
+   * active: Typeship can read the Spec and receive the repository's events. action_required:
+   * inspect issues for the correction.
+   */
+  status?: ("active" | "action_required") | (string & {});
+  issues?: RepositorySpecSourceIssue[];
+  /**
+   * Last repository event Typeship received for this repository, if any. A failed event adds an
+   * issue.
+   */
+  lastEvent?: RepositoryDeliveryEvent | null;
+}
+
+export interface RepositorySpecSourceIssue {
+  /**
+   * app_not_installed: install or grant the Typeship GitHub App access to the repository.
+   * repository_unreachable: Typeship could not reach the repository; retry. spec_unreadable: no
+   * readable Spec at path on the default branch. approval_label_missing: create the
+   * typeship:breaking-approved label to approve API breaks. event_failed: the last repository event
+   * failed.
+   */
+  code: ("app_not_installed"
+    | "repository_unreachable"
+    | "spec_unreadable"
+    | "approval_label_missing"
+    | "event_failed") | (string & {});
+  /** Specific customer action or repository setting to inspect. */
+  message: string;
 }
 
 export interface RepositorySpecSource {
@@ -619,7 +655,243 @@ export interface Target {
   updatedAt: Date;
 }
 
-export type TargetResponse = Target & ResponseMetadata;
+export type TargetResponse = Target & ResponseMetadata & {
+  authentication?: TargetAuthentication;
+};
+
+export const AuthenticationCheckType = {
+  CREDENTIALS: "credentials",
+  BROWSER: "browser",
+} as const;
+export type AuthenticationCheckType = (typeof AuthenticationCheckType)[keyof typeof AuthenticationCheckType];
+
+export const AuthenticationCheckStatus = {
+  RUNNING: "running",
+  PASSED: "passed",
+  FAILED: "failed",
+} as const;
+export type AuthenticationCheckStatus = (typeof AuthenticationCheckStatus)[keyof typeof AuthenticationCheckStatus];
+
+/**
+ * One check that a Target's generated product reaches its API with the identity you expect.
+ * Typeship reads the Target's identity operation anonymously, which must be denied, then with
+ * credentials, and compares the identity fields you name. credentials checks run with credentials
+ * you send once, which Typeship never stores. browser checks run in the generated CLI on your
+ * computer, which signs in through the API's OAuth issuer and reports the result. Typeship keeps
+ * each Target's latest check of each type for each environment until a newer one replaces it.
+ */
+export interface AuthenticationCheck {
+  id: AuthenticationCheckId;
+  object: "authentication_check" | (string & {});
+  projectId: ProjectId;
+  targetId: TargetId;
+  /** The declared API environment checked; null is the default API. */
+  environment: string | null;
+  type: AuthenticationCheckType | (string & {});
+  /**
+   * running: a browser check waits for the generated CLI; get the check again until it ends.
+   * passed: the API denied the anonymous read and confirmed every expected identity with the
+   * credentials. failed: failure says why; fix it and create a new check. A credentials check is
+   * never running.
+   */
+  status: AuthenticationCheckStatus | (string & {});
+  /**
+   * False once the Target's authentication settings or Spec changed since the check; run a new
+   * check to confirm them.
+   */
+  current: boolean;
+  /** The identity operation checked, as resource.method. */
+  operation: string;
+  /**
+   * The API the check called.
+   * Format: uri
+   */
+  baseUrl: string;
+  /** The identity fields compared. Expected values are not stored. */
+  identities: Array<{
+    type: AuthenticationIdentityType | (string & {});
+    pointer: string;
+  }>;
+  failure: {
+    /**
+     * anonymous_access: the identity read succeeded without credentials. anonymous_check_failed: it
+     * was not denied with 401 or 403. credential_rejected: the API refused the credentials.
+     * identity_mismatch: the identity differed or the field is missing. request_failed: the read
+     * failed, timed out, or returned an unsafe response. browser_login_failed: the CLI could not
+     * sign in or reported a failure. expired: the CLI did not finish a browser check within 10
+     * minutes. settings_changed: the Target's authentication settings or Spec changed while a
+     * browser check ran.
+     */
+    reason: ("anonymous_access"
+      | "anonymous_check_failed"
+      | "credential_rejected"
+      | "identity_mismatch"
+      | "request_failed"
+      | "browser_login_failed"
+      | "expired"
+      | "settings_changed") | (string & {});
+    message: string;
+  }
+    | null;
+  /**
+   * When a running browser check stops accepting the CLI's result. Null for credentials checks.
+   * Format: date-time
+   */
+  expiresAt: Date | null;
+  /** Format: date-time */
+  createdAt: Date;
+  /** Format: date-time */
+  updatedAt: Date;
+}
+
+/** Which identity a field names. */
+export const AuthenticationIdentityType = {
+  ACCOUNT: "account",
+  ORGANIZATION: "organization",
+  USER: "user",
+} as const;
+export type AuthenticationIdentityType = (typeof AuthenticationIdentityType)[keyof typeof AuthenticationIdentityType];
+
+export type AuthenticationCheckResponse = AuthenticationCheck & ResponseMetadata;
+
+/** The new check. A browser check also returns, once, the file the generated CLI runs. */
+export type AuthenticationCheckCreateResponse = AuthenticationCheck & ResponseMetadata & {
+  /** Returned only when type is browser, and only by this response. */
+  browser?: {
+    /**
+     * The contents of typeship-login-check.json, which the command reads. Its ticket completes this
+     * check once; keep it private.
+     */
+    loginCheck: string;
+    /** The generated CLI command that runs the check file. */
+    command: string;
+  };
+};
+
+export type AuthenticationCheckList = {
+  object: ListObject;
+  data: AuthenticationCheck[];
+  hasMore: boolean;
+  nextCursor: string | null;
+} & ResponseMetadata;
+
+export interface AuthenticationCheckCreateRequest {
+  targetId: TargetId;
+  /** A declared API environment. Omit for the default API. */
+  environment?: string;
+  /** browser needs an active CLI Target whose API signs in with browser OAuth. */
+  type: AuthenticationCheckType;
+  /** The identity to confirm, each type once. */
+  expectations: Array<{
+    type: AuthenticationIdentityType;
+    /** JSON Pointer into the identity operation's response, such as /account/id. */
+    pointer: string;
+    /** The value the field must equal. */
+    expected: string | number;
+  }>;
+  /**
+   * Required for credentials checks and refused for browser checks. Keyed by the security scheme
+   * names in the Target's authentication; a basic scheme takes username and password. Typeship
+   * never stores them.
+   */
+  credentials?: Record<string, string | {
+    username: string;
+    password: string;
+  }>;
+}
+
+/**
+ * What an authentication check of this Target reads, for its default API. available is false, with
+ * message, until the Target is active and names a zero-argument identity read that requires
+ * authentication on an HTTPS API.
+ */
+export interface TargetAuthentication {
+  available: boolean;
+  message: string | null;
+  environment?: string | null;
+  operation?: string;
+  /** Format: uri */
+  baseUrl?: string;
+  /** Security schemes a credentials check can take, by name. */
+  schemes?: Record<string, {
+    type: ("bearer" | "basic" | "api_key" | "unsupported") | (string & {});
+  }>;
+  /**
+   * Alternative sets of schemes, each with its required scopes. A credentials check supplies one
+   * set.
+   */
+  requirements?: Array<Record<string, string[]>>;
+  /** Whether a browser check is available. */
+  browserLogin?: boolean;
+  /** The generated CLI's command name, for browser checks. */
+  cliCommand?: string | null;
+}
+
+export const HostedOriginType = {
+  API: "api",
+  ISSUER: "issuer",
+} as const;
+export type HostedOriginType = (typeof HostedOriginType)[keyof typeof HostedOriginType];
+
+export const HostedOriginStatus = {
+  ACTIVE: "active",
+  ACTION_REQUIRED: "action_required",
+} as const;
+export type HostedOriginStatus = (typeof HostedOriginStatus)[keyof typeof HostedOriginStatus];
+
+/**
+ * A site the Project's hosted MCP endpoint names. api is the API it forwards caller credentials to;
+ * issuer is an OAuth issuer on another site. The endpoint forwards credentials only once its api
+ * origin is active, and offers OAuth sign-in only once every origin is active. Typeship checks
+ * active origins again daily and returns them to action_required when the proof is gone.
+ */
+export interface HostedOrigin {
+  id: HostedOriginId;
+  object: "hosted_origin" | (string & {});
+  projectId: ProjectId;
+  /**
+   * The origin as scheme and host only.
+   * Format: uri
+   */
+  url: string;
+  type: HostedOriginType | (string & {});
+  /**
+   * action_required means publish the DNS record or the file in verification, then call
+   * verifyHostedOrigin.
+   */
+  status: HostedOriginStatus | (string & {});
+  /** Either proof verifies the origin. */
+  verification: {
+    /** A TXT record. */
+    dns: {
+      name: string;
+      value: string;
+    };
+    /** A text file served at url without redirects. */
+    file: {
+      /** Format: uri */
+      url: string;
+      content: string;
+    };
+  };
+  /** Format: date-time */
+  verifiedAt: Date | null;
+  /** Format: date-time */
+  checkedAt: Date | null;
+  /** Format: date-time */
+  createdAt: Date;
+  /** Format: date-time */
+  updatedAt: Date;
+}
+
+export type HostedOriginResponse = HostedOrigin & ResponseMetadata;
+
+export type HostedOriginList = {
+  object: ListObject;
+  data: HostedOrigin[];
+  hasMore: boolean;
+  nextCursor: string | null;
+} & ResponseMetadata;
 
 export type DeliveryList = {
   object: ListObject;
@@ -875,11 +1147,53 @@ export interface Draft {
    */
   customizedFileCount: number | null;
   /**
+   * One sentence on where the Draft stands, the same text as the pull request's release readiness
+   * check. Null while status is running, before the Draft has a generated change, and on a merged
+   * Draft.
+   */
+  summary: string | null;
+  /** Whether merging creates a Release. False when the Draft changes only tests or checks. */
+  releaseRequired: boolean;
+  /**
+   * How Typeship combined repository edits with the latest generated code for this Target. Null
+   * before the Target's first combination, for a Target without a repository, and on a merged
+   * Draft.
+   */
+  customization: DraftCustomization | null;
+  /**
    * Present only with include=history_recovery on getDraft. Null unless status is action_required
    * and reason is history_rewritten.
    */
   historyRecovery?: DraftHistoryRecovery | null;
   checks: PackageCheck[];
+}
+
+export interface DraftCustomization {
+  /**
+   * running: Typeship is checking the combined code. action_required: files need a decision; list
+   * them with listDraftFiles filter=conflicted. failed: a required check failed on the combined
+   * code. ready: the combined code passed its checks. superseded: newer code replaced this
+   * combination. merged: the combined code merged.
+   */
+  status: ("running" | "action_required" | "failed" | "ready" | "superseded" | "merged") | (string & {});
+  /**
+   * Where the conflicts come from. draft_recovery: edits from a Draft whose branch was rebased,
+   * reset, or deleted. default_sync: commits on the default branch. generation: newly generated
+   * files. Null when there is no conflict.
+   */
+  conflictStage: ("draft_recovery" | "default_sync" | "generation" | null) | (string & {}) | null;
+  /** Conflicts settled by reusing an earlier decision for the same change. */
+  resolutionReusedCount: number;
+  /** SHA-256 of the combined package contents; null until the combination finishes. */
+  packageHash: string | null;
+  /** Default-branch commit the combination started from. */
+  commitDefault: GitSha;
+  /** Earlier Draft commit whose edits were carried forward; null when there was none. */
+  commitDraft: GitSha | null;
+  /** Commit holding the combined code that checks ran on; null until it is written. */
+  commitChecked: GitSha | null;
+  /** False on a first Draft that has no earlier merged code to compare with. */
+  baselineAvailable: boolean;
 }
 
 export type DraftResponse = Draft & ResponseMetadata;
@@ -949,7 +1263,74 @@ export interface Spec {
   updatedAt: Date;
 }
 
-export type SpecResponse = Spec & ResponseMetadata;
+export type SpecResponse = Spec & ResponseMetadata & {
+  authentication?: SpecAuthentication;
+};
+
+/**
+ * What Typeship read about authentication from the Spec's latest revision, after patches. Present
+ * only with include=authentication on getSpec. available is false, with message, until a revision
+ * can be read.
+ */
+export interface SpecAuthentication {
+  available: boolean;
+  message: string | null;
+  /**
+   * The API's default server.
+   * Format: uri
+   */
+  baseUrl?: string | null;
+  /** Servers the Spec names. */
+  environments?: Array<{
+    name: string;
+    /** Format: uri */
+    url: string;
+  }>;
+  /** Security schemes, by name. */
+  schemes?: Record<string, {
+    type: ("bearer" | "basic" | "api_key" | "unsupported") | (string & {});
+    /** Whether the credential is an OAuth token. */
+    oauth: boolean;
+  }>;
+  /** OAuth endpoints the Spec declares; null when it declares none. */
+  oauthDefaults?: {
+    /** Format: uri */
+    authorizationUrl: string | null;
+    /** Format: uri */
+    tokenUrl: string | null;
+  }
+    | null;
+  /** The zero-argument read Typeship detected as the identity read, as resource.method. */
+  identityOperation?: string | null;
+  /** Every zero-argument read that can serve as the identity read. */
+  identityOperations?: Array<{
+    operation: string;
+    auth: SpecAuthenticationLevel | (string & {});
+  }>;
+  /** Operations grouped by the credentials they accept. */
+  requirements?: Array<{
+    auth: SpecAuthenticationLevel | (string & {});
+    /** Alternative sets of schemes, each with its required scopes. */
+    schemes: Array<Record<string, string[]>>;
+    operationCount: number;
+    /** Up to three of the operations, as resource.method. */
+    examples: string[];
+  }>;
+  /** Operations the generated command surface cannot represent. */
+  excludedOperationCount?: number;
+  warnings?: string[];
+}
+
+/**
+ * none: the operation takes no credentials. optional: it works with or without them. required: it
+ * rejects anonymous calls.
+ */
+export const SpecAuthenticationLevel = {
+  NONE: "none",
+  OPTIONAL: "optional",
+  REQUIRED: "required",
+} as const;
+export type SpecAuthenticationLevel = (typeof SpecAuthenticationLevel)[keyof typeof SpecAuthenticationLevel];
 
 /** The saved Spec and the Generations this write queued. */
 export type SpecWriteResponse = Spec & ResponseMetadata & {
@@ -990,6 +1371,12 @@ export interface Project {
   object: "project" | (string & {});
   name: string;
   specId: SpecId;
+  /**
+   * An image that identifies the Project, taken from its Spec source: the GitHub owner's avatar or
+   * the Spec site's favicon. Typeship does not host the image. Null when the source has none.
+   * Format: uri
+   */
+  iconUrl: string | null;
   /**
    * Regenerate when the Spec or saved configuration changes. Enabled by default for new Projects.
    * Set false to generate only when requested.
@@ -1049,7 +1436,37 @@ export interface Organization {
   object: "organization" | (string & {});
   /** The organization's display name. */
   name: string;
+  /**
+   * The organization's plan. Pro and Enterprise include the webhook relay for CLI Targets
+   * (`config.cli.relay`).
+   */
   plan: ("free" | "pro" | "enterprise") | (string & {});
+  /** What the plan allows. Null means unlimited. Prices are in billing, not the API. */
+  limits: {
+    /** Projects the organization can keep active. */
+    maxProjects: number | null;
+    /** Active Targets per generator type in one Project. */
+    maxActiveTargetsPerType: number | null;
+    /**
+     * Spec operations each Generation covers. A larger Spec is generated from its core operations
+     * up to this number.
+     */
+    maxOperations: number | null;
+  };
+  /** The Typeship GitHub App, which reads repository Specs and opens Draft pull requests. */
+  github: {
+    /**
+     * active: the App is installed on at least one GitHub account; listRepositories lists what it
+     * can reach. action_required: install it at install_url.
+     */
+    status: ("active" | "action_required") | (string & {});
+    /**
+     * Where a GitHub account owner installs the App or changes which repositories it can reach.
+     * Null when this deployment has no GitHub App.
+     * Format: uri
+     */
+    installUrl: string | null;
+  };
   /** Format: date-time */
   createdAt: Date;
   /** Format: date-time */
@@ -1677,8 +2094,15 @@ export interface Generation {
   type: TargetType | (string & {});
   /** Package name; null until known. */
   name: string | null;
+  /**
+   * The class or constructor a customer imports from the generated package; null until generation
+   * has finished.
+   */
+  clientName: string | null;
   /** Package version; null until known. */
   version: string | null;
+  /** What Typeship read from the Spec Revision; null until generation has finished. */
+  spec: SpecSummary | null;
   warnings: GenerationWarning[];
   /** Operation coverage; null until generation has finished. */
   coverage: GenerationCoverage | null;
@@ -1698,19 +2122,6 @@ export interface Generation {
 
 export type GenerationResponse = Generation & ResponseMetadata;
 
-/**
- * One Generation per selected Target, as one complete list with no further pages. Retrieve each
- * Generation for current status and generated files.
- */
-export type GenerationBatch = {
-  object: ListObject;
-  data: Generation[];
-  /** Always false; the batch is one complete list. */
-  hasMore: boolean;
-  /** Always null; the batch has no further pages. */
-  nextCursor: string | null;
-} & ResponseMetadata;
-
 export interface ApiKey {
   id: string;
   object: "api_key" | (string & {});
@@ -1719,7 +2130,7 @@ export interface ApiKey {
   last4: string;
   /**
    * active: the key authenticates requests. revoked: it no longer does and cannot be restored;
-   * create a new key in the Console or with typeship login.
+   * create a new key with createApiKey, the Console, or typeship login.
    */
   status: ("active" | "revoked") | (string & {});
   /** Format: date-time */
@@ -1732,6 +2143,38 @@ export interface ApiKey {
    */
   updatedAt: Date;
 }
+
+/**
+ * A repository the GitHub App can reach. Repositories are GitHub's, so they have no Typeship ID;
+ * provider and identifier name one.
+ */
+export interface Repository {
+  object: "repository" | (string & {});
+  provider: RepositoryProvider | (string & {});
+  identifier: RepositoryIdentifier;
+  /** The branch GitHub treats as the repository's default. */
+  defaultBranch: string;
+  private: boolean;
+}
+
+export type RepositoryList = {
+  object: ListObject;
+  data: Repository[];
+  /** Whether another page is available after this one. */
+  hasMore: boolean;
+  /** Pass this value as cursor to retrieve the next page; null on the last page. */
+  nextCursor: string | null;
+} & ResponseMetadata;
+
+export interface ApiKeyCreateRequest {
+  /** Where the key will be used. Leading and trailing spaces are removed. */
+  name: string;
+}
+
+export type ApiKeyCreateResponse = ApiKey & ResponseMetadata & {
+  /** The full key. Returned only in this response; send it as Authorization: Bearer. */
+  secret: string;
+};
 
 export type ApiKeyResponse = ApiKey & ResponseMetadata;
 
@@ -1868,6 +2311,7 @@ export const ErrorCode = {
   ORGANIZATION_REQUIRED: "organization_required",
   INSUFFICIENT_SCOPE: "insufficient_scope",
   ROLE_INSUFFICIENT: "role_insufficient",
+  CREDENTIAL_UNSUPPORTED: "credential_unsupported",
   RATE_LIMIT_EXCEEDED: "rate_limit_exceeded",
   FEATURE_NOT_AVAILABLE: "feature_not_available",
   QUOTA_EXCEEDED: "quota_exceeded",
@@ -1877,6 +2321,7 @@ export const ErrorCode = {
   REPOSITORY_PROVIDER_UNSUPPORTED: "repository_provider_unsupported",
   REPOSITORY_DISCONNECTED: "repository_disconnected",
   REPOSITORY_UNAVAILABLE: "repository_unavailable",
+  ORIGIN_UNREACHABLE: "origin_unreachable",
   TARGET_BUSY: "target_busy",
   TARGETS_INACTIVE: "targets_inactive",
   NO_DRAFT: "no_draft",
@@ -1894,7 +2339,7 @@ export const ErrorCode = {
   PUBLICATION_FAILED: "publication_failed",
   DELIVERY_CONFLICT: "delivery_conflict",
   DELIVERY_EXISTS: "delivery_exists",
-  RESOURCE_HAS_DEPENDENCIES: "resource_has_dependencies",
+  RELAY_SESSION_FULL: "relay_session_full",
   CUSTOMIZATION_CONFLICT: "customization_conflict",
   CHECKS_FAILED: "checks_failed",
   DRAFT_TITLE_INVALID: "draft_title_invalid",

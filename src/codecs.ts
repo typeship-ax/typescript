@@ -77,7 +77,7 @@ export const CODECS: CodecTable = {
       type: "type",
       status: "status",
       identity: ["identity", "PackageIdentity"],
-      spec: ["spec", "PackageSpec"],
+      spec: ["spec", "SpecSummary"],
       file_count: "fileCount",
       archive: ["archive", "PackageArchive"],
       warnings: "warnings",
@@ -88,7 +88,7 @@ export const CODECS: CodecTable = {
       updated_at: ["updatedAt", { date: true }],
     },
   },
-  "PackageSpec": {
+  "SpecSummary": {
     props: {
       title: "title",
       format: "format",
@@ -98,13 +98,24 @@ export const CODECS: CodecTable = {
     },
   },
   "PackageResponse": { all: ["Package", "ResponseMetadata"] },
-  "PackageCreateResponse": { all: ["Package", "ResponseMetadata", { props: { access_token: "accessToken" } }] },
+  "PackageCreateResponse": { all: ["Package", "ResponseMetadata"] },
   "UrlSpecSourceSettings": { props: { href: "href", headers_configured: "headersConfigured" } },
   "UrlSpecSource": { props: { type: "type", url: ["url", "UrlSpecSourceSettings"] } },
+  "RepositorySpecSourceSettings": {
+    props: {
+      provider: "provider",
+      identifier: "identifier",
+      path: "path",
+      status: "status",
+      issues: "issues",
+      last_event: ["lastEvent", { one: ["RepositoryDeliveryEvent", {}] }],
+    },
+  },
+  "RepositorySpecSource": { props: { type: "type", repository: ["repository", "RepositorySpecSourceSettings"] } },
   "SpecSource": {
-    one: ["UrlSpecSource", { props: { type: "type", repository: "repository" } }],
+    one: ["UrlSpecSource", "RepositorySpecSource"],
     tag: "type",
-    variants: { url: "UrlSpecSource", repository: { props: { type: "type", repository: "repository" } } },
+    variants: { url: "UrlSpecSource", repository: "RepositorySpecSource" },
   },
   "RepositoryDeliverySettingsInput": {
     props: {
@@ -244,7 +255,102 @@ export const CODECS: CodecTable = {
       updated_at: ["updatedAt", { date: true }],
     },
   },
-  "TargetResponse": { all: ["Target", "ResponseMetadata"] },
+  "TargetResponse": {
+    all: [
+      "Target",
+      "ResponseMetadata",
+      { props: { authentication: ["authentication", "TargetAuthentication"] } },
+    ],
+  },
+  "AuthenticationCheck": {
+    props: {
+      id: "id",
+      object: "object",
+      project_id: "projectId",
+      target_id: "targetId",
+      environment: "environment",
+      type: "type",
+      status: "status",
+      current: "current",
+      operation: "operation",
+      base_url: "baseUrl",
+      identities: "identities",
+      failure: "failure",
+      expires_at: ["expiresAt", { date: true }],
+      created_at: ["createdAt", { date: true }],
+      updated_at: ["updatedAt", { date: true }],
+    },
+  },
+  "AuthenticationCheckResponse": { all: ["AuthenticationCheck", "ResponseMetadata"] },
+  "AuthenticationCheckCreateResponse": {
+    all: [
+      "AuthenticationCheck",
+      "ResponseMetadata",
+      { props: { browser: ["browser", { props: { login_check: "loginCheck" } }] } },
+    ],
+  },
+  "AuthenticationCheckList": {
+    all: [
+      {
+        props: {
+          data: ["data", { items: "AuthenticationCheck" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
+      },
+      "ResponseMetadata",
+    ],
+  },
+  "AuthenticationCheckCreateRequest": {
+    props: {
+      target_id: "targetId",
+      environment: "environment",
+      type: "type",
+      expectations: "expectations",
+      credentials: "credentials",
+    },
+  },
+  "TargetAuthentication": {
+    props: {
+      available: "available",
+      message: "message",
+      environment: "environment",
+      operation: "operation",
+      base_url: "baseUrl",
+      schemes: "schemes",
+      requirements: "requirements",
+      browser_login: "browserLogin",
+      cli_command: "cliCommand",
+    },
+  },
+  "HostedOrigin": {
+    props: {
+      id: "id",
+      object: "object",
+      project_id: "projectId",
+      url: "url",
+      type: "type",
+      status: "status",
+      verification: "verification",
+      verified_at: ["verifiedAt", { date: true }],
+      checked_at: ["checkedAt", { date: true }],
+      created_at: ["createdAt", { date: true }],
+      updated_at: ["updatedAt", { date: true }],
+    },
+  },
+  "HostedOriginResponse": { all: ["HostedOrigin", "ResponseMetadata"] },
+  "HostedOriginList": {
+    all: [
+      {
+        props: {
+          data: ["data", { items: "HostedOrigin" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
+      },
+      "ResponseMetadata",
+    ],
+  },
   "DeliveryList": {
     all: [
       {
@@ -355,8 +461,23 @@ export const CODECS: CodecTable = {
       conflict_count: "conflictCount",
       conflict_decided_count: "conflictDecidedCount",
       customized_file_count: "customizedFileCount",
+      summary: "summary",
+      release_required: "releaseRequired",
+      customization: ["customization", { one: ["DraftCustomization", {}] }],
       history_recovery: ["historyRecovery", { one: ["DraftHistoryRecovery", {}] }],
       checks: ["checks", { items: "PackageCheck" }],
+    },
+  },
+  "DraftCustomization": {
+    props: {
+      status: "status",
+      conflict_stage: "conflictStage",
+      resolution_reused_count: "resolutionReusedCount",
+      package_hash: "packageHash",
+      commit_default: "commitDefault",
+      commit_draft: "commitDraft",
+      commit_checked: "commitChecked",
+      baseline_available: "baselineAvailable",
     },
   },
   "DraftResponse": { all: ["Draft", "ResponseMetadata"] },
@@ -403,7 +524,33 @@ export const CODECS: CodecTable = {
       updated_at: ["updatedAt", { date: true }],
     },
   },
-  "SpecResponse": { all: ["Spec", "ResponseMetadata"] },
+  "SpecResponse": {
+    all: [
+      "Spec",
+      "ResponseMetadata",
+      { props: { authentication: ["authentication", "SpecAuthentication"] } },
+    ],
+  },
+  "SpecAuthentication": {
+    props: {
+      available: "available",
+      message: "message",
+      base_url: "baseUrl",
+      environments: "environments",
+      schemes: "schemes",
+      oauth_defaults: [
+        "oauthDefaults",
+        {
+          one: [{ props: { authorization_url: "authorizationUrl", token_url: "tokenUrl" } }, {}],
+        },
+      ],
+      identity_operation: "identityOperation",
+      identity_operations: "identityOperations",
+      requirements: ["requirements", { items: { props: { operation_count: "operationCount" } } }],
+      excluded_operation_count: "excludedOperationCount",
+      warnings: "warnings",
+    },
+  },
   "SpecWriteResponse": { all: ["Spec", "ResponseMetadata", { props: { generation_ids: "generationIds" } }] },
   "SpecList": {
     all: [
@@ -426,6 +573,7 @@ export const CODECS: CodecTable = {
       object: "object",
       name: "name",
       spec_id: "specId",
+      icon_url: "iconUrl",
       auto_generate: "autoGenerate",
       config: ["config", { one: ["ProjectConfig", {}] }],
       created_at: ["createdAt", { date: true }],
@@ -455,6 +603,17 @@ export const CODECS: CodecTable = {
       object: "object",
       name: "name",
       plan: "plan",
+      limits: [
+        "limits",
+        {
+          props: {
+            max_projects: "maxProjects",
+            max_active_targets_per_type: "maxActiveTargetsPerType",
+            max_operations: "maxOperations",
+          },
+        },
+      ],
+      github: ["github", { props: { install_url: "installUrl" } }],
       created_at: ["createdAt", { date: true }],
       updated_at: ["updatedAt", { date: true }],
     },
@@ -667,7 +826,9 @@ export const CODECS: CodecTable = {
       target_id: "targetId",
       type: "type",
       name: "name",
+      client_name: "clientName",
       version: "version",
+      spec: ["spec", { one: ["SpecSummary", {}] }],
       warnings: "warnings",
       coverage: ["coverage", { one: ["GenerationCoverage", {}] }],
       file_count: "fileCount",
@@ -678,18 +839,6 @@ export const CODECS: CodecTable = {
     },
   },
   "GenerationResponse": { all: ["Generation", "ResponseMetadata"] },
-  "GenerationBatch": {
-    all: [
-      {
-        props: {
-          data: ["data", { items: "Generation" }],
-          has_more: "hasMore",
-          next_cursor: "nextCursor",
-        },
-      },
-      "ResponseMetadata",
-    ],
-  },
   "ApiKey": {
     props: {
       id: "id",
@@ -702,6 +851,28 @@ export const CODECS: CodecTable = {
       updated_at: ["updatedAt", { date: true }],
     },
   },
+  "Repository": {
+    props: {
+      object: "object",
+      provider: "provider",
+      identifier: "identifier",
+      default_branch: "defaultBranch",
+      private: "private",
+    },
+  },
+  "RepositoryList": {
+    all: [
+      {
+        props: {
+          data: ["data", { items: "Repository" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
+      },
+      "ResponseMetadata",
+    ],
+  },
+  "ApiKeyCreateResponse": { all: ["ApiKey", "ResponseMetadata"] },
   "ApiKeyResponse": { all: ["ApiKey", "ResponseMetadata"] },
   "RepositorySpecRevisionSource": {
     props: { type: "type", repository: ["repository", { props: { commit_sha: "commitSha" } }] },

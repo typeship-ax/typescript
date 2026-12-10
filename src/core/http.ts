@@ -370,7 +370,7 @@ export class ApiError<S extends number = number, B = unknown> extends SdkError {
     super(
       // An API message usually ends its own sentence; do not double it.
       own?.message ?? (summary + (detail ? ": " + detail : "")).replace(/[.!?]+$/, "") + "." + (step ? " " + step : ""),
-      own?.code ?? errorCode(wire, limit ? "rate_limited" : "http_" + status),
+      own?.code ?? errorCode(wire, limit ? "rate_limit_exceeded" : "http_" + status),
       status, body, response.requestId,
     );
     this.status = status;
@@ -513,7 +513,7 @@ export class ResponseParseError extends SdkError {
   override readonly cause?: unknown;
 
   constructor(body: string, response: ResponseMeta, cause?: unknown) {
-    super("HTTP " + response.status + " response body was not valid JSON. Check the API response or contact its provider.", "response_parse_error", response.status, body, response.requestId);
+    super("HTTP " + response.status + " response body was not valid JSON. Check the API response or contact its provider.", "response_unreadable", response.status, body, response.requestId);
     this.status = response.status;
     this.body = body;
     this.response = response;
@@ -537,7 +537,7 @@ export class ValidationError extends SdkError {
     const shown = violations.slice(0, 3).map((v) => v.path + " " + v.message).join("; ");
     super(direction + " " + target + " failed schema validation: " + shown
       + (violations.length > 3 ? " (+" + (violations.length - 3) + " more)" : "")
-      + ". Correct the " + (direction === "request" ? "request" : "API response or update the spec") + ".", "validation_error");
+      + ". Correct the " + (direction === "request" ? "request" : "API response or update the spec") + ".", "body_invalid");
     this.direction = direction;
     this.target = target;
     this.violations = violations;
@@ -685,8 +685,8 @@ function redactUrl(url: string): string {
 
 /** Why a request failed in transit, as TransportError's `code`: the
  * caller's AbortSignal fired ("aborted"), the per-attempt timeout elapsed
- * ("timeout"), or the connection or body read failed ("transport_error"). */
-export type TransportFailure = "aborted" | "timeout" | "transport_error" | "too_many_redirects";
+ * ("timeout"), or the connection or body read failed ("transport_failed"). */
+export type TransportFailure = "aborted" | "timeout" | "transport_failed" | "redirect_limit_exceeded";
 
 function transportFailure(cause: unknown, signal?: AbortSignal): TransportFailure {
   if (signal?.aborted) return "aborted";
@@ -695,7 +695,7 @@ function transportFailure(cause: unknown, signal?: AbortSignal): TransportFailur
     if ((node as { name?: unknown }).name === "TimeoutError") return "timeout";
     node = (node as { cause?: unknown }).cause;
   }
-  return "transport_error";
+  return "transport_failed";
 }
 
 /** A failure that fails the same way on every attempt, so it is not
@@ -730,8 +730,8 @@ function failsAgain(cause: unknown): boolean {
 const TRANSPORT_NEXT_STEP: Record<TransportFailure, string> = {
   aborted: ". The caller's AbortSignal cancelled the request.",
   timeout: ". The request timed out; retry, or raise timeoutMs.",
-  transport_error: ". Check the connection and retry.",
-  too_many_redirects: ". Check the base URL and any proxy settings; retrying will not help.",
+  transport_failed: ". Check the connection and retry.",
+  redirect_limit_exceeded: ". Check the base URL and any proxy settings; retrying will not help.",
 };
 
 /** The request failed before a complete HTTP response arrived (network failure, timeout, abort, or truncated body); `code` says which. */
@@ -750,7 +750,7 @@ export class TransportError extends SdkError {
    * it twice. */
   readonly idempotencyKey?: string;
 
-  constructor(message: string, cause?: unknown, response?: ResponseMeta, failure: TransportFailure = "transport_error") {
+  constructor(message: string, cause?: unknown, response?: ResponseMeta, failure: TransportFailure = "transport_failed") {
     super(message + TRANSPORT_NEXT_STEP[failure], failure, response?.status ?? null, undefined, response?.requestId);
     this.cause = cause;
     this.response = response;
@@ -794,7 +794,7 @@ function annotateFailure<E>(error: E, attempts: number, idempotent: boolean, hea
 /** A redirect chain hit the limit of ten redirects, usually a loop. Never
  * retried: the same request would walk the same chain. */
 export class TooManyRedirectsError extends TransportError {
-  declare readonly code: "too_many_redirects";
+  declare readonly code: "redirect_limit_exceeded";
   /** Redirects the API answered before the client stopped. */
   readonly hops: number;
   /** The last URL requested, the one that redirected again, without
@@ -802,7 +802,7 @@ export class TooManyRedirectsError extends TransportError {
   readonly lastUrl: string;
 
   constructor(method: string, hops: number, lastUrl: string) {
-    super(method + " " + redactUrl(lastUrl) + " failed: stopped after " + hops + " redirects", undefined, undefined, "too_many_redirects");
+    super(method + " " + redactUrl(lastUrl) + " failed: stopped after " + hops + " redirects", undefined, undefined, "redirect_limit_exceeded");
     this.hops = hops;
     this.lastUrl = redactUrl(lastUrl);
   }

@@ -22,6 +22,7 @@ import type {
   GenerationList,
   GenerationResponse,
   GenerationStatus,
+  GenerationTrigger,
   ProjectId,
   TargetId,
   TargetType,
@@ -85,6 +86,7 @@ export class GenerationsResource {
         target_id: params?.targetId,
         status: params?.status,
         type: params?.type,
+        trigger: params?.trigger,
       },
       idempotent: true,
       schemaKey: "generations.list",
@@ -168,6 +170,8 @@ export interface GenerationsListParams {
   status?: GenerationStatus;
   /** Only Generations of this Target type. */
   type?: TargetType;
+  /** Only Generations started this way. */
+  trigger?: GenerationTrigger;
 }
 
 /** Typed errors `list` can throw. */
