@@ -62,7 +62,7 @@ export class ProjectsResource {
     return this._core.requestData<ProjectResponse, ProjectsCreateError>({
       method: "POST",
       path: "/projects",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
@@ -99,7 +99,7 @@ export class ProjectsResource {
     return paginate<Project, ProjectsListError>(this._core, {
       method: "GET",
       path: "/projects",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
@@ -138,7 +138,7 @@ export class ProjectsResource {
     return this._core.requestData<ProjectResponse, ProjectsGetError>({
       method: "GET",
       path: `/projects/${encodeURIComponent(String(projectId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       idempotent: true,
       schemaKey: "projects.get",
       codec: {
@@ -186,7 +186,7 @@ export class ProjectsResource {
     return this._core.requestData<ProjectResponse, ProjectsUpdateError>({
       method: "PATCH",
       path: `/projects/${encodeURIComponent(String(projectId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
@@ -234,7 +234,7 @@ export class ProjectsResource {
     return this._core.requestData<DeletedProject, ProjectsDeleteError>({
       method: "DELETE",
       path: `/projects/${encodeURIComponent(String(projectId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
       },
@@ -284,7 +284,7 @@ export class ProjectsResource {
     return this._core.requestData<GenerationBatch, ProjectsGenerateError>({
       method: "POST",
       path: `/projects/${encodeURIComponent(String(projectId))}/generate`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },

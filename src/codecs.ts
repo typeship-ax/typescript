@@ -44,23 +44,29 @@ export const CODECS: CodecTable = {
   },
   "FileResponse": { all: ["FileModel", { props: { next_cursor: "nextCursor" } }, "ResponseMetadata"] },
   "FileList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "FileModel" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
+    all: [
+      {
+        props: {
+          data: ["data", { items: "FileModel" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
+      },
+      "ResponseMetadata",
+    ],
   },
   "SpecRevisionFile": { all: ["FileModel"] },
   "SpecRevisionFileList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "SpecRevisionFile" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
+    all: [
+      {
+        props: {
+          data: ["data", { items: "SpecRevisionFile" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
+      },
+      "ResponseMetadata",
+    ],
   },
   "PackageArchive": { props: { sha256: "sha256", size_bytes: "sizeBytes" } },
   "PackageClaim": { props: { url: "url", expires_at: ["expiresAt", { date: true }] } },
@@ -133,7 +139,7 @@ export const CODECS: CodecTable = {
     },
   },
   "DeliveryUpdateRequest": { props: { repository: ["repository", "RepositoryDeliverySettingsInput"] } },
-  "DeletedDelivery": { props: { id: "id", object: "object", deleted: "deleted", request_id: "requestId" } },
+  "DeletedDelivery": { all: ["ResponseMetadata"] },
   "RepositoryDeliverySettings": {
     props: {
       provider: "provider",
@@ -178,23 +184,13 @@ export const CODECS: CodecTable = {
     variants: { repository: "RepositoryDelivery", hosted_mcp: "HostedMcpDelivery" },
   },
   "DeliveryResponse": {
-    props: {
-      id: "id",
-      object: "object",
-      target_id: "targetId",
-      type: "type",
-      status: "status",
-      repository: ["repository", "RepositoryDeliverySettings"],
-      issues: "issues",
-      required_checks: "requiredChecks",
-      last_event: ["lastEvent", { one: ["RepositoryDeliveryEvent", {}] }],
-      hosted_mcp: "hostedMcp",
-      created_at: ["createdAt", { date: true }],
-      updated_at: ["updatedAt", { date: true }],
-      request_id: "requestId",
-    },
+    one: ["RepositoryDeliveryResponse", "HostedMcpDeliveryResponse"],
+    tag: "type",
+    variants: { repository: "RepositoryDeliveryResponse", hosted_mcp: "HostedMcpDeliveryResponse" },
   },
-  "TargetChecks": {
+  "RepositoryDeliveryResponse": { all: ["RepositoryDelivery", "ResponseMetadata"] },
+  "HostedMcpDeliveryResponse": { all: ["HostedMcpDelivery", "ResponseMetadata"] },
+  "TargetChecksInput": {
     props: { generated: "generated", repository_required: "repositoryRequired", customer: "customer" },
   },
   "TargetCreateRequest": {
@@ -204,8 +200,8 @@ export const CODECS: CodecTable = {
       type: "type",
       status: "status",
       release_channel: "releaseChannel",
-      checks: ["checks", "TargetChecks"],
-      config: ["config", { one: ["TargetConfig", {}] }],
+      checks: ["checks", "TargetChecksInput"],
+      config: ["config", { one: ["TargetConfigInput", {}] }],
       deliveries: ["deliveries", { items: "DeliveryInput" }],
     },
   },
@@ -215,8 +211,8 @@ export const CODECS: CodecTable = {
       type: "type",
       status: "status",
       release_channel: "releaseChannel",
-      checks: ["checks", "TargetChecks"],
-      config: ["config", { one: ["TargetConfig", {}] }],
+      checks: ["checks", "TargetChecksInput"],
+      config: ["config", { one: ["TargetConfigInput", {}] }],
       deliveries: ["deliveries", { items: "DeliveryInput" }],
     },
   },
@@ -225,8 +221,8 @@ export const CODECS: CodecTable = {
       name: "name",
       status: "status",
       release_channel: "releaseChannel",
-      checks: ["checks", "TargetChecks"],
-      config: ["config", { one: ["TargetConfig", {}] }],
+      checks: ["checks", "TargetChecksInput"],
+      config: ["config", { one: ["TargetConfigInput", {}] }],
     },
   },
   "Target": {
@@ -241,41 +237,41 @@ export const CODECS: CodecTable = {
       release_channel: "releaseChannel",
       version_current: "versionCurrent",
       draft_id: "draftId",
-      checks: ["checks", "TargetChecksResponse"],
-      config: ["config", { one: ["TargetConfigResponse", {}] }],
+      checks: ["checks", "TargetChecks"],
+      config: ["config", { one: ["TargetConfig", {}] }],
       deliveries: ["deliveries", { items: "Delivery" }],
       created_at: ["createdAt", { date: true }],
       updated_at: ["updatedAt", { date: true }],
-      request_id: "requestId",
     },
   },
   "TargetResponse": { all: ["Target", "ResponseMetadata"] },
   "DeliveryList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "Delivery" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
+    all: [
+      {
+        props: {
+          data: ["data", { items: "Delivery" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
+      },
+      "ResponseMetadata",
+    ],
   },
   "DraftList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "Draft" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
+    all: [
+      {
+        props: { data: ["data", { items: "Draft" }], has_more: "hasMore", next_cursor: "nextCursor" },
+      },
+      "ResponseMetadata",
+    ],
   },
   "TargetList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "Target" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
+    all: [
+      {
+        props: { data: ["data", { items: "Target" }], has_more: "hasMore", next_cursor: "nextCursor" },
+      },
+      "ResponseMetadata",
+    ],
   },
   "Release": {
     props: {
@@ -304,18 +300,16 @@ export const CODECS: CodecTable = {
       publications: ["publications", { items: "Publication" }],
       created_at: ["createdAt", { date: true }],
       updated_at: ["updatedAt", { date: true }],
-      request_id: "requestId",
     },
   },
   "ReleaseResponse": { all: ["Release", "ResponseMetadata"] },
   "ReleaseList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "Release" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
+    all: [
+      {
+        props: { data: ["data", { items: "Release" }], has_more: "hasMore", next_cursor: "nextCursor" },
+      },
+      "ResponseMetadata",
+    ],
   },
   "Publication": {
     props: {
@@ -362,7 +356,6 @@ export const CODECS: CodecTable = {
       conflict_decided_count: "conflictDecidedCount",
       customized_file_count: "customizedFileCount",
       history_recovery: ["historyRecovery", { one: ["DraftHistoryRecovery", {}] }],
-      request_id: "requestId",
       checks: ["checks", { items: "PackageCheck" }],
     },
   },
@@ -393,7 +386,7 @@ export const CODECS: CodecTable = {
     props: {
       source: "source",
       patches: "patches",
-      graphql: ["graphql", { one: ["GraphqlSettings", {}] }],
+      graphql: ["graphql", { one: ["GraphqlSettingsInput", {}] }],
     },
   },
   "Spec": {
@@ -404,29 +397,27 @@ export const CODECS: CodecTable = {
       source: ["source", "SpecSource"],
       format: "format",
       patches: "patches",
-      graphql: ["graphql", { one: ["GraphqlSettingsResponse", {}] }],
+      graphql: ["graphql", { one: ["GraphqlSettings", {}] }],
       revision_latest_id: "revisionLatestId",
       created_at: ["createdAt", { date: true }],
       updated_at: ["updatedAt", { date: true }],
-      request_id: "requestId",
     },
   },
   "SpecResponse": { all: ["Spec", "ResponseMetadata"] },
   "SpecWriteResponse": { all: ["Spec", "ResponseMetadata", { props: { generation_ids: "generationIds" } }] },
   "SpecList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "Spec" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
+    all: [
+      {
+        props: { data: ["data", { items: "Spec" }], has_more: "hasMore", next_cursor: "nextCursor" },
+      },
+      "ResponseMetadata",
+    ],
   },
   "SpecUpdateRequest": {
     props: {
       source: "source",
       patches: "patches",
-      graphql: ["graphql", { one: ["GraphqlSettings", {}] }],
+      graphql: ["graphql", { one: ["GraphqlSettingsInput", {}] }],
     },
   },
   "Project": {
@@ -436,10 +427,9 @@ export const CODECS: CodecTable = {
       name: "name",
       spec_id: "specId",
       auto_generate: "autoGenerate",
-      config: ["config", { one: ["ProjectConfigResponse", {}] }],
+      config: ["config", { one: ["ProjectConfig", {}] }],
       created_at: ["createdAt", { date: true }],
       updated_at: ["updatedAt", { date: true }],
-      request_id: "requestId",
     },
   },
   "ProjectResponse": { all: ["Project", "ResponseMetadata"] },
@@ -449,14 +439,14 @@ export const CODECS: CodecTable = {
       spec: ["spec", "SpecFields"],
       targets: ["targets", { items: "InitialTargetFields" }],
       auto_generate: "autoGenerate",
-      config: ["config", { one: ["ProjectConfig", {}] }],
+      config: ["config", { one: ["ProjectConfigInput", {}] }],
     },
   },
   "UpdateProjectRequest": {
     props: {
       name: "name",
       auto_generate: "autoGenerate",
-      config: ["config", { one: ["ProjectConfig", {}] }],
+      config: ["config", { one: ["ProjectConfigInput", {}] }],
     },
   },
   "Organization": {
@@ -467,8 +457,322 @@ export const CODECS: CodecTable = {
       plan: "plan",
       created_at: ["createdAt", { date: true }],
       updated_at: ["updatedAt", { date: true }],
-      request_id: "requestId",
     },
+  },
+  "OrganizationResponse": { all: ["Organization", "ResponseMetadata"] },
+  "OAuthServerInput": {
+    props: {
+      issuer: "issuer",
+      discovery_url: "discoveryUrl",
+      authorization_url: "authorizationUrl",
+      token_url: "tokenUrl",
+      device_authorization_url: "deviceAuthorizationUrl",
+      scopes: "scopes",
+      audience: "audience",
+      resource: "resource",
+    },
+  },
+  "OAuthApplicationInput": {
+    props: {
+      client_id: "clientId",
+      login_method: "loginMethod",
+      client_auth_method: "clientAuthMethod",
+      redirect_uri: "redirectUri",
+      organization_parameter: "organizationParameter",
+    },
+  },
+  "IdentityVerificationInput": {
+    all: [
+      {
+        props: {
+          subject_field: "subjectField",
+          account_field: "accountField",
+          organization_field: "organizationField",
+        },
+      },
+      {
+        one: [
+          { props: { subject_field: "subjectField" } },
+          { props: { account_field: "accountField" } },
+          { props: { organization_field: "organizationField" } },
+        ],
+      },
+    ],
+  },
+  "AuthenticationEnvironmentInput": {
+    props: {
+      oauth_application: "oauthApplication",
+      scopes: "scopes",
+      audience: "audience",
+      resource: "resource",
+    },
+  },
+  "AuthenticationConfigInput": {
+    props: {
+      oauth_server: ["oauthServer", { one: ["OAuthServerInput", {}] }],
+      oauth_applications: ["oauthApplications", { values: "OAuthApplicationInput" }],
+      oauth_application: "oauthApplication",
+      identity_verification: ["identityVerification", { one: ["IdentityVerificationInput", {}] }],
+      approval_url: "approvalUrl",
+      environments: ["environments", { values: "AuthenticationEnvironmentInput" }],
+      credential_variables: "credentialVariables",
+      credential_parameters: "credentialParameters",
+    },
+  },
+  "TargetAuthenticationEnvironmentInput": { props: { oauth_application: "oauthApplication" } },
+  "TargetAuthenticationConfigInput": {
+    props: {
+      oauth_application: "oauthApplication",
+      environments: ["environments", { values: "TargetAuthenticationEnvironmentInput" }],
+    },
+  },
+  "CliBehaviorInput": {
+    props: {
+      command_name: "commandName",
+      changelog_url: "changelogUrl",
+      support_url: "supportUrl",
+      mcp_url: "mcpUrl",
+      skills_repo: "skillsRepo",
+    },
+  },
+  "TargetCliBehaviorInput": {
+    props: {
+      command_name: "commandName",
+      changelog_url: "changelogUrl",
+      support_url: "supportUrl",
+      mcp_url: "mcpUrl",
+      skills_repo: "skillsRepo",
+      relay: "relay",
+      unit_tests: "unitTests",
+    },
+  },
+  "McpBehaviorInput": {
+    props: {
+      registry_name: "registryName",
+      access: ["access", { props: { jwks_url: "jwksUrl" } }],
+      tool_mode: "toolMode",
+      instructions: "instructions",
+      tool_descriptions: "toolDescriptions",
+      reference_resolvers: "referenceResolvers",
+    },
+  },
+  "ReadmeBehaviorInput": { props: { quickstart_operation: "quickstartOperation" } },
+  "PackageBehaviorInput": {
+    props: {
+      title: "title",
+      homepage: "homepage",
+      license: "license",
+      license_text: "licenseText",
+      copyright: "copyright",
+      go_package_name: "goPackageName",
+    },
+  },
+  "Config": {
+    props: {
+      globals: "globals",
+      include: "include",
+      exclude: "exclude",
+      retries: ["retries", "RetryTuningInput"],
+      pagination: ["pagination", { values: { one: ["PaginationRuleInput", {}] } }],
+      naming: "naming",
+      graphql: ["graphql", "GraphqlSettingsInput"],
+      auth: ["auth", "AuthenticationConfigInput"],
+      cli: ["cli", "CliBehaviorInput"],
+      mcp: ["mcp", "McpBehaviorInput"],
+      readme: ["readme", "ReadmeBehaviorInput"],
+      package: ["package", "PackageBehaviorInput"],
+      docs_url: "docsUrl",
+      docs_index_url: "docsIndexUrl",
+    },
+  },
+  "ProjectConfigInput": {
+    props: {
+      globals: "globals",
+      include: "include",
+      exclude: "exclude",
+      retries: ["retries", "RetryTuningInput"],
+      pagination: ["pagination", { values: { one: ["PaginationRuleInput", {}] } }],
+      naming: "naming",
+      auth: ["auth", "AuthenticationConfigInput"],
+      cli: ["cli", "CliBehaviorInput"],
+      mcp: ["mcp", "McpBehaviorInput"],
+      readme: ["readme", "ReadmeBehaviorInput"],
+      package: ["package", "PackageBehaviorInput"],
+      docs_url: "docsUrl",
+      docs_index_url: "docsIndexUrl",
+    },
+  },
+  "TargetConfigInput": {
+    props: {
+      globals: "globals",
+      include: "include",
+      exclude: "exclude",
+      retries: ["retries", "RetryTuningInput"],
+      pagination: ["pagination", { values: { one: ["PaginationRuleInput", {}] } }],
+      naming: "naming",
+      auth: ["auth", "TargetAuthenticationConfigInput"],
+      cli: ["cli", "TargetCliBehaviorInput"],
+      mcp: ["mcp", "McpBehaviorInput"],
+      readme: ["readme", "ReadmeBehaviorInput"],
+      package: ["package", "PackageBehaviorInput"],
+      docs_url: "docsUrl",
+      docs_index_url: "docsIndexUrl",
+    },
+  },
+  "GraphqlSettingsInput": {
+    props: {
+      endpoint: "endpoint",
+      environments: "environments",
+      auth: "auth",
+      api_key_header: "apiKeyHeader",
+      title: "title",
+      scalars: "scalars",
+      error_types: "errorTypes",
+      page_size: "pageSize",
+    },
+  },
+  "RetryTuningInput": {
+    props: {
+      max_retries: "maxRetries",
+      statuses: "statuses",
+      initial_delay_ms: "initialDelayMs",
+      max_delay_ms: "maxDelayMs",
+      retry_non_idempotent: "retryNonIdempotent",
+      idempotency_header: "idempotencyHeader",
+      disabled: "disabled",
+      operations: ["operations", { values: "RetryTuningInput" }],
+    },
+  },
+  "PaginationRuleInput": {
+    props: {
+      style: "style",
+      items_field: "itemsField",
+      cursor_param: "cursorParam",
+      next_cursor_field: "nextCursorField",
+      has_more_field: "hasMoreField",
+      id_field: "idField",
+      page_param: "pageParam",
+      offset_param: "offsetParam",
+      limit_param: "limitParam",
+    },
+  },
+  "Generation": {
+    props: {
+      id: "id",
+      object: "object",
+      project_id: "projectId",
+      spec_revision_id: "specRevisionId",
+      status: "status",
+      trigger: "trigger",
+      target_id: "targetId",
+      type: "type",
+      name: "name",
+      version: "version",
+      warnings: "warnings",
+      coverage: ["coverage", { one: ["GenerationCoverage", {}] }],
+      file_count: "fileCount",
+      errors: ["errors", { items: "DomainError" }],
+      runtime_ms: "runtimeMs",
+      created_at: ["createdAt", { date: true }],
+      updated_at: ["updatedAt", { date: true }],
+    },
+  },
+  "GenerationResponse": { all: ["Generation", "ResponseMetadata"] },
+  "GenerationBatch": { all: [{ props: { data: ["data", { items: "Generation" }] } }, "ResponseMetadata"] },
+  "ApiKey": {
+    props: {
+      id: "id",
+      object: "object",
+      name: "name",
+      last4: "last4",
+      status: "status",
+      last_used_at: ["lastUsedAt", { date: true }],
+      created_at: ["createdAt", { date: true }],
+      updated_at: ["updatedAt", { date: true }],
+    },
+  },
+  "ApiKeyResponse": { all: ["ApiKey", "ResponseMetadata"] },
+  "RepositorySpecRevisionSource": {
+    props: { type: "type", repository: ["repository", { props: { commit_sha: "commitSha" } }] },
+  },
+  "SpecRevisionSource": {
+    one: [{ props: { type: "type", url: "url" } }, "RepositorySpecRevisionSource"],
+    tag: "type",
+    variants: { url: { props: { type: "type", url: "url" } }, repository: "RepositorySpecRevisionSource" },
+  },
+  "SpecRevision": {
+    props: {
+      id: "id",
+      object: "object",
+      project_id: "projectId",
+      spec_id: "specId",
+      format: "format",
+      file_count: "fileCount",
+      sha256: "sha256",
+      size_bytes: "sizeBytes",
+      source: ["source", { one: ["SpecRevisionSource", {}] }],
+      created_at: ["createdAt", { date: true }],
+    },
+  },
+  "SpecRevisionResponse": { all: ["SpecRevision", "ResponseMetadata"] },
+  "ProjectList": {
+    all: [
+      {
+        props: { data: ["data", { items: "Project" }], has_more: "hasMore", next_cursor: "nextCursor" },
+      },
+      "ResponseMetadata",
+    ],
+  },
+  "GenerationList": {
+    all: [
+      {
+        props: {
+          data: ["data", { items: "Generation" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
+      },
+      "ResponseMetadata",
+    ],
+  },
+  "SpecRevisionList": {
+    all: [
+      {
+        props: {
+          data: ["data", { items: "SpecRevision" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
+      },
+      "ResponseMetadata",
+    ],
+  },
+  "ApiKeyList": {
+    all: [
+      {
+        props: { data: ["data", { items: "ApiKey" }], has_more: "hasMore", next_cursor: "nextCursor" },
+      },
+      "ResponseMetadata",
+    ],
+  },
+  "DeletedProject": { all: ["ResponseMetadata"] },
+  "DeletedTarget": { all: ["ResponseMetadata"] },
+  "ErrorDetail": {
+    props: {
+      type: "type",
+      code: "code",
+      phase: "phase",
+      target_id: "targetId",
+      field: "field",
+      in: "in",
+      message: "message",
+      retryable: "retryable",
+      suggested_action: "suggestedAction",
+      docs_url: "docsUrl",
+    },
+  },
+  "TargetChecks": {
+    props: { generated: "generated", repository_required: "repositoryRequired", customer: "customer" },
   },
   "OAuthServer": {
     props: {
@@ -577,24 +881,6 @@ export const CODECS: CodecTable = {
       go_package_name: "goPackageName",
     },
   },
-  "Config": {
-    props: {
-      globals: "globals",
-      include: "include",
-      exclude: "exclude",
-      retries: ["retries", "RetryTuning"],
-      pagination: ["pagination", { values: { one: ["PaginationRule", {}] } }],
-      naming: "naming",
-      graphql: ["graphql", "GraphqlSettings"],
-      auth: ["auth", "AuthenticationConfig"],
-      cli: ["cli", "CliBehavior"],
-      mcp: ["mcp", "McpBehavior"],
-      readme: ["readme", "ReadmeBehavior"],
-      package: ["package", "PackageBehavior"],
-      docs_url: "docsUrl",
-      docs_index_url: "docsIndexUrl",
-    },
-  },
   "ProjectConfig": {
     props: {
       globals: "globals",
@@ -666,301 +952,7 @@ export const CODECS: CodecTable = {
       limit_param: "limitParam",
     },
   },
-  "Generation": {
-    props: {
-      id: "id",
-      object: "object",
-      project_id: "projectId",
-      spec_revision_id: "specRevisionId",
-      status: "status",
-      trigger: "trigger",
-      target_id: "targetId",
-      type: "type",
-      name: "name",
-      version: "version",
-      warnings: "warnings",
-      coverage: ["coverage", { one: ["GenerationCoverage", {}] }],
-      file_count: "fileCount",
-      errors: ["errors", { items: "DomainError" }],
-      runtime_ms: "runtimeMs",
-      created_at: ["createdAt", { date: true }],
-      updated_at: ["updatedAt", { date: true }],
-    },
-  },
-  "GenerationResponse": { all: ["Generation", "ResponseMetadata"] },
-  "GenerationBatch": { props: { data: ["data", { items: "Generation" }], request_id: "requestId" } },
-  "ApiKey": {
-    props: {
-      id: "id",
-      object: "object",
-      name: "name",
-      last4: "last4",
-      status: "status",
-      last_used_at: ["lastUsedAt", { date: true }],
-      created_at: ["createdAt", { date: true }],
-      updated_at: ["updatedAt", { date: true }],
-      request_id: "requestId",
-    },
-  },
-  "ApiKeyResponse": { all: ["ApiKey", "ResponseMetadata"] },
-  "RepositorySpecRevisionSource": {
-    props: { type: "type", repository: ["repository", { props: { commit_sha: "commitSha" } }] },
-  },
-  "SpecRevisionSource": {
-    one: [{ props: { type: "type", url: "url" } }, "RepositorySpecRevisionSource"],
-    tag: "type",
-    variants: { url: { props: { type: "type", url: "url" } }, repository: "RepositorySpecRevisionSource" },
-  },
-  "SpecRevision": {
-    props: {
-      id: "id",
-      object: "object",
-      project_id: "projectId",
-      spec_id: "specId",
-      format: "format",
-      file_count: "fileCount",
-      sha256: "sha256",
-      size_bytes: "sizeBytes",
-      source: ["source", { one: ["SpecRevisionSource", {}] }],
-      created_at: ["createdAt", { date: true }],
-      request_id: "requestId",
-    },
-  },
-  "SpecRevisionResponse": { all: ["SpecRevision", "ResponseMetadata"] },
-  "ProjectList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "Project" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
-  },
-  "GenerationList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "Generation" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
-  },
-  "SpecRevisionList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "SpecRevision" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
-  },
-  "ApiKeyList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "ApiKey" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
-  },
-  "DeletedProject": { props: { id: "id", object: "object", deleted: "deleted", request_id: "requestId" } },
-  "DeletedTarget": { props: { id: "id", object: "object", deleted: "deleted", request_id: "requestId" } },
-  "ErrorDetail": {
-    props: {
-      type: "type",
-      code: "code",
-      phase: "phase",
-      target_id: "targetId",
-      field: "field",
-      in: "in",
-      message: "message",
-      retryable: "retryable",
-      suggested_action: "suggestedAction",
-      docs_url: "docsUrl",
-    },
-  },
-  "TargetChecksResponse": {
-    props: { generated: "generated", repository_required: "repositoryRequired", customer: "customer" },
-  },
-  "OAuthServerResponse": {
-    props: {
-      issuer: "issuer",
-      discovery_url: "discoveryUrl",
-      authorization_url: "authorizationUrl",
-      token_url: "tokenUrl",
-      device_authorization_url: "deviceAuthorizationUrl",
-      scopes: "scopes",
-      audience: "audience",
-      resource: "resource",
-    },
-  },
-  "OAuthApplicationResponse": {
-    props: {
-      client_id: "clientId",
-      login_method: "loginMethod",
-      client_auth_method: "clientAuthMethod",
-      redirect_uri: "redirectUri",
-      organization_parameter: "organizationParameter",
-    },
-  },
-  "IdentityVerificationResponse": {
-    all: [
-      {
-        props: {
-          subject_field: "subjectField",
-          account_field: "accountField",
-          organization_field: "organizationField",
-        },
-      },
-      {
-        one: [
-          { props: { subject_field: "subjectField" } },
-          { props: { account_field: "accountField" } },
-          { props: { organization_field: "organizationField" } },
-        ],
-      },
-    ],
-  },
-  "AuthenticationEnvironmentResponse": {
-    props: {
-      oauth_application: "oauthApplication",
-      scopes: "scopes",
-      audience: "audience",
-      resource: "resource",
-    },
-  },
-  "AuthenticationConfigResponse": {
-    props: {
-      oauth_server: ["oauthServer", { one: ["OAuthServerResponse", {}] }],
-      oauth_applications: ["oauthApplications", { values: "OAuthApplicationResponse" }],
-      oauth_application: "oauthApplication",
-      identity_verification: ["identityVerification", { one: ["IdentityVerificationResponse", {}] }],
-      approval_url: "approvalUrl",
-      environments: ["environments", { values: "AuthenticationEnvironmentResponse" }],
-      credential_variables: "credentialVariables",
-      credential_parameters: "credentialParameters",
-    },
-  },
-  "TargetAuthenticationEnvironmentResponse": { props: { oauth_application: "oauthApplication" } },
-  "TargetAuthenticationConfigResponse": {
-    props: {
-      oauth_application: "oauthApplication",
-      environments: ["environments", { values: "TargetAuthenticationEnvironmentResponse" }],
-    },
-  },
-  "CliBehaviorResponse": {
-    props: {
-      command_name: "commandName",
-      changelog_url: "changelogUrl",
-      support_url: "supportUrl",
-      mcp_url: "mcpUrl",
-      skills_repo: "skillsRepo",
-    },
-  },
-  "TargetCliBehaviorResponse": {
-    props: {
-      command_name: "commandName",
-      changelog_url: "changelogUrl",
-      support_url: "supportUrl",
-      mcp_url: "mcpUrl",
-      skills_repo: "skillsRepo",
-      relay: "relay",
-      unit_tests: "unitTests",
-    },
-  },
-  "McpBehaviorResponse": {
-    props: {
-      registry_name: "registryName",
-      access: ["access", { props: { jwks_url: "jwksUrl" } }],
-      tool_mode: "toolMode",
-      instructions: "instructions",
-      tool_descriptions: "toolDescriptions",
-      reference_resolvers: "referenceResolvers",
-    },
-  },
-  "ReadmeBehaviorResponse": { props: { quickstart_operation: "quickstartOperation" } },
-  "PackageBehaviorResponse": {
-    props: {
-      title: "title",
-      homepage: "homepage",
-      license: "license",
-      license_text: "licenseText",
-      copyright: "copyright",
-      go_package_name: "goPackageName",
-    },
-  },
-  "ProjectConfigResponse": {
-    props: {
-      globals: "globals",
-      include: "include",
-      exclude: "exclude",
-      retries: ["retries", "RetryTuningResponse"],
-      pagination: ["pagination", { values: { one: ["PaginationRuleResponse", {}] } }],
-      naming: "naming",
-      auth: ["auth", "AuthenticationConfigResponse"],
-      cli: ["cli", "CliBehaviorResponse"],
-      mcp: ["mcp", "McpBehaviorResponse"],
-      readme: ["readme", "ReadmeBehaviorResponse"],
-      package: ["package", "PackageBehaviorResponse"],
-      docs_url: "docsUrl",
-      docs_index_url: "docsIndexUrl",
-    },
-  },
-  "TargetConfigResponse": {
-    props: {
-      globals: "globals",
-      include: "include",
-      exclude: "exclude",
-      retries: ["retries", "RetryTuningResponse"],
-      pagination: ["pagination", { values: { one: ["PaginationRuleResponse", {}] } }],
-      naming: "naming",
-      auth: ["auth", "TargetAuthenticationConfigResponse"],
-      cli: ["cli", "TargetCliBehaviorResponse"],
-      mcp: ["mcp", "McpBehaviorResponse"],
-      readme: ["readme", "ReadmeBehaviorResponse"],
-      package: ["package", "PackageBehaviorResponse"],
-      docs_url: "docsUrl",
-      docs_index_url: "docsIndexUrl",
-    },
-  },
-  "GraphqlSettingsResponse": {
-    props: {
-      endpoint: "endpoint",
-      environments: "environments",
-      auth: "auth",
-      api_key_header: "apiKeyHeader",
-      title: "title",
-      scalars: "scalars",
-      error_types: "errorTypes",
-      page_size: "pageSize",
-    },
-  },
-  "RetryTuningResponse": {
-    props: {
-      max_retries: "maxRetries",
-      statuses: "statuses",
-      initial_delay_ms: "initialDelayMs",
-      max_delay_ms: "maxDelayMs",
-      retry_non_idempotent: "retryNonIdempotent",
-      idempotency_header: "idempotencyHeader",
-      disabled: "disabled",
-      operations: ["operations", { values: "RetryTuningResponse" }],
-    },
-  },
-  "PaginationRuleResponse": {
-    props: {
-      style: "style",
-      items_field: "itemsField",
-      cursor_param: "cursorParam",
-      next_cursor_field: "nextCursorField",
-      has_more_field: "hasMoreField",
-      id_field: "idField",
-      page_param: "pageParam",
-      offset_param: "offsetParam",
-      limit_param: "limitParam",
-    },
-  },
-  "ErrorModel": { props: { errors: ["errors", { items: "ErrorDetail" }], request_id: "requestId" } },
+  "ErrorModel": { all: [{ props: { errors: ["errors", { items: "ErrorDetail" }] } }, "ResponseMetadata"] },
   "DraftFileHistory": { props: { change: "change", draft_differs: "draftDiffers" } },
   "DraftFile": {
     props: {
@@ -973,13 +965,16 @@ export const CODECS: CodecTable = {
     },
   },
   "DraftFileList": {
-    props: {
-      object: "object",
-      data: ["data", { items: "DraftFile" }],
-      has_more: "hasMore",
-      next_cursor: "nextCursor",
-      request_id: "requestId",
-    },
+    all: [
+      {
+        props: {
+          data: ["data", { items: "DraftFile" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
+      },
+      "ResponseMetadata",
+    ],
   },
   "DraftResolveRequest": { props: { expected_head_sha: "expectedHeadSha", resolutions: "resolutions" } },
   "GenerateProjectRequest": { props: { target_id: "targetId" } },

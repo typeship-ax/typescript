@@ -66,7 +66,7 @@ export class PackagesResource {
     return this._core.requestData<PackageCreateResponse, PackagesCreateError>({
       method: "POST",
       path: "/packages",
-      security: [{},{"apiKey":[]}],
+      security: [{},{"bearerAuth":[]}],
       headers: {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
@@ -107,7 +107,7 @@ export class PackagesResource {
     return this._core.requestData<PackageResponse, PackagesGetError>({
       method: "GET",
       path: `/packages/${encodeURIComponent(String(packageId))}`,
-      security: [{},{"apiKey":[]}],
+      security: [{},{"bearerAuth":[]}],
       headers: {
         "Package-Token": params?.packageToken === undefined ? undefined : String(params?.packageToken),
       },
@@ -144,7 +144,7 @@ export class PackagesResource {
     return this._core.requestData<Blob, PackagesDownloadError>({
       method: "GET",
       path: `/packages/${encodeURIComponent(String(packageId))}/download`,
-      security: [{},{"apiKey":[]}],
+      security: [{},{"bearerAuth":[]}],
       headers: {
         "Package-Token": params?.packageToken === undefined ? undefined : String(params?.packageToken),
       },

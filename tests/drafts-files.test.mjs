@@ -8,7 +8,7 @@ import { queryValues, startMock } from "./helper.mjs";
 test("drafts.files.list GET /drafts/{draft_id}/files", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"list\",\"data\":[{\"object\":\"draft_file\",\"path\":\"path/to/file.txt\",\"customization\":\"added\",\"conflict\":{\"type\":\"no_common_version\",\"source\":\"generation\",\"decision\":\"yours\"},\"history\":{\"change\":\"added\",\"draft_differs\":true},\"sides\":{\"base\":\"file_4k8m2v7q1p9d5h6c\",\"yours\":\"file_4k8m2v7q1p9d5h6c\",\"generated\":\"file_4k8m2v7q1p9d5h6c\"}}],\"has_more\":true,\"next_cursor\":\"example\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
-    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"apiKey":"test-token"} });
+    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
     const result = await client.drafts.files.list("test-draft_id", undefined);
     const request = mock.requests[0];
     assert.equal(request.method, "GET");

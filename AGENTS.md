@@ -23,7 +23,7 @@ petstore Spec is a runnable sample.
 - Zero runtime dependencies; everything runs on platform `fetch` (Node 22+, browsers, edge).
 
 ## Authentication
-- Bearer token: `TYPESHIP_TOKEN` env var, or the `bearerToken` client option.
+- Bearer token: `TYPESHIP_API_KEY` env var, or the `bearerToken` client option.
 
 ## Using the SDK
 ```ts

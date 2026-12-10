@@ -42,7 +42,7 @@ export class DraftsFilesResource {
     return paginate<DraftFile, DraftsFilesListError>(this._core, {
       method: "GET",
       path: `/drafts/${encodeURIComponent(String(draftId))}/files`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         filter: params?.filter,
         limit: params?.limit,

@@ -5,7 +5,7 @@
 
 
 
-## 0.28.0 (2026-12-10) (675 breaking)
+## 0.28.0 (2026-12-10) (633 breaking)
 
 ### Added
 - `specs.list()`: GET `/specs`
@@ -25,152 +25,326 @@
 ### Changed
 - `projects.create()`
   - **breaking** `body-field-type-changed`: request body.spec.diagnostic\_policy removed \(was DiagnosticPolicy\)
+  - **breaking** `body-field-type-changed`: request body.spec.graphql type changed: GraphqlSettings -&gt; GraphqlSettingsInput
+  - **breaking** `body-field-type-changed`: request body.spec.patches\[\] type changed: SpecPatch -&gt; SpecPatchInput
   - **breaking** `body-field-type-changed`: request body.spec.source.url.url removed \(was string\)
   - **breaking** `body-field-type-changed`: request body.spec.source.url.href added: string \(required\)
   - `body-field-type-changed`: request body.spec.source variant added: InlineSpecSourceInput
+  - **breaking** `body-field-type-changed`: request body.targets\[\].checks type changed: TargetChecks -&gt; TargetChecksInput
+  - **breaking** `body-field-type-changed`: request body.targets\[\].config.auth.environments.\* type changed: TargetAuthenticationEnvironment -&gt; TargetAuthenticationEnvironmentInput
   - **breaking** `body-field-type-changed`: request body.targets\[\].config.cli.update\_notice removed \(was boolean\)
   - `body-field-type-changed`: request body.targets\[\].config.cli.unit\_tests added: boolean \(optional\)
   - **breaking** `body-field-type-changed`: request body.targets\[\].config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `body-field-type-changed`: request body.targets\[\].config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
-  - **breaking** `body-field-type-changed`: request body.targets\[\].config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
+  - **breaking** `body-field-type-changed`: request body.targets\[\].config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverInput
+  - **breaking** `body-field-type-changed`: request body.targets\[\].config.package type changed: PackageBehavior -&gt; PackageBehaviorInput
+  - **breaking** `body-field-type-changed`: request body.targets\[\].config.pagination.\* type changed: PaginationRule -&gt; PaginationRuleInput
+  - **breaking** `body-field-type-changed`: request body.targets\[\].config.readme type changed: ReadmeBehavior -&gt; ReadmeBehaviorInput
+  - **breaking** `body-field-type-changed`: request body.targets\[\].config.retries.operations.\* type changed: RetryTuning -&gt; RetryTuningInput
   - `body-field-type-changed`: request body.targets\[\].config.retries.idempotency\_header added: string \(optional\)
-  - `body-field-type-changed`: request body.targets\[\].config.naming added: NamingConfig \(optional\)
+  - `body-field-type-changed`: request body.targets\[\].config.naming added: NamingConfigInput \(optional\)
   - **breaking** `body-field-type-changed`: request body.targets\[\].type enum value removed: "go\_cli"
-  - **breaking** `body-field-type-changed`: request body.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariables
-  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
-  - `body-field-type-changed`: request body.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
-  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
+  - **breaking** `body-field-type-changed`: request body.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariablesInput
+  - **breaking** `body-field-type-changed`: request body.config.auth.environments.\* type changed: AuthenticationEnvironment -&gt; AuthenticationEnvironmentInput
+  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification variant removed: IdentityVerification
+  - `body-field-type-changed`: request body.config.auth.identity\_verification variant added: IdentityVerificationInput
+  - **breaking** `body-field-type-changed`: request body.config.auth.oauth\_applications.\* type changed: OAuthApplication -&gt; OAuthApplicationInput
+  - **breaking** `body-field-type-changed`: request body.config.auth.oauth\_server type changed: OAuthServer -&gt; OAuthServerInput
   - **breaking** `body-field-type-changed`: request body.config.cli.update\_notice removed \(was boolean\)
   - **breaking** `body-field-type-changed`: request body.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
-  - **breaking** `body-field-type-changed`: request body.config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
+  - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverInput
+  - **breaking** `body-field-type-changed`: request body.config.package type changed: PackageBehavior -&gt; PackageBehaviorInput
+  - **breaking** `body-field-type-changed`: request body.config.pagination.\* type changed: PaginationRule -&gt; PaginationRuleInput
+  - **breaking** `body-field-type-changed`: request body.config.readme type changed: ReadmeBehavior -&gt; ReadmeBehaviorInput
+  - **breaking** `body-field-type-changed`: request body.config.retries.operations.\* type changed: RetryTuning -&gt; RetryTuningInput
   - `body-field-type-changed`: request body.config.retries.idempotency\_header added: string \(optional\)
-  - `body-field-type-changed`: request body.config.naming added: NamingConfig \(optional\)
-  - **breaking** `return-type-changed`: response.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariablesResponse
-  - **breaking** `return-type-changed`: response.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
-  - **breaking** `return-type-changed`: response.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
-  - `return-type-changed`: response.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
+  - `body-field-type-changed`: request body.config.naming added: NamingConfigInput \(optional\)
+  - **breaking** `return-type-changed`: response.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariables
+  - **breaking** `return-type-changed`: response.config.auth.environments.\* type changed: AuthenticationEnvironmentResponse -&gt; AuthenticationEnvironment
+  - `return-type-changed`: response.config.auth.identity\_verification variant removed: IdentityVerificationResponse
+  - **breaking** `return-type-changed`: response.config.auth.identity\_verification variant added: IdentityVerification
+  - **breaking** `return-type-changed`: response.config.auth.oauth\_applications.\* type changed: OAuthApplicationResponse -&gt; OAuthApplication
+  - **breaking** `return-type-changed`: response.config.auth.oauth\_server type changed: OAuthServerResponse -&gt; OAuthServer
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
   - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
-  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
+  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `return-type-changed`: response.config.package type changed: PackageBehaviorResponse -&gt; PackageBehavior
+  - **breaking** `return-type-changed`: response.config.pagination.\* type changed: PaginationRuleResponse -&gt; PaginationRule
+  - **breaking** `return-type-changed`: response.config.readme type changed: ReadmeBehaviorResponse -&gt; ReadmeBehavior
+  - **breaking** `return-type-changed`: response.config.retries.operations.\* type changed: RetryTuningResponse -&gt; RetryTuning
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
-  - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - `return-type-changed`: response.config.naming added: NamingConfig \(optional\)
   - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `documentation-changed`: summary or description changed
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 402.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 402 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 402 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 402.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 402.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
   - **breaking** `error-added`: 413: PayloadTooLargeError
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 422 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 422 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 422.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 422.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `projects.list()`
-  - **breaking** `return-type-changed`: response.data\[\].config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariablesResponse
-  - **breaking** `return-type-changed`: response.data\[\].config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
-  - **breaking** `return-type-changed`: response.data\[\].config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
-  - `return-type-changed`: response.data\[\].config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
-  - **breaking** `return-type-changed`: response.data\[\].config.cli.update\_notice removed \(was boolean\)
-  - **breaking** `return-type-changed`: response.data\[\].config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `return-type-changed`: response.data\[\].config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
-  - **breaking** `return-type-changed`: response.data\[\].config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
-  - `return-type-changed`: response.data\[\].config.retries.idempotency\_header added: string \(optional\)
-  - `return-type-changed`: response.data\[\].config.naming added: NamingConfigResponse \(optional\)
-  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ object: ListObject; data: Project\[\]; /\*\* Whether anothe...
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.data removed \(was Project\[\]\)
+  - **breaking** `return-type-changed`: response.has\_more removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.next\_cursor removed \(was string \| null\)
+  - **breaking** `return-type-changed`: response.object removed \(was ListObject\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `projects.get()`
-  - **breaking** `return-type-changed`: response.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariablesResponse
-  - **breaking** `return-type-changed`: response.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
-  - **breaking** `return-type-changed`: response.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
-  - `return-type-changed`: response.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
+  - **breaking** `return-type-changed`: response.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariables
+  - **breaking** `return-type-changed`: response.config.auth.environments.\* type changed: AuthenticationEnvironmentResponse -&gt; AuthenticationEnvironment
+  - `return-type-changed`: response.config.auth.identity\_verification variant removed: IdentityVerificationResponse
+  - **breaking** `return-type-changed`: response.config.auth.identity\_verification variant added: IdentityVerification
+  - **breaking** `return-type-changed`: response.config.auth.oauth\_applications.\* type changed: OAuthApplicationResponse -&gt; OAuthApplication
+  - **breaking** `return-type-changed`: response.config.auth.oauth\_server type changed: OAuthServerResponse -&gt; OAuthServer
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
   - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
-  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
+  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `return-type-changed`: response.config.package type changed: PackageBehaviorResponse -&gt; PackageBehavior
+  - **breaking** `return-type-changed`: response.config.pagination.\* type changed: PaginationRuleResponse -&gt; PaginationRule
+  - **breaking** `return-type-changed`: response.config.readme type changed: ReadmeBehaviorResponse -&gt; ReadmeBehavior
+  - **breaking** `return-type-changed`: response.config.retries.operations.\* type changed: RetryTuningResponse -&gt; RetryTuning
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
-  - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - `return-type-changed`: response.config.naming added: NamingConfig \(optional\)
   - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - **breaking** `error-added`: 400: BadRequestError
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `projects.update()`
   - `param-added`: request parameter.Idempotency-Key added: string \(optional\)
-  - **breaking** `body-field-type-changed`: request body.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariables
-  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
-  - `body-field-type-changed`: request body.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
-  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
+  - **breaking** `body-field-type-changed`: request body.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariablesInput
+  - **breaking** `body-field-type-changed`: request body.config.auth.environments.\* type changed: AuthenticationEnvironment -&gt; AuthenticationEnvironmentInput
+  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification variant removed: IdentityVerification
+  - `body-field-type-changed`: request body.config.auth.identity\_verification variant added: IdentityVerificationInput
+  - **breaking** `body-field-type-changed`: request body.config.auth.oauth\_applications.\* type changed: OAuthApplication -&gt; OAuthApplicationInput
+  - **breaking** `body-field-type-changed`: request body.config.auth.oauth\_server type changed: OAuthServer -&gt; OAuthServerInput
   - **breaking** `body-field-type-changed`: request body.config.cli.update\_notice removed \(was boolean\)
   - **breaking** `body-field-type-changed`: request body.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
-  - **breaking** `body-field-type-changed`: request body.config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
+  - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverInput
+  - **breaking** `body-field-type-changed`: request body.config.package type changed: PackageBehavior -&gt; PackageBehaviorInput
+  - **breaking** `body-field-type-changed`: request body.config.pagination.\* type changed: PaginationRule -&gt; PaginationRuleInput
+  - **breaking** `body-field-type-changed`: request body.config.readme type changed: ReadmeBehavior -&gt; ReadmeBehaviorInput
+  - **breaking** `body-field-type-changed`: request body.config.retries.operations.\* type changed: RetryTuning -&gt; RetryTuningInput
   - `body-field-type-changed`: request body.config.retries.idempotency\_header added: string \(optional\)
-  - `body-field-type-changed`: request body.config.naming added: NamingConfig \(optional\)
-  - **breaking** `return-type-changed`: response.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariablesResponse
-  - **breaking** `return-type-changed`: response.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
-  - **breaking** `return-type-changed`: response.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
-  - `return-type-changed`: response.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
+  - `body-field-type-changed`: request body.config.naming added: NamingConfigInput \(optional\)
+  - **breaking** `return-type-changed`: response.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariables
+  - **breaking** `return-type-changed`: response.config.auth.environments.\* type changed: AuthenticationEnvironmentResponse -&gt; AuthenticationEnvironment
+  - `return-type-changed`: response.config.auth.identity\_verification variant removed: IdentityVerificationResponse
+  - **breaking** `return-type-changed`: response.config.auth.identity\_verification variant added: IdentityVerification
+  - **breaking** `return-type-changed`: response.config.auth.oauth\_applications.\* type changed: OAuthApplicationResponse -&gt; OAuthApplication
+  - **breaking** `return-type-changed`: response.config.auth.oauth\_server type changed: OAuthServerResponse -&gt; OAuthServer
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
   - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
-  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
+  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `return-type-changed`: response.config.package type changed: PackageBehaviorResponse -&gt; PackageBehavior
+  - **breaking** `return-type-changed`: response.config.pagination.\* type changed: PaginationRuleResponse -&gt; PaginationRule
+  - **breaking** `return-type-changed`: response.config.readme type changed: ReadmeBehaviorResponse -&gt; ReadmeBehavior
+  - **breaking** `return-type-changed`: response.config.retries.operations.\* type changed: RetryTuningResponse -&gt; RetryTuning
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
-  - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - `return-type-changed`: response.config.naming added: NamingConfig \(optional\)
   - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 402.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 412.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 402 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 402 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 402.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 402.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 412 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 412 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 412.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 412.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 422 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 422 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 422.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 422.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 502 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 502 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 502.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 502.request\_id removed \(was RequestId\)
 - `projects.delete()`
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 412.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ id: ProjectId; object: "project" \| \(string &amp; \{\}\); delet...
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.deleted removed \(was true\)
+  - **breaking** `return-type-changed`: response.id removed \(was ProjectId\)
+  - **breaking** `return-type-changed`: response.object removed \(was "project" \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 412 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 412 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 412.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 412.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 502 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 502 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 502.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 502.request\_id removed \(was RequestId\)
 - `projects.generate()`
-  - **breaking** `return-type-changed`: response.data\[\].coverage.generated removed \(was number\)
-  - **breaking** `return-type-changed`: response.data\[\].coverage.omitted removed \(was number\)
-  - **breaking** `return-type-changed`: response.data\[\].coverage.total removed \(was number\)
-  - `return-type-changed`: response.data\[\].coverage.generated\_count added: number \(required\)
-  - `return-type-changed`: response.data\[\].coverage.omitted\_count added: number \(required\)
-  - `return-type-changed`: response.data\[\].coverage.total\_count added: number \(required\)
-  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
-  - `return-type-changed`: response.data\[\].errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `return-type-changed`: response.data\[\].type enum value removed: "go\_cli"
-  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 402.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 413.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ object: ListObject; data: Generation\[\]; \}
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.data removed \(was Generation\[\]\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 402 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 402 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 402.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 402.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 413 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 413 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 413.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 413.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 422 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 422 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 422.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 422.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 502 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 502 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 502.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 502.request\_id removed \(was RequestId\)
 - `specs.get()`
   - **breaking** `return-type-changed`: response type changed: Spec -&gt; SpecResponse
   - `return-type-changed`: response intersection added: ResponseMetadata
@@ -188,15 +362,32 @@
   - **breaking** `return-type-changed`: response.source removed \(was SpecSource\)
   - **breaking** `return-type-changed`: response.updated\_at removed \(was string\)
   - **breaking** `error-added`: 400: BadRequestError
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `specs.update()`
   - **breaking** `body-field-type-changed`: request body.source.url.url removed \(was string\)
   - **breaking** `body-field-type-changed`: request body.source.url.href added: string \(required\)
   - `body-field-type-changed`: request body.source variant added: InlineSpecSourceInput
+  - **breaking** `body-field-type-changed`: request body.patches\[\] type changed: SpecPatch -&gt; SpecPatchInput
+  - **breaking** `body-field-type-changed`: request body.graphql type changed: GraphqlSettings -&gt; GraphqlSettingsInput
   - **breaking** `body-field-removed`: request body.diagnostic\_policy removed \(was DiagnosticPolicy\)
   - **breaking** `return-type-changed`: response type changed: Spec -&gt; SpecWriteResponse
   - `return-type-changed`: response intersection added: \{ /\*\* \* The Generations that will apply this write, one p...
@@ -215,16 +406,43 @@
   - **breaking** `return-type-changed`: response.source removed \(was SpecSource\)
   - **breaking** `return-type-changed`: response.updated\_at removed \(was string\)
   - `documentation-changed`: summary or description changed
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 412.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 412 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 412 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 412.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 412.request\_id removed \(was RequestId\)
   - **breaking** `error-added`: 413: PayloadTooLargeError
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 422 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 422 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 422.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 422.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
   - **breaking** `error-added`: 502: BadGatewayError
 - `specs.refresh()`
   - **breaking** `return-type-changed`: response type changed: Spec -&gt; SpecWriteResponse
@@ -244,32 +462,76 @@
   - **breaking** `return-type-changed`: response.source removed \(was SpecSource\)
   - **breaking** `return-type-changed`: response.updated\_at removed \(was string\)
   - `documentation-changed`: summary or description changed
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
   - **breaking** `error-added`: 413: PayloadTooLargeError
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 422 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 422 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 422.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 422.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 502 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 502 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 502.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 502.request\_id removed \(was RequestId\)
 - `specRevisions.list()`
   - `param-added`: request parameter.project\_id added: ProjectId \(optional\)
-  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].diagnostic\_summary removed \(was DiagnosticSummary\)
-  - **breaking** `return-type-changed`: response.data\[\].diagnostics removed \(was Diagnostic\[\]\)
-  - **breaking** `return-type-changed`: response.data\[\].patch\_diagnostics removed \(was DiagnosticWarning\[\]\)
-  - **breaking** `return-type-changed`: response.data\[\].source.repository.commit\_sha variant added: GitSha
-  - **breaking** `return-type-changed`: response.data\[\].source.repository.commit\_sha variant added: null
-  - **breaking** `return-type-changed`: response.data\[\].source.url.url removed \(was string\)
-  - `return-type-changed`: response.data\[\].source.url.href added: string \(required\)
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ object: ListObject; data: SpecRevision\[\]; /\*\* Whether a...
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.data removed \(was SpecRevision\[\]\)
+  - **breaking** `return-type-changed`: response.has\_more removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.next\_cursor removed \(was string \| null\)
+  - **breaking** `return-type-changed`: response.object removed \(was ListObject\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `specRevisions.get()`
   - **breaking** `param-removed`: request parameter.include removed \(was "diagnostics"\)
   - **breaking** `param-removed`: request parameter.filter removed \(was "blocking" \| "introduced"\)
@@ -277,33 +539,62 @@
   - **breaking** `return-type-changed`: response.diagnostic\_summary removed \(was DiagnosticSummary\)
   - **breaking** `return-type-changed`: response.diagnostics removed \(was Diagnostic\[\]\)
   - **breaking** `return-type-changed`: response.patch\_diagnostics removed \(was DiagnosticWarning\[\]\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - **breaking** `return-type-changed`: response.source.repository.commit\_sha variant added: GitSha
   - **breaking** `return-type-changed`: response.source.repository.commit\_sha variant added: null
   - **breaking** `return-type-changed`: response.source.url.url removed \(was string\)
   - `return-type-changed`: response.source.url.href added: string \(required\)
   - `documentation-changed`: summary or description changed
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `targets.create()`
   - **breaking** `body-field-type-changed`: request body.type enum value removed: "go\_cli"
+  - **breaking** `body-field-type-changed`: request body.checks type changed: TargetChecks -&gt; TargetChecksInput
+  - **breaking** `body-field-type-changed`: request body.config.auth.environments.\* type changed: TargetAuthenticationEnvironment -&gt; TargetAuthenticationEnvironmentInput
   - **breaking** `body-field-type-changed`: request body.config.cli.update\_notice removed \(was boolean\)
   - `body-field-type-changed`: request body.config.cli.unit\_tests added: boolean \(optional\)
   - **breaking** `body-field-type-changed`: request body.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
-  - **breaking** `body-field-type-changed`: request body.config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
+  - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverInput
+  - **breaking** `body-field-type-changed`: request body.config.package type changed: PackageBehavior -&gt; PackageBehaviorInput
+  - **breaking** `body-field-type-changed`: request body.config.pagination.\* type changed: PaginationRule -&gt; PaginationRuleInput
+  - **breaking** `body-field-type-changed`: request body.config.readme type changed: ReadmeBehavior -&gt; ReadmeBehaviorInput
+  - **breaking** `body-field-type-changed`: request body.config.retries.operations.\* type changed: RetryTuning -&gt; RetryTuningInput
   - `body-field-type-changed`: request body.config.retries.idempotency\_header added: string \(optional\)
-  - `body-field-type-changed`: request body.config.naming added: NamingConfig \(optional\)
+  - `body-field-type-changed`: request body.config.naming added: NamingConfigInput \(optional\)
+  - **breaking** `return-type-changed`: response.checks type changed: TargetChecksResponse -&gt; TargetChecks
+  - **breaking** `return-type-changed`: response.config.auth.environments.\* type changed: TargetAuthenticationEnvironmentResponse -&gt; TargetAuthenticationEnvironment
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
   - `return-type-changed`: response.config.cli.unit\_tests added: boolean \(optional\)
   - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
-  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
+  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `return-type-changed`: response.config.package type changed: PackageBehaviorResponse -&gt; PackageBehavior
+  - **breaking** `return-type-changed`: response.config.pagination.\* type changed: PaginationRuleResponse -&gt; PaginationRule
+  - **breaking** `return-type-changed`: response.config.readme type changed: ReadmeBehaviorResponse -&gt; ReadmeBehavior
+  - **breaking** `return-type-changed`: response.config.retries.operations.\* type changed: RetryTuningResponse -&gt; RetryTuning
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
-  - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - `return-type-changed`: response.config.naming added: NamingConfig \(optional\)
   - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.deliveries\[\].created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
@@ -311,51 +602,93 @@
   - **breaking** `return-type-changed`: response.deliveries\[\].last\_event.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.dependency removed \(was TargetDependency \| null\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - `return-type-changed`: response.type enum value removed: "go\_cli"
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `documentation-changed`: summary or description changed
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 402.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 402 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 402 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 402.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 402.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 422 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 422 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 422.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 422.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `targets.list()`
   - `param-added`: request parameter.status added: "active" \| "disabled" \(optional\)
   - `param-added`: request parameter.type added: TargetType \(optional\)
-  - **breaking** `return-type-changed`: response.data\[\].config.cli.update\_notice removed \(was boolean\)
-  - `return-type-changed`: response.data\[\].config.cli.unit\_tests added: boolean \(optional\)
-  - **breaking** `return-type-changed`: response.data\[\].config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `return-type-changed`: response.data\[\].config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
-  - **breaking** `return-type-changed`: response.data\[\].config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
-  - `return-type-changed`: response.data\[\].config.retries.idempotency\_header added: string \(optional\)
-  - `return-type-changed`: response.data\[\].config.naming added: NamingConfigResponse \(optional\)
-  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].deliveries\[\].created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].deliveries\[\].updated\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].deliveries\[\].created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].deliveries\[\].last\_event.created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].deliveries\[\].updated\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].dependency removed \(was TargetDependency \| null\)
-  - `return-type-changed`: response.data\[\].type enum value removed: "go\_cli"
-  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ object: ListObject; data: Target\[\]; hasMore: boolean; n...
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.data removed \(was Target\[\]\)
+  - **breaking** `return-type-changed`: response.has\_more removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.next\_cursor removed \(was string \| null\)
+  - **breaking** `return-type-changed`: response.object removed \(was ListObject\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `targets.get()`
+  - **breaking** `return-type-changed`: response.checks type changed: TargetChecksResponse -&gt; TargetChecks
+  - **breaking** `return-type-changed`: response.config.auth.environments.\* type changed: TargetAuthenticationEnvironmentResponse -&gt; TargetAuthenticationEnvironment
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
   - `return-type-changed`: response.config.cli.unit\_tests added: boolean \(optional\)
   - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
-  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
+  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `return-type-changed`: response.config.package type changed: PackageBehaviorResponse -&gt; PackageBehavior
+  - **breaking** `return-type-changed`: response.config.pagination.\* type changed: PaginationRuleResponse -&gt; PaginationRule
+  - **breaking** `return-type-changed`: response.config.readme type changed: ReadmeBehaviorResponse -&gt; ReadmeBehavior
+  - **breaking** `return-type-changed`: response.config.retries.operations.\* type changed: RetryTuningResponse -&gt; RetryTuning
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
-  - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - `return-type-changed`: response.config.naming added: NamingConfig \(optional\)
   - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.deliveries\[\].created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
@@ -363,30 +696,56 @@
   - **breaking** `return-type-changed`: response.deliveries\[\].last\_event.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.dependency removed \(was TargetDependency \| null\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - `return-type-changed`: response.type enum value removed: "go\_cli"
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - **breaking** `error-added`: 400: BadRequestError
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `targets.update()`
   - `param-added`: request parameter.Idempotency-Key added: string \(optional\)
+  - **breaking** `body-field-type-changed`: request body.checks type changed: TargetChecks -&gt; TargetChecksInput
+  - **breaking** `body-field-type-changed`: request body.config.auth.environments.\* type changed: TargetAuthenticationEnvironment -&gt; TargetAuthenticationEnvironmentInput
   - **breaking** `body-field-type-changed`: request body.config.cli.update\_notice removed \(was boolean\)
   - `body-field-type-changed`: request body.config.cli.unit\_tests added: boolean \(optional\)
   - **breaking** `body-field-type-changed`: request body.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
-  - **breaking** `body-field-type-changed`: request body.config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
+  - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverInput
+  - **breaking** `body-field-type-changed`: request body.config.package type changed: PackageBehavior -&gt; PackageBehaviorInput
+  - **breaking** `body-field-type-changed`: request body.config.pagination.\* type changed: PaginationRule -&gt; PaginationRuleInput
+  - **breaking** `body-field-type-changed`: request body.config.readme type changed: ReadmeBehavior -&gt; ReadmeBehaviorInput
+  - **breaking** `body-field-type-changed`: request body.config.retries.operations.\* type changed: RetryTuning -&gt; RetryTuningInput
   - `body-field-type-changed`: request body.config.retries.idempotency\_header added: string \(optional\)
-  - `body-field-type-changed`: request body.config.naming added: NamingConfig \(optional\)
+  - `body-field-type-changed`: request body.config.naming added: NamingConfigInput \(optional\)
+  - **breaking** `return-type-changed`: response.checks type changed: TargetChecksResponse -&gt; TargetChecks
+  - **breaking** `return-type-changed`: response.config.auth.environments.\* type changed: TargetAuthenticationEnvironmentResponse -&gt; TargetAuthenticationEnvironment
   - **breaking** `return-type-changed`: response.config.cli.update\_notice removed \(was boolean\)
   - `return-type-changed`: response.config.cli.unit\_tests added: boolean \(optional\)
   - **breaking** `return-type-changed`: response.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolverResponse
-  - **breaking** `return-type-changed`: response.config.retries.operations type changed: Record&lt;string, RetryTuningResponse&gt; -&gt; \{ \[key: string\]: RetryTuningResponse \}
+  - **breaking** `return-type-changed`: response.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
+  - **breaking** `return-type-changed`: response.config.package type changed: PackageBehaviorResponse -&gt; PackageBehavior
+  - **breaking** `return-type-changed`: response.config.pagination.\* type changed: PaginationRuleResponse -&gt; PaginationRule
+  - **breaking** `return-type-changed`: response.config.readme type changed: ReadmeBehaviorResponse -&gt; ReadmeBehavior
+  - **breaking** `return-type-changed`: response.config.retries.operations.\* type changed: RetryTuningResponse -&gt; RetryTuning
   - `return-type-changed`: response.config.retries.idempotency\_header added: string \(optional\)
-  - `return-type-changed`: response.config.naming added: NamingConfigResponse \(optional\)
+  - `return-type-changed`: response.config.naming added: NamingConfig \(optional\)
   - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.deliveries\[\].created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
@@ -394,29 +753,93 @@
   - **breaking** `return-type-changed`: response.deliveries\[\].last\_event.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.deliveries\[\].updated\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.dependency removed \(was TargetDependency \| null\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - `return-type-changed`: response.type enum value removed: "go\_cli"
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - `documentation-changed`: summary or description changed
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 402.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 412.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 402 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 402 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 402.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 402.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 412 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 412 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 412.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 412.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 422 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 422 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 422.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 422.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 502 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 502 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 502.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 502.request\_id removed \(was RequestId\)
 - `targets.delete()`
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 412.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ id: TargetId; object: "target" \| \(string &amp; \{\}\); deleted...
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.deleted removed \(was true\)
+  - **breaking** `return-type-changed`: response.id removed \(was TargetId\)
+  - **breaking** `return-type-changed`: response.object removed \(was "target" \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 412 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 412 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 412.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 412.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `targets.adopt()`
   - **breaking** `return-type-changed`: response.approvals\[\].approved\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.approvals\[\].approved\_sha type changed: string -&gt; GitSha
@@ -434,82 +857,269 @@
   - **breaking** `return-type-changed`: response.publications\[\].finished\_at type changed: string \| null -&gt; Date \| null
   - **breaking** `return-type-changed`: response.publications\[\].started\_at type changed: string \| null -&gt; Date \| null
   - **breaking** `return-type-changed`: response.publications\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.repository type changed: RepositoryReferenceResponse -&gt; RepositoryReference
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 422 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 422 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 422.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 422.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `deliveries.create()`
-  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.last\_event.created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - **breaking** `return-type-changed`: response variant added: HostedMcpDeliveryResponse
+  - **breaking** `return-type-changed`: response variant added: RepositoryDeliveryResponse
+  - **breaking** `return-type-changed`: response.created\_at removed \(was string\)
+  - **breaking** `return-type-changed`: response.hosted\_mcp removed \(was HostedMcpDeliverySettings\)
+  - **breaking** `return-type-changed`: response.id removed \(was DeliveryId\)
+  - **breaking** `return-type-changed`: response.issues removed \(was RepositoryDeliveryIssue\[\]\)
+  - **breaking** `return-type-changed`: response.last\_event removed \(was RepositoryDeliveryEvent \| null\)
+  - **breaking** `return-type-changed`: response.object removed \(was "delivery" \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.repository removed \(was RepositoryDeliverySettings\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - **breaking** `return-type-changed`: response.required\_checks removed \(was string\[\]\)
+  - **breaking** `return-type-changed`: response.status removed \(was \("active" \| "action\_required" \| "disabled"\) \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.target\_id removed \(was TargetId\)
+  - **breaking** `return-type-changed`: response.type removed \(was \("repository" \| "hosted\_mcp"\) \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.updated\_at removed \(was string\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
   - **breaking** `error-added`: 402: PaymentRequiredError
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 422 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 422 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 422.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 422.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 502 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 502 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 502.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 502.request\_id removed \(was RequestId\)
 - `deliveries.list()`
   - `param-added`: request parameter.project\_id added: ProjectId \(optional\)
   - `param-added`: request parameter.status added: "active" \| "action\_required" \| "disabled" \(optional\)
   - `param-added`: request parameter.type added: "repository" \| "hosted\_mcp" \(optional\)
-  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].last\_event.created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ object: ListObject; data: Delivery\[\]; hasMore: boolean;...
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.data removed \(was Delivery\[\]\)
+  - **breaking** `return-type-changed`: response.has\_more removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.next\_cursor removed \(was string \| null\)
+  - **breaking** `return-type-changed`: response.object removed \(was ListObject\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `deliveries.get()`
-  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.last\_event.created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response variant added: HostedMcpDeliveryResponse
+  - **breaking** `return-type-changed`: response variant added: RepositoryDeliveryResponse
+  - **breaking** `return-type-changed`: response.created\_at removed \(was string\)
+  - **breaking** `return-type-changed`: response.hosted\_mcp removed \(was HostedMcpDeliverySettings\)
+  - **breaking** `return-type-changed`: response.id removed \(was DeliveryId\)
+  - **breaking** `return-type-changed`: response.issues removed \(was RepositoryDeliveryIssue\[\]\)
+  - **breaking** `return-type-changed`: response.last\_event removed \(was RepositoryDeliveryEvent \| null\)
+  - **breaking** `return-type-changed`: response.object removed \(was "delivery" \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.repository removed \(was RepositoryDeliverySettings\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - **breaking** `return-type-changed`: response.required\_checks removed \(was string\[\]\)
+  - **breaking** `return-type-changed`: response.status removed \(was \("active" \| "action\_required" \| "disabled"\) \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.target\_id removed \(was TargetId\)
+  - **breaking** `return-type-changed`: response.type removed \(was \("repository" \| "hosted\_mcp"\) \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.updated\_at removed \(was string\)
   - **breaking** `error-added`: 400: BadRequestError
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `deliveries.update()`
   - `param-added`: request parameter.Idempotency-Key added: string \(optional\)
-  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.last\_event.created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - **breaking** `return-type-changed`: response variant added: HostedMcpDeliveryResponse
+  - **breaking** `return-type-changed`: response variant added: RepositoryDeliveryResponse
+  - **breaking** `return-type-changed`: response.created\_at removed \(was string\)
+  - **breaking** `return-type-changed`: response.hosted\_mcp removed \(was HostedMcpDeliverySettings\)
+  - **breaking** `return-type-changed`: response.id removed \(was DeliveryId\)
+  - **breaking** `return-type-changed`: response.issues removed \(was RepositoryDeliveryIssue\[\]\)
+  - **breaking** `return-type-changed`: response.last\_event removed \(was RepositoryDeliveryEvent \| null\)
+  - **breaking** `return-type-changed`: response.object removed \(was "delivery" \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.repository removed \(was RepositoryDeliverySettings\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - **breaking** `return-type-changed`: response.required\_checks removed \(was string\[\]\)
+  - **breaking** `return-type-changed`: response.status removed \(was \("active" \| "action\_required" \| "disabled"\) \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.target\_id removed \(was TargetId\)
+  - **breaking** `return-type-changed`: response.type removed \(was \("repository" \| "hosted\_mcp"\) \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.updated\_at removed \(was string\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
   - **breaking** `error-added`: 402: PaymentRequiredError
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 412.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 412 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 412 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 412.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 412.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 422 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 422 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 422.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 422.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 502 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 502 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 502.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 502.request\_id removed \(was RequestId\)
 - `deliveries.delete()`
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ id: DeliveryId; object: "delivery" \| \(string &amp; \{\}\); del...
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.deleted removed \(was true\)
+  - **breaking** `return-type-changed`: response.id removed \(was DeliveryId\)
+  - **breaking** `return-type-changed`: response.object removed \(was "delivery" \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
   - **breaking** `error-added`: 402: PaymentRequiredError
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 412.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 412 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 412 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 412.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 412.request\_id removed \(was RequestId\)
   - **breaking** `error-added`: 422: UnprocessableEntityError
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 502 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 502 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 502.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 502.request\_id removed \(was RequestId\)
 - `generations.get()`
   - **breaking** `return-type-changed`: response.coverage.generated removed \(was number\)
   - **breaking** `return-type-changed`: response.coverage.omitted removed \(was number\)
@@ -522,64 +1132,94 @@
   - `return-type-changed`: response.type enum value removed: "go\_cli"
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - **breaking** `error-added`: 400: BadRequestError
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `generations.list()`
   - `param-added`: request parameter.type added: TargetType \(optional\)
-  - **breaking** `return-type-changed`: response.data\[\].coverage.generated removed \(was number\)
-  - **breaking** `return-type-changed`: response.data\[\].coverage.omitted removed \(was number\)
-  - **breaking** `return-type-changed`: response.data\[\].coverage.total removed \(was number\)
-  - `return-type-changed`: response.data\[\].coverage.generated\_count added: number \(required\)
-  - `return-type-changed`: response.data\[\].coverage.omitted\_count added: number \(required\)
-  - `return-type-changed`: response.data\[\].coverage.total\_count added: number \(required\)
-  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
-  - `return-type-changed`: response.data\[\].errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `return-type-changed`: response.data\[\].type enum value removed: "go\_cli"
-  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ object: ListObject; data: Generation\[\]; /\*\* Whether ano...
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.data removed \(was Generation\[\]\)
+  - **breaking** `return-type-changed`: response.has\_more removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.next\_cursor removed \(was string \| null\)
+  - **breaking** `return-type-changed`: response.object removed \(was ListObject\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `drafts.list()`
   - `param-added`: request parameter.project\_id added: ProjectId \(optional\)
   - **breaking** `param-type-changed`: request parameter.status enum value removed: "working"
   - `param-type-changed`: request parameter.status enum value added: "running"
-  - `return-type-changed`: response.data\[\].changes.breaking\_count is now required
-  - **breaking** `return-type-changed`: response.data\[\].checks\[\].commit\_sha type changed: string -&gt; GitSha
-  - **breaking** `return-type-changed`: response.data\[\].checks\[\].observed\_at type changed: string \| null -&gt; Date \| null
-  - `return-type-changed`: response.data\[\].checks\[\].status enum value removed: "pending"
-  - **breaking** `return-type-changed`: response.data\[\].checks\[\].status enum value added: "queued"
-  - **breaking** `return-type-changed`: response.data\[\].conflicts removed \(was DraftConflicts \| null\)
-  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].customized\_files removed \(was number \| null\)
-  - `return-type-changed`: response.data\[\].errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - **breaking** `return-type-changed`: response.data\[\].head\_sha variant added: GitSha
-  - **breaking** `return-type-changed`: response.data\[\].head\_sha variant added: null
-  - **breaking** `return-type-changed`: response.data\[\].history\_recovery.default\_sha type changed: string -&gt; GitSha
-  - **breaking** `return-type-changed`: response.data\[\].history\_recovery.head\_sha variant added: GitSha
-  - **breaking** `return-type-changed`: response.data\[\].history\_recovery.head\_sha variant added: null
-  - **breaking** `return-type-changed`: response.data\[\].history\_recovery is now optional
-  - `return-type-changed`: response.data\[\].status enum value removed: "working"
-  - **breaking** `return-type-changed`: response.data\[\].status enum value added: "running"
-  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].version removed \(was DraftVersion \| null\)
-  - `return-type-changed`: response.data\[\].conflict\_count added: number \(required\)
-  - `return-type-changed`: response.data\[\].conflict\_decided\_count added: number \(required\)
-  - `return-type-changed`: response.data\[\].customized\_file\_count added: number \| null \(required\)
-  - `return-type-changed`: response.data\[\].version\_bump\_required added: \("major" \| "minor" \| "patch" \| null\) \| \(string &amp; \{\}\) \| null \(required\)
-  - `return-type-changed`: response.data\[\].version\_correct added: boolean \| null \(required\)
-  - `return-type-changed`: response.data\[\].version\_previous added: string \| null \(required\)
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ object: ListObject; data: Draft\[\]; hasMore: boolean; ne...
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.data removed \(was Draft\[\]\)
+  - **breaking** `return-type-changed`: response.has\_more removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.next\_cursor removed \(was string \| null\)
+  - **breaking** `return-type-changed`: response.object removed \(was ListObject\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `drafts.get()`
   - `param-added`: request parameter.include added: Array&lt;"changelog" \| "history\_recovery"&gt; \(optional\)
   - `return-type-changed`: response.changes.breaking\_count is now required
@@ -597,6 +1237,7 @@
   - **breaking** `return-type-changed`: response.history\_recovery.head\_sha variant added: GitSha
   - **breaking** `return-type-changed`: response.history\_recovery.head\_sha variant added: null
   - **breaking** `return-type-changed`: response.history\_recovery is now optional
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - `return-type-changed`: response.status enum value removed: "working"
   - **breaking** `return-type-changed`: response.status enum value added: "running"
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
@@ -609,11 +1250,26 @@
   - `return-type-changed`: response.version\_previous added: string \| null \(required\)
   - `documentation-changed`: summary or description changed
   - **breaking** `error-added`: 400: BadRequestError
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `drafts.update()`
   - `param-added`: request parameter.Idempotency-Key added: string \(optional\)
   - `return-type-changed`: response.changes.breaking\_count is now required
@@ -631,6 +1287,7 @@
   - **breaking** `return-type-changed`: response.history\_recovery.head\_sha variant added: GitSha
   - **breaking** `return-type-changed`: response.history\_recovery.head\_sha variant added: null
   - **breaking** `return-type-changed`: response.history\_recovery is now optional
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - `return-type-changed`: response.status enum value removed: "working"
   - **breaking** `return-type-changed`: response.status enum value added: "running"
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
@@ -641,16 +1298,46 @@
   - `return-type-changed`: response.version\_bump\_required added: \("major" \| "minor" \| "patch" \| null\) \| \(string &amp; \{\}\) \| null \(required\)
   - `return-type-changed`: response.version\_correct added: boolean \| null \(required\)
   - `return-type-changed`: response.version\_previous added: string \| null \(required\)
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 412.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 412 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 412 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 412.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 412.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 422 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 422 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 422.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 422.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 502 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 502 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 502.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 502.request\_id removed \(was RequestId\)
 - `drafts.resolve()`
   - **breaking** `body-field-type-changed`: request body.expected\_head\_sha type changed: string -&gt; GitShaInput
   - **breaking** `body-field-type-changed`: request body.resolutions\[\] type changed: \{ path: string; /\*\* Keep that version of the file exactly... -&gt; DraftKeepDecision
@@ -676,6 +1363,7 @@
   - **breaking** `return-type-changed`: response.history\_recovery.head\_sha variant added: GitSha
   - **breaking** `return-type-changed`: response.history\_recovery.head\_sha variant added: null
   - **breaking** `return-type-changed`: response.history\_recovery is now optional
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - `return-type-changed`: response.status enum value removed: "working"
   - **breaking** `return-type-changed`: response.status enum value added: "running"
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
@@ -687,13 +1375,34 @@
   - `return-type-changed`: response.version\_correct added: boolean \| null \(required\)
   - `return-type-changed`: response.version\_previous added: string \| null \(required\)
   - `documentation-changed`: summary or description changed
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `drafts.recover()`
   - **breaking** `body-field-type-changed`: request body.expected\_default\_sha type changed: string -&gt; GitShaInput
   - `body-field-type-changed`: request body.expected\_head\_sha variant added: GitShaInput
@@ -713,6 +1422,7 @@
   - **breaking** `return-type-changed`: response.history\_recovery.head\_sha variant added: GitSha
   - **breaking** `return-type-changed`: response.history\_recovery.head\_sha variant added: null
   - **breaking** `return-type-changed`: response.history\_recovery is now optional
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - `return-type-changed`: response.status enum value removed: "working"
   - **breaking** `return-type-changed`: response.status enum value added: "running"
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
@@ -724,39 +1434,68 @@
   - `return-type-changed`: response.version\_correct added: boolean \| null \(required\)
   - `return-type-changed`: response.version\_previous added: string \| null \(required\)
   - `documentation-changed`: summary or description changed
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `releases.list()`
   - `param-added`: request parameter.project\_id added: ProjectId \(optional\)
   - `param-added`: request parameter.release\_channel added: "stable" \| "prerelease" \(optional\)
-  - **breaking** `return-type-changed`: response.data\[\].approvals\[\].approved\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].approvals\[\].approved\_sha type changed: string -&gt; GitSha
-  - `return-type-changed`: response.data\[\].approvals\[\].source enum values removed: "draft\_pr", "source\_pr"
-  - **breaking** `return-type-changed`: response.data\[\].approvals\[\].source enum values added: "draft\_pull\_request", "source\_pull\_request"
-  - **breaking** `return-type-changed`: response.data\[\].checks\[\].commit\_sha type changed: string -&gt; GitSha
-  - **breaking** `return-type-changed`: response.data\[\].checks\[\].observed\_at type changed: string \| null -&gt; Date \| null
-  - `return-type-changed`: response.data\[\].checks\[\].status enum value removed: "pending"
-  - **breaking** `return-type-changed`: response.data\[\].checks\[\].status enum value added: "queued"
-  - **breaking** `return-type-changed`: response.data\[\].commit\_sha type changed: string -&gt; GitSha
-  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].import\_provenance.imported\_at type changed: string \| null -&gt; Date \| null
-  - **breaking** `return-type-changed`: response.data\[\].publications\[\].created\_at type changed: string -&gt; Date
-  - `return-type-changed`: response.data\[\].publications\[\].errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - **breaking** `return-type-changed`: response.data\[\].publications\[\].finished\_at type changed: string \| null -&gt; Date \| null
-  - **breaking** `return-type-changed`: response.data\[\].publications\[\].started\_at type changed: string \| null -&gt; Date \| null
-  - **breaking** `return-type-changed`: response.data\[\].publications\[\].updated\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ object: ListObject; data: Release\[\]; hasMore: boolean; ...
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.data removed \(was Release\[\]\)
+  - **breaking** `return-type-changed`: response.has\_more removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.next\_cursor removed \(was string \| null\)
+  - **breaking** `return-type-changed`: response.object removed \(was ListObject\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `releases.get()`
   - **breaking** `return-type-changed`: response.approvals\[\].approved\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.approvals\[\].approved\_sha type changed: string -&gt; GitSha
@@ -774,13 +1513,30 @@
   - **breaking** `return-type-changed`: response.publications\[\].finished\_at type changed: string \| null -&gt; Date \| null
   - **breaking** `return-type-changed`: response.publications\[\].started\_at type changed: string \| null -&gt; Date \| null
   - **breaking** `return-type-changed`: response.publications\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.repository type changed: RepositoryReferenceResponse -&gt; RepositoryReference
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - **breaking** `error-added`: 400: BadRequestError
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `releases.retry()`
   - **breaking** `return-type-changed`: response.approvals\[\].approved\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.approvals\[\].approved\_sha type changed: string -&gt; GitSha
@@ -798,27 +1554,71 @@
   - **breaking** `return-type-changed`: response.publications\[\].finished\_at type changed: string \| null -&gt; Date \| null
   - **breaking** `return-type-changed`: response.publications\[\].started\_at type changed: string \| null -&gt; Date \| null
   - **breaking** `return-type-changed`: response.publications\[\].updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response.repository type changed: RepositoryReferenceResponse -&gt; RepositoryReference
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 409 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 409 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 409.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 409.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 502 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 502 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 502.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 502.request\_id removed \(was RequestId\)
 - `files.get()`
   - `param-added`: request parameter.Package-Token added: string \(optional\)
   - **breaking** `return-type-changed`: response type changed: \{ /\*\* \* At most 24 KiB of the file starting at offset, en... -&gt; \{ /\*\* \* At most 24 KiB of the file starting at offset, en...
   - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - `auth-changed`: required -&gt; optional
   - `documentation-changed`: summary or description changed
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `packages.download()`
   - **breaking** `param-added`: request parameter.package\_id added: PackageId \(required\)
   - `param-added`: request parameter.Package-Token added: string \(optional\)
@@ -826,51 +1626,140 @@
   - `http-changed`: GET /generate/download -&gt; GET /packages/\{package\_id\}/download
   - `auth-changed`: none -&gt; optional
   - `documentation-changed`: summary or description changed
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
   - **breaking** `error-added`: 401: UnauthorizedError
   - **breaking** `error-added`: 403: ForbiddenError
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `organization.get()`
-  - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
+  - **breaking** `return-type-changed`: response type changed: Organization -&gt; OrganizationResponse
+  - `return-type-changed`: response intersection added: Organization
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.created\_at removed \(was string\)
+  - **breaking** `return-type-changed`: response.id removed \(was string\)
+  - **breaking** `return-type-changed`: response.name removed \(was string\)
+  - **breaking** `return-type-changed`: response.object removed \(was "organization" \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.plan removed \(was \("free" \| "pro" \| "enterprise"\) \| \(string &amp; \{\}\)\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - **breaking** `return-type-changed`: response.updated\_at removed \(was string\)
   - `documentation-changed`: summary or description changed
   - **breaking** `error-added`: 400: BadRequestError
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `apiKeys.list()`
-  - **breaking** `return-type-changed`: response.data\[\].created\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.data\[\].last\_used\_at type changed: string \| null -&gt; Date \| null
-  - **breaking** `return-type-changed`: response.data\[\].updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `return-type-changed`: response intersection added: \{ object: ListObject; data: ApiKey\[\]; /\*\* Whether another...
+  - `return-type-changed`: response intersection added: ResponseMetadata
+  - **breaking** `return-type-changed`: response.data removed \(was ApiKey\[\]\)
+  - **breaking** `return-type-changed`: response.has\_more removed \(was boolean\)
+  - **breaking** `return-type-changed`: response.next\_cursor removed \(was string \| null\)
+  - **breaking** `return-type-changed`: response.object removed \(was ListObject\)
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `apiKeys.get()`
   - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.last\_used\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
   - **breaking** `error-added`: 400: BadRequestError
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 - `apiKeys.revoke()`
   - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
   - **breaking** `return-type-changed`: response.last\_used\_at type changed: string \| null -&gt; Date \| null
+  - **breaking** `return-type-changed`: response.request\_id removed \(was RequestId\)
   - **breaking** `return-type-changed`: response.updated\_at type changed: string -&gt; Date
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 412.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - `error-schema-changed`: error 400 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 400 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 400.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 400.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 401 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 401 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 401.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 401.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 403 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 403 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 403.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 403.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 404 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 404 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 404.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 404.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 412 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 412 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 412.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 412.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 429 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 429 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 429.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 429.request\_id removed \(was RequestId\)
+  - `error-schema-changed`: error 500 intersection added: \{ errors: ErrorDetail\[\]; \}
+  - `error-schema-changed`: error 500 intersection added: ResponseMetadata
+  - **breaking** `error-schema-changed`: error 500.errors removed \(was ErrorDetail\[\]\)
+  - **breaking** `error-schema-changed`: error 500.request\_id removed \(was RequestId\)
 
 ### Package contract (breaking)
 - **Breaking:** Package export `.` changed: `{"import":"dist/index.js","types":"dist/index.d.ts"}` -> `{"default":"dist/index.js","types":"dist/index.d.ts"}`
@@ -881,9 +1770,11 @@
 - **Breaking:** SDK declaration `ApiKey.request_id` removed
 - SDK declaration `ApiKey.status` changed
 - **Breaking:** SDK declaration `ApiKey.updated_at` removed
+- SDK declaration `ApiKeyList` changed
+- **Breaking:** SDK declaration `ApiKeyList.data` removed
 - **Breaking:** SDK declaration `ApiKeyList.has_more` removed
 - **Breaking:** SDK declaration `ApiKeyList.next_cursor` removed
-- SDK declaration `ApiKeyList.object` changed
+- **Breaking:** SDK declaration `ApiKeyList.object` removed
 - **Breaking:** SDK declaration `ApiKeyList.request_id` removed
 - **Breaking:** SDK declaration `ApiKeyListRead` removed
 - **Breaking:** SDK declaration `ApiKeyRead` removed
@@ -902,15 +1793,9 @@
 - **Breaking:** SDK declaration `AuthenticationConfig.oauth_application` removed
 - **Breaking:** SDK declaration `AuthenticationConfig.oauth_applications` removed
 - **Breaking:** SDK declaration `AuthenticationConfig.oauth_server` removed
-- **Breaking:** SDK declaration `AuthenticationConfigResponse.approval_url` removed
-- **Breaking:** SDK declaration `AuthenticationConfigResponse.credential_parameters` removed
-- **Breaking:** SDK declaration `AuthenticationConfigResponse.credential_variables` removed
-- **Breaking:** SDK declaration `AuthenticationConfigResponse.identity_verification` removed
-- **Breaking:** SDK declaration `AuthenticationConfigResponse.oauth_application` removed
-- **Breaking:** SDK declaration `AuthenticationConfigResponse.oauth_applications` removed
-- **Breaking:** SDK declaration `AuthenticationConfigResponse.oauth_server` removed
+- **Breaking:** SDK declaration `AuthenticationConfigResponse` removed
 - **Breaking:** SDK declaration `AuthenticationEnvironment.oauth_application` removed
-- **Breaking:** SDK declaration `AuthenticationEnvironmentResponse.oauth_application` removed
+- **Breaking:** SDK declaration `AuthenticationEnvironmentResponse` removed
 - **Breaking:** SDK declaration `BadGatewayError` removed
 - **Breaking:** SDK declaration `CliBehavior.changelog_url` removed
 - **Breaking:** SDK declaration `CliBehavior.command_name` removed
@@ -918,29 +1803,43 @@
 - **Breaking:** SDK declaration `CliBehavior.skills_repo` removed
 - **Breaking:** SDK declaration `CliBehavior.support_url` removed
 - **Breaking:** SDK declaration `CliBehavior.update_notice` removed
-- **Breaking:** SDK declaration `CliBehaviorResponse.changelog_url` removed
-- **Breaking:** SDK declaration `CliBehaviorResponse.command_name` removed
-- **Breaking:** SDK declaration `CliBehaviorResponse.mcp_url` removed
-- **Breaking:** SDK declaration `CliBehaviorResponse.skills_repo` removed
-- **Breaking:** SDK declaration `CliBehaviorResponse.support_url` removed
-- **Breaking:** SDK declaration `CliBehaviorResponse.update_notice` removed
+- **Breaking:** SDK declaration `CliBehaviorResponse` removed
+- SDK declaration `ClientOptions.credentials` changed
 - **Breaking:** SDK declaration `CompatibilityApproval.approved_at` removed
 - **Breaking:** SDK declaration `CompatibilityApproval.approved_by` removed
 - **Breaking:** SDK declaration `CompatibilityApproval.approved_sha` removed
 - SDK declaration `CompatibilityApproval.source` changed
 - **Breaking:** SDK declaration `CompatibilityApprovalRead` removed
+- SDK declaration `Config.auth` changed
+- SDK declaration `Config.cli` changed
 - **Breaking:** SDK declaration `Config.docs_index_url` removed
 - **Breaking:** SDK declaration `Config.docs_url` removed
+- SDK declaration `Config.graphql` changed
+- SDK declaration `Config.mcp` changed
+- SDK declaration `Config.package` changed
+- SDK declaration `Config.pagination` changed
+- SDK declaration `Config.readme` changed
+- SDK declaration `Config.retries` changed
 - **Breaking:** SDK declaration `ConfigRead` removed
 - **Breaking:** SDK declaration `CreateProjectRequest.auto_generate` removed
+- SDK declaration `CreateProjectRequest.config` changed
 - **Breaking:** SDK declaration `CreateProjectRequestRead` removed
-- SDK declaration `DeletedDelivery.object` changed
+- SDK declaration `DeletedDelivery` changed
+- **Breaking:** SDK declaration `DeletedDelivery.deleted` removed
+- **Breaking:** SDK declaration `DeletedDelivery.id` removed
+- **Breaking:** SDK declaration `DeletedDelivery.object` removed
 - **Breaking:** SDK declaration `DeletedDelivery.request_id` removed
 - **Breaking:** SDK declaration `DeletedDeliveryRead` removed
-- SDK declaration `DeletedProject.object` changed
+- SDK declaration `DeletedProject` changed
+- **Breaking:** SDK declaration `DeletedProject.deleted` removed
+- **Breaking:** SDK declaration `DeletedProject.id` removed
+- **Breaking:** SDK declaration `DeletedProject.object` removed
 - **Breaking:** SDK declaration `DeletedProject.request_id` removed
 - **Breaking:** SDK declaration `DeletedProjectRead` removed
-- SDK declaration `DeletedTarget.object` changed
+- SDK declaration `DeletedTarget` changed
+- **Breaking:** SDK declaration `DeletedTarget.deleted` removed
+- **Breaking:** SDK declaration `DeletedTarget.id` removed
+- **Breaking:** SDK declaration `DeletedTarget.object` removed
 - **Breaking:** SDK declaration `DeletedTarget.request_id` removed
 - **Breaking:** SDK declaration `DeletedTargetRead` removed
 - SDK declaration `DeliveriesCreateError` changed
@@ -957,21 +1856,27 @@
 - SDK declaration `Delivery` changed
 - **Breaking:** SDK declaration `DeliveryCreateRequestRead` removed
 - **Breaking:** SDK declaration `DeliveryInputRead` removed
+- SDK declaration `DeliveryList` changed
+- **Breaking:** SDK declaration `DeliveryList.data` removed
 - **Breaking:** SDK declaration `DeliveryList.has_more` removed
 - **Breaking:** SDK declaration `DeliveryList.next_cursor` removed
-- SDK declaration `DeliveryList.object` changed
+- **Breaking:** SDK declaration `DeliveryList.object` removed
 - **Breaking:** SDK declaration `DeliveryList.request_id` removed
 - **Breaking:** SDK declaration `DeliveryListRead` removed
 - **Breaking:** SDK declaration `DeliveryRead` removed
+- SDK declaration `DeliveryResponse` changed
 - **Breaking:** SDK declaration `DeliveryResponse.created_at` removed
 - **Breaking:** SDK declaration `DeliveryResponse.hosted_mcp` removed
+- **Breaking:** SDK declaration `DeliveryResponse.id` removed
+- **Breaking:** SDK declaration `DeliveryResponse.issues` removed
 - **Breaking:** SDK declaration `DeliveryResponse.last_event` removed
-- SDK declaration `DeliveryResponse.object` changed
+- **Breaking:** SDK declaration `DeliveryResponse.object` removed
+- **Breaking:** SDK declaration `DeliveryResponse.repository` removed
 - **Breaking:** SDK declaration `DeliveryResponse.request_id` removed
 - **Breaking:** SDK declaration `DeliveryResponse.required_checks` removed
-- SDK declaration `DeliveryResponse.status` changed
+- **Breaking:** SDK declaration `DeliveryResponse.status` removed
 - **Breaking:** SDK declaration `DeliveryResponse.target_id` removed
-- SDK declaration `DeliveryResponse.type` changed
+- **Breaking:** SDK declaration `DeliveryResponse.type` removed
 - **Breaking:** SDK declaration `DeliveryResponse.updated_at` removed
 - **Breaking:** SDK declaration `DeliveryResponseRead` removed
 - **Breaking:** SDK declaration `DeliveryUpdateRequestRead` removed
@@ -1026,18 +1931,22 @@
 - SDK declaration `DraftFileHistory.change` changed
 - **Breaking:** SDK declaration `DraftFileHistory.draft_differs` removed
 - **Breaking:** SDK declaration `DraftFileHistoryRead` removed
+- SDK declaration `DraftFileList` changed
+- **Breaking:** SDK declaration `DraftFileList.data` removed
 - **Breaking:** SDK declaration `DraftFileList.has_more` removed
 - **Breaking:** SDK declaration `DraftFileList.next_cursor` removed
-- SDK declaration `DraftFileList.object` changed
+- **Breaking:** SDK declaration `DraftFileList.object` removed
 - **Breaking:** SDK declaration `DraftFileList.request_id` removed
 - **Breaking:** SDK declaration `DraftFileListRead` removed
 - **Breaking:** SDK declaration `DraftFileRead` removed
 - **Breaking:** SDK declaration `DraftHistoryRecovery.default_sha` removed
 - **Breaking:** SDK declaration `DraftHistoryRecovery.head_sha` removed
 - **Breaking:** SDK declaration `DraftHistoryRecovery.preserved_branch` removed
+- SDK declaration `DraftList` changed
+- **Breaking:** SDK declaration `DraftList.data` removed
 - **Breaking:** SDK declaration `DraftList.has_more` removed
 - **Breaking:** SDK declaration `DraftList.next_cursor` removed
-- SDK declaration `DraftList.object` changed
+- **Breaking:** SDK declaration `DraftList.object` removed
 - **Breaking:** SDK declaration `DraftList.request_id` removed
 - **Breaking:** SDK declaration `DraftListRead` removed
 - **Breaking:** SDK declaration `DraftRead` removed
@@ -1073,11 +1982,15 @@
 - **Breaking:** SDK declaration `ErrorDetail.target_id` removed
 - SDK declaration `ErrorDetail.type` changed
 - **Breaking:** SDK declaration `ErrorDetailRead` removed
+- SDK declaration `ErrorModel` changed
+- **Breaking:** SDK declaration `ErrorModel.errors` removed
 - **Breaking:** SDK declaration `ErrorModel.request_id` removed
 - **Breaking:** SDK declaration `ErrorModelRead` removed
+- SDK declaration `FileList` changed
+- **Breaking:** SDK declaration `FileList.data` removed
 - **Breaking:** SDK declaration `FileList.has_more` removed
 - **Breaking:** SDK declaration `FileList.next_cursor` removed
-- SDK declaration `FileList.object` changed
+- **Breaking:** SDK declaration `FileList.object` removed
 - **Breaking:** SDK declaration `FileList.request_id` removed
 - **Breaking:** SDK declaration `FileListRead` removed
 - **Breaking:** SDK declaration `FileModel.created_at` removed
@@ -1106,6 +2019,8 @@
 - SDK declaration `Generation.trigger` changed
 - SDK declaration `Generation.type` changed
 - **Breaking:** SDK declaration `Generation.updated_at` removed
+- SDK declaration `GenerationBatch` changed
+- **Breaking:** SDK declaration `GenerationBatch.data` removed
 - **Breaking:** SDK declaration `GenerationBatch.request_id` removed
 - **Breaking:** SDK declaration `GenerationBatchRead` removed
 - **Breaking:** SDK declaration `GenerationBatchWrite` removed
@@ -1118,9 +2033,11 @@
 - **Breaking:** SDK declaration `GenerationCoverage.upgrade_url` removed
 - **Breaking:** SDK declaration `GenerationCoverageRead` removed
 - **Breaking:** SDK declaration `GenerationDownload` removed
+- SDK declaration `GenerationList` changed
+- **Breaking:** SDK declaration `GenerationList.data` removed
 - **Breaking:** SDK declaration `GenerationList.has_more` removed
 - **Breaking:** SDK declaration `GenerationList.next_cursor` removed
-- SDK declaration `GenerationList.object` changed
+- **Breaking:** SDK declaration `GenerationList.object` removed
 - **Breaking:** SDK declaration `GenerationList.request_id` removed
 - **Breaking:** SDK declaration `GenerationListRead` removed
 - **Breaking:** SDK declaration `GenerationListWrite` removed
@@ -1144,14 +2061,12 @@
 - **Breaking:** SDK declaration `GeneratorKind` removed
 - **Breaking:** SDK declaration `GoSdkDescriptor` removed
 - **Breaking:** SDK declaration `GraphqlSettings.api_key_header` removed
+- SDK declaration `GraphqlSettings.auth` changed
 - **Breaking:** SDK declaration `GraphqlSettings.error_types` removed
 - **Breaking:** SDK declaration `GraphqlSettings.page_size` removed
+- SDK declaration `GraphqlSettings.scalars` changed
 - **Breaking:** SDK declaration `GraphqlSettingsRead` removed
-- **Breaking:** SDK declaration `GraphqlSettingsResponse.api_key_header` removed
-- SDK declaration `GraphqlSettingsResponse.auth` changed
-- **Breaking:** SDK declaration `GraphqlSettingsResponse.error_types` removed
-- **Breaking:** SDK declaration `GraphqlSettingsResponse.page_size` removed
-- SDK declaration `GraphqlSettingsResponse.scalars` changed
+- **Breaking:** SDK declaration `GraphqlSettingsResponse` removed
 - **Breaking:** SDK declaration `GraphqlSettingsResponseRead` removed
 - **Breaking:** SDK declaration `HostedMcpDelivery.created_at` removed
 - **Breaking:** SDK declaration `HostedMcpDelivery.hosted_mcp` removed
@@ -1162,7 +2077,9 @@
 - **Breaking:** SDK declaration `HostedMcpDeliveryCreateRequest.target_id` removed
 - **Breaking:** SDK declaration `HostedMcpDeliveryRead` removed
 - SDK declaration `IdentityVerification` changed
-- SDK declaration `IdentityVerificationResponse` changed
+- **Breaking:** SDK declaration `IdentityVerificationResponse` removed
+- SDK declaration `InitialTargetFields.checks` changed
+- SDK declaration `InitialTargetFields.config` changed
 - **Breaking:** SDK declaration `InitialTargetFields.release_channel` removed
 - SDK declaration `InitialTargetFields.type` changed
 - **Breaking:** SDK declaration `InitialTargetFieldsRead` removed
@@ -1175,11 +2092,7 @@
 - **Breaking:** SDK declaration `McpBehavior.tool_descriptions` removed
 - **Breaking:** SDK declaration `McpBehavior.tool_mode` removed
 - **Breaking:** SDK declaration `McpBehaviorRead` removed
-- SDK declaration `McpBehaviorResponse.access` changed
-- **Breaking:** SDK declaration `McpBehaviorResponse.reference_resolvers` removed
-- **Breaking:** SDK declaration `McpBehaviorResponse.registry_name` removed
-- **Breaking:** SDK declaration `McpBehaviorResponse.tool_descriptions` removed
-- **Breaking:** SDK declaration `McpBehaviorResponse.tool_mode` removed
+- **Breaking:** SDK declaration `McpBehaviorResponse` removed
 - **Breaking:** SDK declaration `McpBehaviorResponseRead` removed
 - **Breaking:** SDK declaration `OAuthApplication.client_auth_method` removed
 - **Breaking:** SDK declaration `OAuthApplication.client_id` removed
@@ -1187,20 +2100,13 @@
 - **Breaking:** SDK declaration `OAuthApplication.organization_parameter` removed
 - **Breaking:** SDK declaration `OAuthApplication.redirect_uri` removed
 - **Breaking:** SDK declaration `OAuthApplicationRead` removed
-- **Breaking:** SDK declaration `OAuthApplicationResponse.client_auth_method` removed
-- **Breaking:** SDK declaration `OAuthApplicationResponse.client_id` removed
-- **Breaking:** SDK declaration `OAuthApplicationResponse.login_method` removed
-- **Breaking:** SDK declaration `OAuthApplicationResponse.organization_parameter` removed
-- **Breaking:** SDK declaration `OAuthApplicationResponse.redirect_uri` removed
+- **Breaking:** SDK declaration `OAuthApplicationResponse` removed
 - **Breaking:** SDK declaration `OAuthApplicationResponseRead` removed
 - **Breaking:** SDK declaration `OAuthServer.authorization_url` removed
 - **Breaking:** SDK declaration `OAuthServer.device_authorization_url` removed
 - **Breaking:** SDK declaration `OAuthServer.discovery_url` removed
 - **Breaking:** SDK declaration `OAuthServer.token_url` removed
-- **Breaking:** SDK declaration `OAuthServerResponse.authorization_url` removed
-- **Breaking:** SDK declaration `OAuthServerResponse.device_authorization_url` removed
-- **Breaking:** SDK declaration `OAuthServerResponse.discovery_url` removed
-- **Breaking:** SDK declaration `OAuthServerResponse.token_url` removed
+- **Breaking:** SDK declaration `OAuthServerResponse` removed
 - **Breaking:** SDK declaration `Organization.created_at` removed
 - SDK declaration `Organization.object` changed
 - SDK declaration `Organization.plan` changed
@@ -1212,8 +2118,7 @@
 - **Breaking:** SDK declaration `OrganizationWrite` removed
 - **Breaking:** SDK declaration `PackageBehavior.go_package_name` removed
 - **Breaking:** SDK declaration `PackageBehavior.license_text` removed
-- **Breaking:** SDK declaration `PackageBehaviorResponse.go_package_name` removed
-- **Breaking:** SDK declaration `PackageBehaviorResponse.license_text` removed
+- **Breaking:** SDK declaration `PackageBehaviorResponse` removed
 - **Breaking:** SDK declaration `PackageCheck.commit_sha` removed
 - **Breaking:** SDK declaration `PackageCheck.observed_at` removed
 - SDK declaration `PackageCheck.source` changed
@@ -1234,16 +2139,9 @@
 - **Breaking:** SDK declaration `PaginationRule.next_cursor_field` removed
 - **Breaking:** SDK declaration `PaginationRule.offset_param` removed
 - **Breaking:** SDK declaration `PaginationRule.page_param` removed
+- SDK declaration `PaginationRule.style` changed
 - **Breaking:** SDK declaration `PaginationRuleRead` removed
-- **Breaking:** SDK declaration `PaginationRuleResponse.cursor_param` removed
-- **Breaking:** SDK declaration `PaginationRuleResponse.has_more_field` removed
-- **Breaking:** SDK declaration `PaginationRuleResponse.id_field` removed
-- **Breaking:** SDK declaration `PaginationRuleResponse.items_field` removed
-- **Breaking:** SDK declaration `PaginationRuleResponse.limit_param` removed
-- **Breaking:** SDK declaration `PaginationRuleResponse.next_cursor_field` removed
-- **Breaking:** SDK declaration `PaginationRuleResponse.offset_param` removed
-- **Breaking:** SDK declaration `PaginationRuleResponse.page_param` removed
-- SDK declaration `PaginationRuleResponse.style` changed
+- **Breaking:** SDK declaration `PaginationRuleResponse` removed
 - **Breaking:** SDK declaration `PaginationRuleResponseRead` removed
 - SDK declaration `PayloadTooLargeError` changed
 - SDK declaration `PayloadTooLargeError.body` changed
@@ -1255,6 +2153,7 @@
 - SDK declaration `PreconditionFailedError.body` changed
 - SDK declaration `PreconditionFailedError.new` changed
 - **Breaking:** SDK declaration `Project.auto_generate` removed
+- SDK declaration `Project.config` changed
 - **Breaking:** SDK declaration `Project.created_at` removed
 - SDK declaration `Project.object` changed
 - **Breaking:** SDK declaration `Project.request_id` removed
@@ -1263,12 +2162,13 @@
 - **Breaking:** SDK declaration `ProjectConfig.docs_index_url` removed
 - **Breaking:** SDK declaration `ProjectConfig.docs_url` removed
 - **Breaking:** SDK declaration `ProjectConfigRead` removed
-- **Breaking:** SDK declaration `ProjectConfigResponse.docs_index_url` removed
-- **Breaking:** SDK declaration `ProjectConfigResponse.docs_url` removed
+- **Breaking:** SDK declaration `ProjectConfigResponse` removed
 - **Breaking:** SDK declaration `ProjectConfigResponseRead` removed
+- SDK declaration `ProjectList` changed
+- **Breaking:** SDK declaration `ProjectList.data` removed
 - **Breaking:** SDK declaration `ProjectList.has_more` removed
 - **Breaking:** SDK declaration `ProjectList.next_cursor` removed
-- SDK declaration `ProjectList.object` changed
+- **Breaking:** SDK declaration `ProjectList.object` removed
 - **Breaking:** SDK declaration `ProjectList.request_id` removed
 - **Breaking:** SDK declaration `ProjectListRead` removed
 - **Breaking:** SDK declaration `ProjectListWrite` removed
@@ -1301,7 +2201,7 @@
 - **Breaking:** SDK declaration `PublicationRead` removed
 - **Breaking:** SDK declaration `RateLimitedError` removed
 - **Breaking:** SDK declaration `ReadmeBehavior.quickstart_operation` removed
-- **Breaking:** SDK declaration `ReadmeBehaviorResponse.quickstart_operation` removed
+- **Breaking:** SDK declaration `ReadmeBehaviorResponse` removed
 - **Breaking:** SDK declaration `Release.commit_sha` removed
 - **Breaking:** SDK declaration `Release.created_at` removed
 - **Breaking:** SDK declaration `Release.generation_id` removed
@@ -1309,13 +2209,16 @@
 - SDK declaration `Release.object` changed
 - SDK declaration `Release.origin` changed
 - **Breaking:** SDK declaration `Release.release_channel` removed
+- SDK declaration `Release.repository` changed
 - **Breaking:** SDK declaration `Release.request_id` removed
 - **Breaking:** SDK declaration `Release.spec_revision_id` removed
 - **Breaking:** SDK declaration `Release.target_id` removed
 - **Breaking:** SDK declaration `Release.updated_at` removed
+- SDK declaration `ReleaseList` changed
+- **Breaking:** SDK declaration `ReleaseList.data` removed
 - **Breaking:** SDK declaration `ReleaseList.has_more` removed
 - **Breaking:** SDK declaration `ReleaseList.next_cursor` removed
-- SDK declaration `ReleaseList.object` changed
+- **Breaking:** SDK declaration `ReleaseList.object` removed
 - **Breaking:** SDK declaration `ReleaseList.request_id` removed
 - **Breaking:** SDK declaration `ReleaseListRead` removed
 - **Breaking:** SDK declaration `ReleaseRead` removed
@@ -1352,7 +2255,7 @@
 - **Breaking:** SDK declaration `RepositoryDeliverySettingsInput.publish_on_merge` removed
 - **Breaking:** SDK declaration `RepositoryDeliverySettingsInputRead` removed
 - **Breaking:** SDK declaration `RepositoryDeliverySettingsRead` removed
-- SDK declaration `RepositoryReferenceResponse.provider` changed
+- **Breaking:** SDK declaration `RepositoryReferenceResponse` removed
 - **Breaking:** SDK declaration `RepositoryReferenceResponseRead` removed
 - SDK declaration `RepositorySpecRevisionSource.repository` changed
 - **Breaking:** SDK declaration `RepositorySpecRevisionSourceRead` removed
@@ -1367,27 +2270,28 @@
 - **Breaking:** SDK declaration `RetryTuning.max_retries` removed
 - SDK declaration `RetryTuning.operations` changed
 - **Breaking:** SDK declaration `RetryTuning.retry_non_idempotent` removed
-- **Breaking:** SDK declaration `RetryTuningResponse.initial_delay_ms` removed
-- **Breaking:** SDK declaration `RetryTuningResponse.max_delay_ms` removed
-- **Breaking:** SDK declaration `RetryTuningResponse.max_retries` removed
-- SDK declaration `RetryTuningResponse.operations` changed
-- **Breaking:** SDK declaration `RetryTuningResponse.retry_non_idempotent` removed
+- **Breaking:** SDK declaration `RetryTuningResponse` removed
 - **Breaking:** SDK declaration `Spec.created_at` removed
 - **Breaking:** SDK declaration `Spec.diagnostic_policy` removed
 - SDK declaration `Spec.format` changed
+- SDK declaration `Spec.graphql` changed
 - SDK declaration `Spec.object` changed
+- SDK declaration `Spec.patches` changed
 - **Breaking:** SDK declaration `Spec.project_id` removed
 - **Breaking:** SDK declaration `Spec.request_id` removed
 - **Breaking:** SDK declaration `Spec.revision_latest_id` removed
 - SDK declaration `Spec.source` changed
 - **Breaking:** SDK declaration `Spec.updated_at` removed
 - **Breaking:** SDK declaration `SpecFields.diagnostic_policy` removed
+- SDK declaration `SpecFields.graphql` changed
+- SDK declaration `SpecFields.patches` changed
 - SDK declaration `SpecFields.source` changed
 - **Breaking:** SDK declaration `SpecFieldsRead` removed
 - **Breaking:** SDK declaration `SpecInput` removed
 - **Breaking:** SDK declaration `SpecInputRead` removed
+- SDK declaration `SpecPatch.op` changed
 - **Breaking:** SDK declaration `SpecPatchRead` removed
-- SDK declaration `SpecPatchResponse.op` changed
+- **Breaking:** SDK declaration `SpecPatchResponse` removed
 - **Breaking:** SDK declaration `SpecPatchResponseRead` removed
 - **Breaking:** SDK declaration `SpecRead` removed
 - **Breaking:** SDK declaration `SpecRevision.created_at` removed
@@ -1402,15 +2306,19 @@
 - **Breaking:** SDK declaration `SpecRevision.size_bytes` removed
 - **Breaking:** SDK declaration `SpecRevision.spec_id` removed
 - SDK declaration `SpecRevisionFile` changed
+- SDK declaration `SpecRevisionFileList` changed
+- **Breaking:** SDK declaration `SpecRevisionFileList.data` removed
 - **Breaking:** SDK declaration `SpecRevisionFileList.has_more` removed
 - **Breaking:** SDK declaration `SpecRevisionFileList.next_cursor` removed
-- SDK declaration `SpecRevisionFileList.object` changed
+- **Breaking:** SDK declaration `SpecRevisionFileList.object` removed
 - **Breaking:** SDK declaration `SpecRevisionFileList.request_id` removed
 - **Breaking:** SDK declaration `SpecRevisionFileListRead` removed
 - **Breaking:** SDK declaration `SpecRevisionFileRead` removed
+- SDK declaration `SpecRevisionList` changed
+- **Breaking:** SDK declaration `SpecRevisionList.data` removed
 - **Breaking:** SDK declaration `SpecRevisionList.has_more` removed
 - **Breaking:** SDK declaration `SpecRevisionList.next_cursor` removed
-- SDK declaration `SpecRevisionList.object` changed
+- **Breaking:** SDK declaration `SpecRevisionList.object` removed
 - **Breaking:** SDK declaration `SpecRevisionList.request_id` removed
 - **Breaking:** SDK declaration `SpecRevisionListRead` removed
 - **Breaking:** SDK declaration `SpecRevisionRead` removed
@@ -1432,6 +2340,8 @@
 - **Breaking:** SDK declaration `SpecSourceRead` removed
 - **Breaking:** SDK declaration `SpecSourceWrite` removed
 - **Breaking:** SDK declaration `SpecUpdateRequest.diagnostic_policy` removed
+- SDK declaration `SpecUpdateRequest.graphql` changed
+- SDK declaration `SpecUpdateRequest.patches` changed
 - **Breaking:** SDK declaration `SpecUpdateRequestRead` removed
 - **Breaking:** SDK declaration `SpecWrite` removed
 - SDK declaration `SpecsGetError` changed
@@ -1440,6 +2350,8 @@
 - SDK declaration `SpecsResource.refresh` changed
 - SDK declaration `SpecsResource.update` changed
 - SDK declaration `SpecsUpdateError` changed
+- SDK declaration `Target.checks` changed
+- SDK declaration `Target.config` changed
 - **Breaking:** SDK declaration `Target.created_at` removed
 - **Breaking:** SDK declaration `Target.dependency` removed
 - **Breaking:** SDK declaration `Target.draft_id` removed
@@ -1453,13 +2365,13 @@
 - **Breaking:** SDK declaration `Target.updated_at` removed
 - **Breaking:** SDK declaration `Target.version_current` removed
 - **Breaking:** SDK declaration `TargetAuthenticationConfig.oauth_application` removed
-- **Breaking:** SDK declaration `TargetAuthenticationConfigResponse.oauth_application` removed
+- **Breaking:** SDK declaration `TargetAuthenticationConfigResponse` removed
 - **Breaking:** SDK declaration `TargetAuthenticationEnvironment.oauth_application` removed
-- **Breaking:** SDK declaration `TargetAuthenticationEnvironmentResponse.oauth_application` removed
+- **Breaking:** SDK declaration `TargetAuthenticationEnvironmentResponse` removed
+- SDK declaration `TargetChecks.generated` changed
 - **Breaking:** SDK declaration `TargetChecks.repository_required` removed
 - **Breaking:** SDK declaration `TargetChecksRead` removed
-- SDK declaration `TargetChecksResponse.generated` changed
-- **Breaking:** SDK declaration `TargetChecksResponse.repository_required` removed
+- **Breaking:** SDK declaration `TargetChecksResponse` removed
 - **Breaking:** SDK declaration `TargetChecksResponseRead` removed
 - **Breaking:** SDK declaration `TargetCliBehavior.changelog_url` removed
 - **Breaking:** SDK declaration `TargetCliBehavior.command_name` removed
@@ -1467,33 +2379,33 @@
 - **Breaking:** SDK declaration `TargetCliBehavior.skills_repo` removed
 - **Breaking:** SDK declaration `TargetCliBehavior.support_url` removed
 - **Breaking:** SDK declaration `TargetCliBehavior.update_notice` removed
-- **Breaking:** SDK declaration `TargetCliBehaviorResponse.changelog_url` removed
-- **Breaking:** SDK declaration `TargetCliBehaviorResponse.command_name` removed
-- **Breaking:** SDK declaration `TargetCliBehaviorResponse.mcp_url` removed
-- **Breaking:** SDK declaration `TargetCliBehaviorResponse.skills_repo` removed
-- **Breaking:** SDK declaration `TargetCliBehaviorResponse.support_url` removed
-- **Breaking:** SDK declaration `TargetCliBehaviorResponse.update_notice` removed
+- **Breaking:** SDK declaration `TargetCliBehaviorResponse` removed
 - **Breaking:** SDK declaration `TargetConfig.docs_index_url` removed
 - **Breaking:** SDK declaration `TargetConfig.docs_url` removed
 - **Breaking:** SDK declaration `TargetConfigRead` removed
-- **Breaking:** SDK declaration `TargetConfigResponse.docs_index_url` removed
-- **Breaking:** SDK declaration `TargetConfigResponse.docs_url` removed
+- **Breaking:** SDK declaration `TargetConfigResponse` removed
 - **Breaking:** SDK declaration `TargetConfigResponseRead` removed
+- SDK declaration `TargetCreateRequest.checks` changed
+- SDK declaration `TargetCreateRequest.config` changed
 - **Breaking:** SDK declaration `TargetCreateRequest.project_id` removed
 - **Breaking:** SDK declaration `TargetCreateRequest.release_channel` removed
 - SDK declaration `TargetCreateRequest.type` changed
 - **Breaking:** SDK declaration `TargetCreateRequestRead` removed
 - **Breaking:** SDK declaration `TargetDependency` removed
 - **Breaking:** SDK declaration `TargetDependencyRead` removed
+- SDK declaration `TargetList` changed
+- **Breaking:** SDK declaration `TargetList.data` removed
 - **Breaking:** SDK declaration `TargetList.has_more` removed
 - **Breaking:** SDK declaration `TargetList.next_cursor` removed
-- SDK declaration `TargetList.object` changed
+- **Breaking:** SDK declaration `TargetList.object` removed
 - **Breaking:** SDK declaration `TargetList.request_id` removed
 - **Breaking:** SDK declaration `TargetListRead` removed
 - **Breaking:** SDK declaration `TargetListWrite` removed
 - **Breaking:** SDK declaration `TargetRead` removed
 - **Breaking:** SDK declaration `TargetResponseRead` removed
 - **Breaking:** SDK declaration `TargetResponseWrite` removed
+- SDK declaration `TargetUpdateRequest.checks` changed
+- SDK declaration `TargetUpdateRequest.config` changed
 - **Breaking:** SDK declaration `TargetUpdateRequest.release_channel` removed
 - **Breaking:** SDK declaration `TargetUpdateRequestRead` removed
 - **Breaking:** SDK declaration `TargetWrite` removed
@@ -1554,7 +2466,9 @@
 - SDK declaration `TypeshipClient.targets.get` changed
 - SDK declaration `TypeshipClient.targets.list` changed
 - SDK declaration `TypeshipClient.targets.update` changed
+- SDK declaration `TypeshipClient.withCredentials` changed
 - **Breaking:** SDK declaration `UpdateProjectRequest.auto_generate` removed
+- SDK declaration `UpdateProjectRequest.config` changed
 - **Breaking:** SDK declaration `UpdateProjectRequestRead` removed
 - **Breaking:** SDK declaration `UrlSpecInput` removed
 - **Breaking:** SDK declaration `UrlSpecInputRead` removed
@@ -1578,11 +2492,7 @@
 - SDK declaration `ApiErrorEntry` added
 - **Breaking:** SDK declaration `ApiKey.createdAt` added
 - **Breaking:** SDK declaration `ApiKey.lastUsedAt` added
-- SDK declaration `ApiKey.requestId` added
 - **Breaking:** SDK declaration `ApiKey.updatedAt` added
-- **Breaking:** SDK declaration `ApiKeyList.hasMore` added
-- **Breaking:** SDK declaration `ApiKeyList.nextCursor` added
-- **Breaking:** SDK declaration `ApiKeyList.requestId` added
 - SDK declaration `ApiPromise` added
 - SDK declaration `AuthenticationConfig.approvalUrl` added
 - SDK declaration `AuthenticationConfig.credentialParameters` added
@@ -1591,15 +2501,9 @@
 - SDK declaration `AuthenticationConfig.oauthApplication` added
 - SDK declaration `AuthenticationConfig.oauthApplications` added
 - SDK declaration `AuthenticationConfig.oauthServer` added
-- SDK declaration `AuthenticationConfigResponse.approvalUrl` added
-- SDK declaration `AuthenticationConfigResponse.credentialParameters` added
-- SDK declaration `AuthenticationConfigResponse.credentialVariables` added
-- SDK declaration `AuthenticationConfigResponse.identityVerification` added
-- SDK declaration `AuthenticationConfigResponse.oauthApplication` added
-- SDK declaration `AuthenticationConfigResponse.oauthApplications` added
-- SDK declaration `AuthenticationConfigResponse.oauthServer` added
+- SDK declaration `AuthenticationConfigInput` added
 - SDK declaration `AuthenticationEnvironment.oauthApplication` added
-- SDK declaration `AuthenticationEnvironmentResponse.oauthApplication` added
+- SDK declaration `AuthenticationEnvironmentInput` added
 - SDK declaration `BadRequestError.attempts` added
 - SDK declaration `BadRequestError.docsUrl` added
 - **Breaking:** SDK declaration `BadRequestError.errors` added
@@ -1610,17 +2514,13 @@
 - SDK declaration `BadRequestError.suggestedAction` added
 - SDK declaration `BadRequestError.type` added
 - SDK declaration `BasicCredentialVariables` added
-- SDK declaration `BasicCredentialVariablesResponse` added
+- SDK declaration `BasicCredentialVariablesInput` added
 - SDK declaration `CliBehavior.changelogUrl` added
 - SDK declaration `CliBehavior.commandName` added
 - SDK declaration `CliBehavior.mcpUrl` added
 - SDK declaration `CliBehavior.skillsRepo` added
 - SDK declaration `CliBehavior.supportUrl` added
-- SDK declaration `CliBehaviorResponse.changelogUrl` added
-- SDK declaration `CliBehaviorResponse.commandName` added
-- SDK declaration `CliBehaviorResponse.mcpUrl` added
-- SDK declaration `CliBehaviorResponse.skillsRepo` added
-- SDK declaration `CliBehaviorResponse.supportUrl` added
+- SDK declaration `CliBehaviorInput` added
 - **Breaking:** SDK declaration `CompatibilityApproval.approvedAt` added
 - **Breaking:** SDK declaration `CompatibilityApproval.approvedBy` added
 - **Breaking:** SDK declaration `CompatibilityApproval.approvedSha` added
@@ -1638,24 +2538,11 @@
 - SDK declaration `ConflictError.type` added
 - SDK declaration `CreatePackageRequest` added
 - SDK declaration `CreateProjectRequest.autoGenerate` added
-- **Breaking:** SDK declaration `DeletedDelivery.requestId` added
-- **Breaking:** SDK declaration `DeletedProject.requestId` added
-- **Breaking:** SDK declaration `DeletedTarget.requestId` added
 - SDK declaration `DeliveriesListParams.projectId` added
 - SDK declaration `DeliveriesListParams.status` added
 - SDK declaration `DeliveriesListParams.targetId` added
 - SDK declaration `DeliveriesListParams.type` added
 - SDK declaration `DeliveriesUpdateParams.idempotencyKey` added
-- **Breaking:** SDK declaration `DeliveryList.hasMore` added
-- **Breaking:** SDK declaration `DeliveryList.nextCursor` added
-- **Breaking:** SDK declaration `DeliveryList.requestId` added
-- **Breaking:** SDK declaration `DeliveryResponse.createdAt` added
-- SDK declaration `DeliveryResponse.hostedMcp` added
-- SDK declaration `DeliveryResponse.lastEvent` added
-- **Breaking:** SDK declaration `DeliveryResponse.requestId` added
-- SDK declaration `DeliveryResponse.requiredChecks` added
-- **Breaking:** SDK declaration `DeliveryResponse.targetId` added
-- **Breaking:** SDK declaration `DeliveryResponse.updatedAt` added
 - **Breaking:** SDK declaration `Draft.conflictCount` added
 - **Breaking:** SDK declaration `Draft.conflictDecidedCount` added
 - **Breaking:** SDK declaration `Draft.createdAt` added
@@ -1666,7 +2553,6 @@
 - **Breaking:** SDK declaration `Draft.projectId` added
 - **Breaking:** SDK declaration `Draft.pullRequest` added
 - **Breaking:** SDK declaration `Draft.releaseId` added
-- SDK declaration `Draft.requestId` added
 - **Breaking:** SDK declaration `Draft.targetId` added
 - **Breaking:** SDK declaration `Draft.updatedAt` added
 - **Breaking:** SDK declaration `Draft.versionBumpRequired` added
@@ -1677,16 +2563,10 @@
 - SDK declaration `DraftContentDecision` added
 - SDK declaration `DraftDeleteDecision` added
 - **Breaking:** SDK declaration `DraftFileHistory.draftDiffers` added
-- **Breaking:** SDK declaration `DraftFileList.hasMore` added
-- **Breaking:** SDK declaration `DraftFileList.nextCursor` added
-- **Breaking:** SDK declaration `DraftFileList.requestId` added
 - **Breaking:** SDK declaration `DraftHistoryRecovery.defaultSha` added
 - **Breaking:** SDK declaration `DraftHistoryRecovery.headSha` added
 - **Breaking:** SDK declaration `DraftHistoryRecovery.preservedBranch` added
 - SDK declaration `DraftKeepDecision` added
-- **Breaking:** SDK declaration `DraftList.hasMore` added
-- **Breaking:** SDK declaration `DraftList.nextCursor` added
-- **Breaking:** SDK declaration `DraftList.requestId` added
 - **Breaking:** SDK declaration `DraftRecoverRequest.expectedDefaultSha` added
 - **Breaking:** SDK declaration `DraftRecoverRequest.expectedHeadSha` added
 - **Breaking:** SDK declaration `DraftResolveRequest.expectedHeadSha` added
@@ -1702,11 +2582,7 @@
 - **Breaking:** SDK declaration `ErrorDetail.docsUrl` added
 - **Breaking:** SDK declaration `ErrorDetail.suggestedAction` added
 - SDK declaration `ErrorDetail.targetId` added
-- **Breaking:** SDK declaration `ErrorModel.requestId` added
 - SDK declaration `FileChange` added
-- **Breaking:** SDK declaration `FileList.hasMore` added
-- **Breaking:** SDK declaration `FileList.nextCursor` added
-- **Breaking:** SDK declaration `FileList.requestId` added
 - **Breaking:** SDK declaration `FileModel.createdAt` added
 - **Breaking:** SDK declaration `FileModel.sizeBytes` added
 - SDK declaration `FilesGetParams.packageToken` added
@@ -1727,16 +2603,12 @@
 - **Breaking:** SDK declaration `Generation.specRevisionId` added
 - **Breaking:** SDK declaration `Generation.targetId` added
 - **Breaking:** SDK declaration `Generation.updatedAt` added
-- **Breaking:** SDK declaration `GenerationBatch.requestId` added
 - **Breaking:** SDK declaration `GenerationCoverage.generatedCount` added
 - **Breaking:** SDK declaration `GenerationCoverage.omittedCount` added
 - **Breaking:** SDK declaration `GenerationCoverage.omittedOperations` added
 - SDK declaration `GenerationCoverage.signupUrl` added
 - **Breaking:** SDK declaration `GenerationCoverage.totalCount` added
 - SDK declaration `GenerationCoverage.upgradeUrl` added
-- **Breaking:** SDK declaration `GenerationList.hasMore` added
-- **Breaking:** SDK declaration `GenerationList.nextCursor` added
-- **Breaking:** SDK declaration `GenerationList.requestId` added
 - SDK declaration `GenerationsFilesListError` added
 - SDK declaration `GenerationsFilesListParams` added
 - SDK declaration `GenerationsFilesResource` added
@@ -1749,26 +2621,23 @@
 - SDK declaration `GraphqlSettings.apiKeyHeader` added
 - SDK declaration `GraphqlSettings.errorTypes` added
 - SDK declaration `GraphqlSettings.pageSize` added
-- SDK declaration `GraphqlSettingsResponse.apiKeyHeader` added
-- SDK declaration `GraphqlSettingsResponse.errorTypes` added
-- SDK declaration `GraphqlSettingsResponse.pageSize` added
+- SDK declaration `GraphqlSettingsInput` added
 - **Breaking:** SDK declaration `HostedMcpDelivery.createdAt` added
 - **Breaking:** SDK declaration `HostedMcpDelivery.hostedMcp` added
 - **Breaking:** SDK declaration `HostedMcpDelivery.targetId` added
 - **Breaking:** SDK declaration `HostedMcpDelivery.updatedAt` added
 - **Breaking:** SDK declaration `HostedMcpDeliveryCreateRequest.targetId` added
+- SDK declaration `HostedMcpDeliveryResponse` added
+- SDK declaration `IdentityVerificationInput` added
 - SDK declaration `InitialTargetFields.releaseChannel` added
 - SDK declaration `InlineSpecSourceInput` added
 - SDK declaration `McpBehavior.referenceResolvers` added
 - SDK declaration `McpBehavior.registryName` added
 - SDK declaration `McpBehavior.toolDescriptions` added
 - SDK declaration `McpBehavior.toolMode` added
-- SDK declaration `McpBehaviorResponse.referenceResolvers` added
-- SDK declaration `McpBehaviorResponse.registryName` added
-- SDK declaration `McpBehaviorResponse.toolDescriptions` added
-- SDK declaration `McpBehaviorResponse.toolMode` added
+- SDK declaration `McpBehaviorInput` added
 - SDK declaration `NamingConfig` added
-- SDK declaration `NamingConfigResponse` added
+- SDK declaration `NamingConfigInput` added
 - SDK declaration `NotFoundError.attempts` added
 - SDK declaration `NotFoundError.docsUrl` added
 - **Breaking:** SDK declaration `NotFoundError.errors` added
@@ -1792,28 +2661,20 @@
 - SDK declaration `OAuthApplication.loginMethod` added
 - SDK declaration `OAuthApplication.organizationParameter` added
 - SDK declaration `OAuthApplication.redirectUri` added
-- SDK declaration `OAuthApplicationResponse.clientAuthMethod` added
-- **Breaking:** SDK declaration `OAuthApplicationResponse.clientId` added
-- SDK declaration `OAuthApplicationResponse.loginMethod` added
-- SDK declaration `OAuthApplicationResponse.organizationParameter` added
-- SDK declaration `OAuthApplicationResponse.redirectUri` added
+- SDK declaration `OAuthApplicationInput` added
 - SDK declaration `OAuthServer.authorizationUrl` added
 - SDK declaration `OAuthServer.deviceAuthorizationUrl` added
 - SDK declaration `OAuthServer.discoveryUrl` added
 - SDK declaration `OAuthServer.tokenUrl` added
-- SDK declaration `OAuthServerResponse.authorizationUrl` added
-- SDK declaration `OAuthServerResponse.deviceAuthorizationUrl` added
-- SDK declaration `OAuthServerResponse.discoveryUrl` added
-- SDK declaration `OAuthServerResponse.tokenUrl` added
+- SDK declaration `OAuthServerInput` added
 - **Breaking:** SDK declaration `Organization.createdAt` added
-- **Breaking:** SDK declaration `Organization.requestId` added
 - **Breaking:** SDK declaration `Organization.updatedAt` added
+- SDK declaration `OrganizationResponse` added
 - SDK declaration `Package` added
 - SDK declaration `PackageArchive` added
 - SDK declaration `PackageBehavior.goPackageName` added
 - SDK declaration `PackageBehavior.licenseText` added
-- SDK declaration `PackageBehaviorResponse.goPackageName` added
-- SDK declaration `PackageBehaviorResponse.licenseText` added
+- SDK declaration `PackageBehaviorInput` added
 - **Breaking:** SDK declaration `PackageCheck.commitSha` added
 - **Breaking:** SDK declaration `PackageCheck.observedAt` added
 - SDK declaration `PackageClaim` added
@@ -1842,14 +2703,7 @@
 - SDK declaration `PaginationRule.nextCursorField` added
 - SDK declaration `PaginationRule.offsetParam` added
 - SDK declaration `PaginationRule.pageParam` added
-- SDK declaration `PaginationRuleResponse.cursorParam` added
-- SDK declaration `PaginationRuleResponse.hasMoreField` added
-- SDK declaration `PaginationRuleResponse.idField` added
-- **Breaking:** SDK declaration `PaginationRuleResponse.itemsField` added
-- SDK declaration `PaginationRuleResponse.limitParam` added
-- SDK declaration `PaginationRuleResponse.nextCursorField` added
-- SDK declaration `PaginationRuleResponse.offsetParam` added
-- SDK declaration `PaginationRuleResponse.pageParam` added
+- SDK declaration `PaginationRuleInput` added
 - SDK declaration `PayloadError.attempts` added
 - SDK declaration `PayloadError.docsUrl` added
 - **Breaking:** SDK declaration `PayloadError.errors` added
@@ -1888,18 +2742,12 @@
 - SDK declaration `PreconditionFailedError.type` added
 - **Breaking:** SDK declaration `Project.autoGenerate` added
 - **Breaking:** SDK declaration `Project.createdAt` added
-- SDK declaration `Project.requestId` added
 - **Breaking:** SDK declaration `Project.specId` added
 - **Breaking:** SDK declaration `Project.updatedAt` added
 - SDK declaration `ProjectConfig.docsIndexUrl` added
 - SDK declaration `ProjectConfig.docsUrl` added
 - SDK declaration `ProjectConfig.naming` added
-- SDK declaration `ProjectConfigResponse.docsIndexUrl` added
-- SDK declaration `ProjectConfigResponse.docsUrl` added
-- SDK declaration `ProjectConfigResponse.naming` added
-- **Breaking:** SDK declaration `ProjectList.hasMore` added
-- **Breaking:** SDK declaration `ProjectList.nextCursor` added
-- **Breaking:** SDK declaration `ProjectList.requestId` added
+- SDK declaration `ProjectConfigInput` added
 - SDK declaration `ProjectsUpdateParams.idempotencyKey` added
 - **Breaking:** SDK declaration `Publication.artifactDigest` added
 - **Breaking:** SDK declaration `Publication.createdAt` added
@@ -1920,21 +2768,17 @@
 - SDK declaration `RateLimitError.type` added
 - SDK declaration `RawRequest` added
 - SDK declaration `ReadmeBehavior.quickstartOperation` added
-- SDK declaration `ReadmeBehaviorResponse.quickstartOperation` added
+- SDK declaration `ReadmeBehaviorInput` added
 - SDK declaration `ReferenceResolver` added
-- SDK declaration `ReferenceResolverResponse` added
+- SDK declaration `ReferenceResolverInput` added
 - **Breaking:** SDK declaration `Release.commitSha` added
 - **Breaking:** SDK declaration `Release.createdAt` added
 - **Breaking:** SDK declaration `Release.generationId` added
 - **Breaking:** SDK declaration `Release.importProvenance` added
 - **Breaking:** SDK declaration `Release.releaseChannel` added
-- SDK declaration `Release.requestId` added
 - **Breaking:** SDK declaration `Release.specRevisionId` added
 - **Breaking:** SDK declaration `Release.targetId` added
 - **Breaking:** SDK declaration `Release.updatedAt` added
-- **Breaking:** SDK declaration `ReleaseList.hasMore` added
-- **Breaking:** SDK declaration `ReleaseList.nextCursor` added
-- **Breaking:** SDK declaration `ReleaseList.requestId` added
 - SDK declaration `ReleasesListParams.projectId` added
 - SDK declaration `ReleasesListParams.releaseChannel` added
 - SDK declaration `ReleasesListParams.targetId` added
@@ -1945,12 +2789,14 @@
 - **Breaking:** SDK declaration `RepositoryDelivery.updatedAt` added
 - **Breaking:** SDK declaration `RepositoryDeliveryCreateRequest.targetId` added
 - **Breaking:** SDK declaration `RepositoryDeliveryEvent.createdAt` added
+- SDK declaration `RepositoryDeliveryResponse` added
 - **Breaking:** SDK declaration `RepositoryDeliverySettings.modulePath` added
 - **Breaking:** SDK declaration `RepositoryDeliverySettings.packageName` added
 - **Breaking:** SDK declaration `RepositoryDeliverySettings.publishOnMerge` added
 - SDK declaration `RepositoryDeliverySettingsInput.modulePath` added
 - SDK declaration `RepositoryDeliverySettingsInput.packageName` added
 - SDK declaration `RepositoryDeliverySettingsInput.publishOnMerge` added
+- SDK declaration `RepositoryReference` added
 - SDK declaration `RequestOptions.extraBody` added
 - SDK declaration `RequestOptions.extraQuery` added
 - **Breaking:** SDK declaration `ResponseMetadata.requestId` added
@@ -1959,11 +2805,7 @@
 - SDK declaration `RetryTuning.maxDelayMs` added
 - SDK declaration `RetryTuning.maxRetries` added
 - SDK declaration `RetryTuning.retryNonIdempotent` added
-- SDK declaration `RetryTuningResponse.idempotencyHeader` added
-- SDK declaration `RetryTuningResponse.initialDelayMs` added
-- SDK declaration `RetryTuningResponse.maxDelayMs` added
-- SDK declaration `RetryTuningResponse.maxRetries` added
-- SDK declaration `RetryTuningResponse.retryNonIdempotent` added
+- SDK declaration `RetryTuningInput` added
 - SDK declaration `ServerError.attempts` added
 - SDK declaration `ServerError.docsUrl` added
 - **Breaking:** SDK declaration `ServerError.errors` added
@@ -1975,23 +2817,16 @@
 - SDK declaration `ServerError.type` added
 - **Breaking:** SDK declaration `Spec.createdAt` added
 - **Breaking:** SDK declaration `Spec.projectId` added
-- SDK declaration `Spec.requestId` added
 - **Breaking:** SDK declaration `Spec.revisionLatestId` added
 - **Breaking:** SDK declaration `Spec.updatedAt` added
 - SDK declaration `SpecList` added
+- SDK declaration `SpecPatchInput` added
 - SDK declaration `SpecResponse` added
 - **Breaking:** SDK declaration `SpecRevision.createdAt` added
 - **Breaking:** SDK declaration `SpecRevision.fileCount` added
 - **Breaking:** SDK declaration `SpecRevision.projectId` added
-- SDK declaration `SpecRevision.requestId` added
 - **Breaking:** SDK declaration `SpecRevision.sizeBytes` added
 - **Breaking:** SDK declaration `SpecRevision.specId` added
-- **Breaking:** SDK declaration `SpecRevisionFileList.hasMore` added
-- **Breaking:** SDK declaration `SpecRevisionFileList.nextCursor` added
-- **Breaking:** SDK declaration `SpecRevisionFileList.requestId` added
-- **Breaking:** SDK declaration `SpecRevisionList.hasMore` added
-- **Breaking:** SDK declaration `SpecRevisionList.nextCursor` added
-- **Breaking:** SDK declaration `SpecRevisionList.requestId` added
 - SDK declaration `SpecRevisionsFilesListError` added
 - SDK declaration `SpecRevisionsFilesListParams` added
 - SDK declaration `SpecRevisionsFilesResource` added
@@ -2006,39 +2841,28 @@
 - **Breaking:** SDK declaration `Target.draftId` added
 - **Breaking:** SDK declaration `Target.projectId` added
 - **Breaking:** SDK declaration `Target.releaseChannel` added
-- SDK declaration `Target.requestId` added
 - **Breaking:** SDK declaration `Target.specId` added
 - **Breaking:** SDK declaration `Target.updatedAt` added
 - **Breaking:** SDK declaration `Target.versionCurrent` added
 - SDK declaration `TargetAuthenticationConfig.oauthApplication` added
-- SDK declaration `TargetAuthenticationConfigResponse.oauthApplication` added
+- SDK declaration `TargetAuthenticationConfigInput` added
 - SDK declaration `TargetAuthenticationEnvironment.oauthApplication` added
-- SDK declaration `TargetAuthenticationEnvironmentResponse.oauthApplication` added
+- SDK declaration `TargetAuthenticationEnvironmentInput` added
 - SDK declaration `TargetChecks.repositoryRequired` added
-- SDK declaration `TargetChecksResponse.repositoryRequired` added
+- SDK declaration `TargetChecksInput` added
 - SDK declaration `TargetCliBehavior.changelogUrl` added
 - SDK declaration `TargetCliBehavior.commandName` added
 - SDK declaration `TargetCliBehavior.mcpUrl` added
 - SDK declaration `TargetCliBehavior.skillsRepo` added
 - SDK declaration `TargetCliBehavior.supportUrl` added
 - SDK declaration `TargetCliBehavior.unitTests` added
-- SDK declaration `TargetCliBehaviorResponse.changelogUrl` added
-- SDK declaration `TargetCliBehaviorResponse.commandName` added
-- SDK declaration `TargetCliBehaviorResponse.mcpUrl` added
-- SDK declaration `TargetCliBehaviorResponse.skillsRepo` added
-- SDK declaration `TargetCliBehaviorResponse.supportUrl` added
-- SDK declaration `TargetCliBehaviorResponse.unitTests` added
+- SDK declaration `TargetCliBehaviorInput` added
 - SDK declaration `TargetConfig.docsIndexUrl` added
 - SDK declaration `TargetConfig.docsUrl` added
 - SDK declaration `TargetConfig.naming` added
-- SDK declaration `TargetConfigResponse.docsIndexUrl` added
-- SDK declaration `TargetConfigResponse.docsUrl` added
-- SDK declaration `TargetConfigResponse.naming` added
+- SDK declaration `TargetConfigInput` added
 - **Breaking:** SDK declaration `TargetCreateRequest.projectId` added
 - SDK declaration `TargetCreateRequest.releaseChannel` added
-- **Breaking:** SDK declaration `TargetList.hasMore` added
-- **Breaking:** SDK declaration `TargetList.nextCursor` added
-- **Breaking:** SDK declaration `TargetList.requestId` added
 - SDK declaration `TargetType` added
 - SDK declaration `TargetUpdateRequest.releaseChannel` added
 - SDK declaration `TargetsListParams.projectId` added

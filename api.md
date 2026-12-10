@@ -40,7 +40,7 @@ Body `CreateProjectRequest` (required):
 | `spec` | `SpecFields` | yes | — |
 | `targets` | `InitialTargetFields[]` | yes | Initial first-class Targets. More than one may use the same type with different identities or Deliveries. |
 | `autoGenerate` | `boolean` | no | Whether Typeship should regenerate automatically when the source or saved configuration changes. |
-| `config` | `ProjectConfig \| null` | no | Shared defaults inherited by every Target. GraphQL settings belong in spec.graphql. |
+| `config` | `ProjectConfigInput \| null` | no | Shared defaults inherited by every Target. GraphQL settings belong in spec.graphql. |
 
 Returns: `ProjectResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `ConflictError` (409), `PayloadTooLargeError` (413), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500)
@@ -122,7 +122,7 @@ Body `UpdateProjectRequest` (required):
 | --- | --- | --- | --- |
 | `name` | `string` | no | — |
 | `autoGenerate` | `boolean` | no | — |
-| `config` | `ProjectConfig \| null` | no | Replaces the Project's shared Target defaults. Send null to clear them. |
+| `config` | `ProjectConfigInput \| null` | no | Replaces the Project's shared Target defaults. Send null to clear them. |
 
 Returns: `ProjectResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -263,8 +263,8 @@ Body `SpecUpdateRequest` (required):
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `source` | `SpecSourceInput` | no | — |
-| `patches` | `SpecPatch[]` | no | Replace all patches in order. An empty array removes every patch; null is invalid. |
-| `graphql` | `GraphqlSettings \| null` | no | Replace all GraphQL settings. Null or an empty object clears them. |
+| `patches` | `SpecPatchInput[]` | no | Replace all patches in order. An empty array removes every patch; null is invalid. |
+| `graphql` | `GraphqlSettingsInput \| null` | no | Replace all GraphQL settings. Null or an empty object clears them. |
 
 Returns: `SpecWriteResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `PayloadTooLargeError` (413), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -399,8 +399,8 @@ Body `TargetCreateRequest` (required):
 | `type` | `TargetType` | yes | — |
 | `status` | `"active" \| "disabled"` | no | — |
 | `releaseChannel` | `"stable" \| "prerelease"` | no | — |
-| `checks` | `TargetChecks` | no | — |
-| `config` | `TargetConfig \| null` | no | Target-specific overrides merged over Project.config. GraphQL settings are rejected here and belong to the Spec. |
+| `checks` | `TargetChecksInput` | no | — |
+| `config` | `TargetConfigInput \| null` | no | Target-specific overrides merged over Project.config. GraphQL settings are rejected here and belong to the Spec. |
 | `deliveries` | `DeliveryInput[]` | no | — |
 
 Returns: `TargetResponse`
@@ -486,8 +486,8 @@ Body `TargetUpdateRequest` (required):
 | `name` | `string` | no | — |
 | `status` | `"active" \| "disabled"` | no | — |
 | `releaseChannel` | `"stable" \| "prerelease"` | no | — |
-| `checks` | `TargetChecks` | no | — |
-| `config` | `TargetConfig \| null` | no | Replaces the complete stored override object. Send null or an empty object to resume Project inheritance. Effective values merge over Project.config; GraphQL settings belong to the Spec. |
+| `checks` | `TargetChecksInput` | no | — |
+| `config` | `TargetConfigInput \| null` | no | Replaces the complete stored override object. Send null or an empty object to resume Project inheritance. Effective values merge over Project.config; GraphQL settings belong to the Spec. |
 
 Returns: `TargetResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
@@ -1178,7 +1178,7 @@ const result = await client.organization.get();
 console.log(result);
 ```
 
-Returns: `Organization`
+Returns: `OrganizationResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `RateLimitError` (429), `ServerError` (500)
 
 ## apiKeys

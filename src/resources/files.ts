@@ -33,7 +33,7 @@ export class FilesResource {
     return this._core.requestData<FileResponse, FilesGetError>({
       method: "GET",
       path: `/files/${encodeURIComponent(String(fileId))}`,
-      security: [{},{"apiKey":[]}],
+      security: [{},{"bearerAuth":[]}],
       query: {
         cursor: params?.cursor,
       },

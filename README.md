@@ -18,7 +18,7 @@ Requires Node.js 22+ or a modern browser or edge runtime with `fetch`, `AbortCon
 import { TypeshipClient } from "@typeship-ax/sdk";
 
 const client = new TypeshipClient({
-  bearerToken: process.env["TYPESHIP_TOKEN"], // the default; can be omitted
+  bearerToken: process.env["TYPESHIP_API_KEY"], // the default; can be omitted
 });
 
 const result = await client.organization.get();

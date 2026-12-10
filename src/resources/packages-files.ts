@@ -36,7 +36,7 @@ export class PackagesFilesResource {
     return paginate<FileModel, PackagesFilesListError>(this._core, {
       method: "GET",
       path: `/packages/${encodeURIComponent(String(packageId))}/files`,
-      security: [{},{"apiKey":[]}],
+      security: [{},{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,

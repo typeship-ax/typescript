@@ -57,7 +57,7 @@ export interface ClientOptions {
   /**
    * Sent as `Authorization: Bearer <token>`. Pass a callback for tokens that expire; it is resolved
    * before every attempt, and after a 401 it is called once more with `{ rejected: true }` so it
-   * can refresh instead of returning the rejected token. Defaults to the `TYPESHIP_TOKEN`
+   * can refresh instead of returning the rejected token. Defaults to the `TYPESHIP_API_KEY`
    * environment variable.
    */
   bearerToken?: AuthValue;
@@ -66,7 +66,7 @@ export interface ClientOptions {
    * for each operation. Named values take precedence over convenience options.
    */
   credentials?: {
-    "apiKey"?: AuthValue;
+    "bearerAuth"?: AuthValue;
   };
   /** Per-attempt timeout in milliseconds. Default: 60000. */
   timeoutMs?: number;
@@ -111,7 +111,7 @@ export interface ClientOptions {
 }
 
 /** What client.request authenticates with and refuses. */
-const RAW_POLICY: RawPolicy = {"security":[{"apiKey":[]}],"schemes":["apiKey"],"credentialHeaders":["authorization","cookie","cookie2","proxy-authorization","www-authenticate"],"credentialQuery":[]};
+const RAW_POLICY: RawPolicy = {"security":[{"bearerAuth":[]}],"schemes":["bearerAuth"],"credentialHeaders":["authorization","cookie","cookie2","proxy-authorization","www-authenticate"],"credentialQuery":[]};
 
 /**
  * Typeship — v0.28.0
@@ -173,18 +173,18 @@ export class TypeshipClient {
 
     let bearerCredential: AuthValue | undefined;
 
-    const bearerToken = options.bearerToken ?? credentialEnv("TYPESHIP_TOKEN");
+    const bearerToken = options.bearerToken ?? credentialEnv("TYPESHIP_API_KEY", "TYPESHIP_TOKEN");
     if (bearerToken !== undefined) bearerCredential = bearerAuth(bearerToken);
 
-    const allowedCredentials = new Set<string>(["apiKey"]);
+    const allowedCredentials = new Set<string>(["bearerAuth"]);
     for (const name of Object.keys(options.credentials ?? {})) {
       if (!allowedCredentials.has(name)) throw new Error("Unknown security scheme: " + name);
     }
     const credentials: Record<string, SecurityCredential> = Object.create(null);
     {
-      const named = options.credentials && Object.hasOwn(options.credentials, "apiKey") ? options.credentials["apiKey"] : undefined;
+      const named = options.credentials && Object.hasOwn(options.credentials, "bearerAuth") ? options.credentials["bearerAuth"] : undefined;
       const value = named !== undefined ? bearerAuth(named) : bearerCredential;
-      if (value !== undefined) credentials["apiKey"] = { headers: { ["Authorization"]: value } };
+      if (value !== undefined) credentials["bearerAuth"] = { headers: { ["Authorization"]: value } };
     }
     const v = options.validate;
     const validate = v

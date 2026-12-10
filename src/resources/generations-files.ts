@@ -35,7 +35,7 @@ export class GenerationsFilesResource {
     return paginate<FileModel, GenerationsFilesListError>(this._core, {
       method: "GET",
       path: `/generations/${encodeURIComponent(String(generationId))}/files`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,

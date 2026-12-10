@@ -59,7 +59,7 @@ export class DeliveriesResource {
     return this._core.requestData<DeliveryResponse, DeliveriesCreateError>({
       method: "POST",
       path: "/deliveries",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
@@ -97,7 +97,7 @@ export class DeliveriesResource {
     return paginate<Delivery, DeliveriesListError>(this._core, {
       method: "GET",
       path: "/deliveries",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
@@ -142,7 +142,7 @@ export class DeliveriesResource {
     return this._core.requestData<DeliveryResponse, DeliveriesGetError>({
       method: "GET",
       path: `/deliveries/${encodeURIComponent(String(deliveryId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       idempotent: true,
       schemaKey: "deliveries.get",
       codec: {
@@ -190,7 +190,7 @@ export class DeliveriesResource {
     return this._core.requestData<DeliveryResponse, DeliveriesUpdateError>({
       method: "PATCH",
       path: `/deliveries/${encodeURIComponent(String(deliveryId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
@@ -242,7 +242,7 @@ export class DeliveriesResource {
     return this._core.requestData<DeletedDelivery, DeliveriesDeleteError>({
       method: "DELETE",
       path: `/deliveries/${encodeURIComponent(String(deliveryId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
       },

@@ -41,7 +41,7 @@ export class SpecRevisionsFilesResource {
     return paginate<SpecRevisionFile, SpecRevisionsFilesListError>(this._core, {
       method: "GET",
       path: `/spec-revisions/${encodeURIComponent(String(specRevisionId))}/files`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,

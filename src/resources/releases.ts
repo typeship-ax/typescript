@@ -38,7 +38,7 @@ export class ReleasesResource {
     return paginate<Release, ReleasesListError>(this._core, {
       method: "GET",
       path: "/releases",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
@@ -79,7 +79,7 @@ export class ReleasesResource {
     return this._core.requestData<ReleaseResponse, ReleasesGetError>({
       method: "GET",
       path: `/releases/${encodeURIComponent(String(releaseId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       idempotent: true,
       schemaKey: "releases.get",
       codec: {
@@ -122,7 +122,7 @@ export class ReleasesResource {
     return this._core.requestData<ReleaseResponse, ReleasesRetryError>({
       method: "POST",
       path: `/releases/${encodeURIComponent(String(releaseId))}/retry`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },

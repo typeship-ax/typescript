@@ -46,7 +46,7 @@ export class GenerationsResource {
     return this._core.requestData<GenerationResponse, GenerationsGetError>({
       method: "GET",
       path: `/generations/${encodeURIComponent(String(generationId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       idempotent: true,
       schemaKey: "generations.get",
       codec: {
@@ -77,7 +77,7 @@ export class GenerationsResource {
     return paginate<Generation, GenerationsListError>(this._core, {
       method: "GET",
       path: "/generations",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,

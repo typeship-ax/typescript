@@ -48,7 +48,7 @@ export class SpecRevisionsResource {
     return paginate<SpecRevision, SpecRevisionsListError>(this._core, {
       method: "GET",
       path: "/spec-revisions",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
@@ -91,7 +91,7 @@ export class SpecRevisionsResource {
     return this._core.requestData<SpecRevisionResponse, SpecRevisionsGetError>({
       method: "GET",
       path: `/spec-revisions/${encodeURIComponent(String(specRevisionId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       idempotent: true,
       schemaKey: "specRevisions.get",
       codec: {

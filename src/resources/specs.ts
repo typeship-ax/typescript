@@ -44,7 +44,7 @@ export class SpecsResource {
     return paginate<Spec, SpecsListError>(this._core, {
       method: "GET",
       path: "/specs",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
@@ -83,7 +83,7 @@ export class SpecsResource {
     return this._core.requestData<SpecResponse, SpecsGetError>({
       method: "GET",
       path: `/specs/${encodeURIComponent(String(specId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       idempotent: true,
       schemaKey: "specs.get",
       codec: {
@@ -137,7 +137,7 @@ export class SpecsResource {
     return this._core.requestData<SpecWriteResponse, SpecsUpdateError>({
       method: "PATCH",
       path: `/specs/${encodeURIComponent(String(specId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
@@ -187,7 +187,7 @@ export class SpecsResource {
     return this._core.requestData<SpecWriteResponse, SpecsRefreshError>({
       method: "POST",
       path: `/specs/${encodeURIComponent(String(specId))}/refresh`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },

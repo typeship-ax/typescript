@@ -33,7 +33,7 @@ export class ApiKeysResource {
     return paginate<ApiKey, ApiKeysListError>(this._core, {
       method: "GET",
       path: "/api-keys",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
@@ -72,7 +72,7 @@ export class ApiKeysResource {
     return this._core.requestData<ApiKeyResponse, ApiKeysGetError>({
       method: "GET",
       path: `/api-keys/${encodeURIComponent(String(apiKeyId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       idempotent: true,
       schemaKey: "apiKeys.get",
       codec: {
@@ -110,7 +110,7 @@ export class ApiKeysResource {
     return this._core.requestData<ApiKeyResponse, ApiKeysRevokeError>({
       method: "POST",
       path: `/api-keys/${encodeURIComponent(String(apiKeyId))}/revoke`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
       },

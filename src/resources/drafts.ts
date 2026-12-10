@@ -52,7 +52,7 @@ export class DraftsResource {
     return paginate<Draft, DraftsListError>(this._core, {
       method: "GET",
       path: "/drafts",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
@@ -100,7 +100,7 @@ export class DraftsResource {
     return this._core.requestData<DraftResponse, DraftsGetError>({
       method: "GET",
       path: `/drafts/${encodeURIComponent(String(draftId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         include: delimited(params?.include, ","),
       },
@@ -154,7 +154,7 @@ export class DraftsResource {
     return this._core.requestData<DraftResponse, DraftsUpdateError>({
       method: "PATCH",
       path: `/drafts/${encodeURIComponent(String(draftId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
@@ -200,7 +200,7 @@ export class DraftsResource {
     return this._core.requestData<DraftResponse, DraftsResolveError>({
       method: "POST",
       path: `/drafts/${encodeURIComponent(String(draftId))}/resolve`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       body,
       schemaKey: "drafts.resolve",
       codec: {
@@ -235,7 +235,7 @@ export class DraftsResource {
     return this._core.requestData<DraftResponse, DraftsRecoverError>({
       method: "POST",
       path: `/drafts/${encodeURIComponent(String(draftId))}/recover`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       body,
       schemaKey: "drafts.recover",
       codec: {

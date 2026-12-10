@@ -13,7 +13,7 @@ import {
   ServerError,
   UnauthorizedError,
 } from "../errors.js";
-import type { ErrorModel, Organization } from "../types.js";
+import type { ErrorModel, OrganizationResponse } from "../types.js";
 
 export class OrganizationResource {
   constructor(private readonly _core: HttpCore) {}
@@ -24,15 +24,15 @@ export class OrganizationResource {
    * credential belongs to.
    * `GET /organization`
    */
-  get(options?: RequestOptions): ApiPromise<Organization> {
-    return this._core.requestData<Organization, OrganizationGetError>({
+  get(options?: RequestOptions): ApiPromise<OrganizationResponse> {
+    return this._core.requestData<OrganizationResponse, OrganizationGetError>({
       method: "GET",
       path: "/organization",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       idempotent: true,
       schemaKey: "organization.get",
       codec: {
-        response: "Organization",
+        response: "OrganizationResponse",
         errors: {
           "400": "ErrorModel",
           "401": "ErrorModel",

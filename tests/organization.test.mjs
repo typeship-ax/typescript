@@ -8,7 +8,7 @@ import { queryValues, startMock } from "./helper.mjs";
 test("organization.get GET /organization", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"org_7k2m9q4v1p8d3h6c\",\"object\":\"organization\",\"name\":\"example\",\"plan\":\"free\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
-    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"apiKey":"test-token"} });
+    const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
     const result = await client.organization.get();
     const request = mock.requests[0];
     assert.equal(request.method, "GET");

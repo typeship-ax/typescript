@@ -53,7 +53,7 @@ export class TargetsResource {
     return this._core.requestData<TargetResponse, TargetsCreateError>({
       method: "POST",
       path: "/targets",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
@@ -90,7 +90,7 @@ export class TargetsResource {
     return paginate<Target, TargetsListError>(this._core, {
       method: "GET",
       path: "/targets",
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       query: {
         limit: params?.limit,
         cursor: params?.cursor,
@@ -131,7 +131,7 @@ export class TargetsResource {
     return this._core.requestData<TargetResponse, TargetsGetError>({
       method: "GET",
       path: `/targets/${encodeURIComponent(String(targetId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       idempotent: true,
       schemaKey: "targets.get",
       codec: {
@@ -181,7 +181,7 @@ export class TargetsResource {
     return this._core.requestData<TargetResponse, TargetsUpdateError>({
       method: "PATCH",
       path: `/targets/${encodeURIComponent(String(targetId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
@@ -230,7 +230,7 @@ export class TargetsResource {
     return this._core.requestData<DeletedTarget, TargetsDeleteError>({
       method: "DELETE",
       path: `/targets/${encodeURIComponent(String(targetId))}`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
       },
@@ -273,7 +273,7 @@ export class TargetsResource {
     return this._core.requestData<ReleaseResponse, TargetsAdoptError>({
       method: "POST",
       path: `/targets/${encodeURIComponent(String(targetId))}/adopt`,
-      security: [{"apiKey":[]}],
+      security: [{"bearerAuth":[]}],
       headers: {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
