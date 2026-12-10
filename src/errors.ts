@@ -47,10 +47,3 @@ export class PreconditionFailedError extends ApiError<412, ErrorModel> {
     super("HTTP 412", 412, body, response);
   }
 }
-
-/** Raised for an error status the API does not document separately. */
-export class ApiResponseError extends ApiError<number, ErrorModel> {
-  constructor(body: ErrorModel, response: ResponseMeta) {
-    super("HTTP " + response.status, response.status, body, response);
-  }
-}

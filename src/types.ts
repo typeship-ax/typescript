@@ -64,59 +64,40 @@ export const TargetType = {
 } as const;
 export type TargetType = (typeof TargetType)[keyof typeof TargetType];
 
-export interface UrlSpecInput {
-  /**
-   * URL of an OpenAPI document, a GraphQL SDL file, or a GraphQL
-   * endpoint (introspected automatically). Fetched server-side.
-   * Format: uri
-   */
-  url: string;
-  /**
-   * Request headers for a protected URL. Sent on the document GET and GraphQL introspection POST,
-   * never returned or retained by one-shot generation.
-   */
-  headers?: Record<string, string>;
-}
+/** Unique identifier for a Package. */
+export type PackageId = string;
 
-export interface InlineSpecInput {
-  /**
-   * Raw Spec text (OpenAPI JSON/YAML or GraphQL SDL). Up to 4 MB, because the request body carries
-   * it; send Specs up to 10 MB with `url`.
-   */
-  inline: string;
-}
-
-/** A Spec for one-shot generation, provided as exactly one URL or inline entrypoint. */
-export type SpecInput = UrlSpecInput | InlineSpecInput;
-
-export interface GenerateRequest {
-  spec: SpecInput;
-  /** One-shot Target descriptor; no persisted Target is created. */
-  target: {
-    type: TargetType;
-  };
-  /**
-   * npm package or Python distribution override. Valid only for the TypeScript and Python SDK
-   * targets.
-   */
+/**
+ * Registry identity for the package, with the same field names as a repository Delivery. Omit it to
+ * use the defaults derived from the Spec.
+ */
+export interface PackageIdentityInput {
+  /** npm package or Python distribution name. Valid only for the TypeScript and Python SDK types. */
   packageName?: string;
-  /**
-   * Go module path override for the generated artifact's own module. Valid only for the Go SDK and
-   * CLI Targets. Projects derive this from the Go destination repository by default.
-   */
+  /** Go module path. Valid only for the Go SDK and CLI types. */
   modulePath?: string;
-  config?: Config;
 }
 
-export interface GeneratedFile {
-  /** Repo-relative path inside the generated package. */
-  path: string;
-  content: string;
+/**
+ * Registry identity the package was generated with, with the same field names as a repository
+ * Delivery.
+ */
+export interface PackageIdentity {
+  /** npm package or Python distribution name; null for other types. */
+  packageName: string | null;
+  /** Go module path; null for other types. */
+  modulePath: string | null;
+}
+
+export interface CreatePackageRequest {
+  type: TargetType;
   /**
-   * Exact Git file mode. Omitted one-shot outputs are regular files.
-   * Default: "100644"
+   * The Spec to generate from, as a `url` or `inline` source. Repository sources belong to
+   * Projects.
    */
-  mode?: ("100644" | "100755") | (string & {});
+  source: SpecSourceInput;
+  identity?: PackageIdentityInput;
+  config?: Config;
 }
 
 export interface GenerationWarning {
@@ -213,50 +194,75 @@ export interface SpecRevisionFileList {
   requestId: RequestId;
 }
 
-export interface GenerationResult {
-  /** One generated package. It has no ID: download it with download.url before download.expires_at. */
-  object: "package" | (string & {});
-  files: GeneratedFile[];
-  download?: GenerationDownload;
-  warnings: GenerationWarning[];
-  coverage: GenerationCoverage;
-  /**
-   * Anonymous, URL-sourced generations only. A link a signed-in person can open to turn this run
-   * into a project in their organization (same Spec, Target, and config). Lasts seven days. Null
-   * for inline Specs; absent on keyed calls.
-   */
-  claim?: null
-    | {
-        url: string;
-        /** Format: date-time */
-        expiresAt: Date;
-      };
-  requestId: RequestId;
+/** The ZIP that downloadPackage returns. Its bytes are stable, so verify a download against sha256. */
+export interface PackageArchive {
+  /** SHA-256 of the ZIP bytes. */
+  sha256: string;
+  sizeBytes: number;
 }
 
-/**
- * Complete package ZIP from this exact result. Present on requests with Idempotency-Key, including
- * automatic CLI, MCP, and SDK keys. Download before expires_at, verify sha256, and extract into an
- * empty directory. Anyone with this URL can download the package; keep it private. Reading does not
- * generate again or extend the 24-hour replay window.
- */
-export interface GenerationDownload {
-  /** Format: uri */
+export interface PackageClaim {
+  /**
+   * Link a signed-in person opens to save this run as a Project in their organization.
+   * Format: uri
+   */
   url: string;
   /** Format: date-time */
   expiresAt: Date;
-  /** SHA-256 of the downloaded ZIP bytes. */
-  sha256: string;
-  sizeBytes: number;
-  fileCount: number;
 }
+
+/**
+ * One generated package, kept for 24 hours. List its files with listPackageFiles and download the
+ * ZIP with downloadPackage. Nothing is readable after expires_at.
+ */
+export interface Package {
+  id: PackageId;
+  object: "package" | (string & {});
+  type: TargetType | (string & {});
+  /** Generation finished; a Package is created only when it succeeds. */
+  status: "completed" | (string & {});
+  identity: PackageIdentity;
+  /** Files in the package. */
+  fileCount: number;
+  archive: PackageArchive;
+  warnings: GenerationWarning[];
+  coverage: GenerationCoverage;
+  /**
+   * Anonymous Packages from a public URL Spec without source headers only. Sign in through
+   * claim.url within seven days to save the Spec, type, and config as a Project. Null otherwise.
+   */
+  claim: PackageClaim | null;
+  /**
+   * When the Package and its files stop being readable.
+   * Format: date-time
+   */
+  expiresAt: Date;
+  /** Format: date-time */
+  createdAt: Date;
+  /**
+   * Equal to created_at; a Package does not change after it is created.
+   * Format: date-time
+   */
+  updatedAt: Date;
+}
+
+export type PackageResponse = Package & ResponseMetadata;
+
+/** The new Package and the token that reads it without an API key. */
+export type PackageCreateResponse = Package & ResponseMetadata & {
+  /**
+   * Reads this Package, and only this Package, until expires_at. Send it in the Package-Token
+   * header. Returned only by createPackage and its replays; keep it private.
+   */
+  accessToken: string;
+};
 
 export interface UrlSpecSourceSettings {
   /**
    * URL fetched for every generation.
    * Format: uri
    */
-  url: string;
+  href: string;
   /** Whether Typeship has stored write-only request headers for this URL. */
   headersConfigured: boolean;
 }
@@ -295,7 +301,7 @@ export interface UrlSpecSourceSettingsInput {
    * URL of an OpenAPI document, GraphQL SDL file, or GraphQL endpoint.
    * Format: uri
    */
-  url: string;
+  href: string;
   /**
    * Request headers for a protected URL. Values are never returned or recorded in revision history.
    * When updating the same URL, omit headers to preserve the stored values or pass null to remove
@@ -322,7 +328,20 @@ export interface RepositorySpecSourceInput {
   repository: RepositorySpecSourceSettingsInput;
 }
 
-export type SpecSourceInput = UrlSpecSourceInput | RepositorySpecSourceInput;
+export interface InlineSpecSourceInput {
+  type: "inline";
+  /**
+   * Raw Spec text (OpenAPI JSON or YAML, or GraphQL SDL). Up to 4 MB, because the request body
+   * carries it; send Specs up to 10 MB by URL. An inline Spec cannot reference other documents.
+   */
+  inline: string;
+}
+
+/**
+ * Where a Spec comes from. Packages take `url` or `inline`; Projects take `url` or `repository`,
+ * because a Project fetches its Spec again on every refresh.
+ */
+export type SpecSourceInput = UrlSpecSourceInput | InlineSpecSourceInput | RepositorySpecSourceInput;
 
 /**
  * A fix applied to the resolved Spec before generation. Paths are JSON
@@ -1722,7 +1741,7 @@ export interface UrlSpecRevisionSource {
   type: "url";
   url: {
     /** Format: uri */
-    url: string;
+    href: string;
   };
 }
 

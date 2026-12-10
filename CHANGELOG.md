@@ -5,22 +5,29 @@
 
 
 
-## 0.28.0 (2026-12-09) (669 breaking)
+## 0.28.0 (2026-12-10) (675 breaking)
 
 ### Added
 - `specs.list()`: GET `/specs`
 - `specRevisions.files.list()`: GET `/spec-revisions/{spec_revision_id}/files`
 - `generations.files.list()`: GET `/generations/{generation_id}/files`
 - `drafts.files.list()`: GET `/drafts/{draft_id}/files`
+- `packages.create()`: POST `/packages`
+- `packages.get()`: GET `/packages/{package_id}`
+- `packages.files.list()`: GET `/packages/{package_id}/files`
 
 ### Removed (breaking)
 - `specRevisions.listFiles()`: GET `/spec-revisions/{spec_revision_id}/files`
 - `generations.listFiles()`: GET `/generations/{generation_id}/files`
 - `drafts.listFiles()`: GET `/drafts/{draft_id}/files`
+- `packages.generate()`: POST `/generate`
 
 ### Changed
 - `projects.create()`
   - **breaking** `body-field-type-changed`: request body.spec.diagnostic\_policy removed \(was DiagnosticPolicy\)
+  - **breaking** `body-field-type-changed`: request body.spec.source.url.url removed \(was string\)
+  - **breaking** `body-field-type-changed`: request body.spec.source.url.href added: string \(required\)
+  - `body-field-type-changed`: request body.spec.source variant added: InlineSpecSourceInput
   - **breaking** `body-field-type-changed`: request body.targets\[\].config.cli.update\_notice removed \(was boolean\)
   - `body-field-type-changed`: request body.targets\[\].config.cli.unit\_tests added: boolean \(optional\)
   - **breaking** `body-field-type-changed`: request body.targets\[\].config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
@@ -187,6 +194,9 @@
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `specs.update()`
+  - **breaking** `body-field-type-changed`: request body.source.url.url removed \(was string\)
+  - **breaking** `body-field-type-changed`: request body.source.url.href added: string \(required\)
+  - `body-field-type-changed`: request body.source variant added: InlineSpecSourceInput
   - **breaking** `body-field-removed`: request body.diagnostic\_policy removed \(was DiagnosticPolicy\)
   - **breaking** `return-type-changed`: response type changed: Spec -&gt; SpecWriteResponse
   - `return-type-changed`: response intersection added: \{ /\*\* \* The Generations that will apply this write, one p...
@@ -252,6 +262,8 @@
   - **breaking** `return-type-changed`: response.data\[\].patch\_diagnostics removed \(was DiagnosticWarning\[\]\)
   - **breaking** `return-type-changed`: response.data\[\].source.repository.commit\_sha variant added: GitSha
   - **breaking** `return-type-changed`: response.data\[\].source.repository.commit\_sha variant added: null
+  - **breaking** `return-type-changed`: response.data\[\].source.url.url removed \(was string\)
+  - `return-type-changed`: response.data\[\].source.url.href added: string \(required\)
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -267,6 +279,8 @@
   - **breaking** `return-type-changed`: response.patch\_diagnostics removed \(was DiagnosticWarning\[\]\)
   - **breaking** `return-type-changed`: response.source.repository.commit\_sha variant added: GitSha
   - **breaking** `return-type-changed`: response.source.repository.commit\_sha variant added: null
+  - **breaking** `return-type-changed`: response.source.url.url removed \(was string\)
+  - `return-type-changed`: response.source.url.href added: string \(required\)
   - `documentation-changed`: summary or description changed
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -794,48 +808,27 @@
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 502.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `files.get()`
+  - `param-added`: request parameter.Package-Token added: string \(optional\)
   - **breaking** `return-type-changed`: response type changed: \{ /\*\* \* At most 24 KiB of the file starting at offset, en... -&gt; \{ /\*\* \* At most 24 KiB of the file starting at offset, en...
   - **breaking** `return-type-changed`: response.created\_at type changed: string -&gt; Date
+  - `auth-changed`: required -&gt; optional
+  - `documentation-changed`: summary or description changed
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-- `packages.generate()`
-  - **breaking** `body-field-type-changed`: request body.target.type enum value removed: "go\_cli"
-  - **breaking** `body-field-type-changed`: request body.config.auth.credential\_variables.\* type changed: \{ username: string; password: string; \} -&gt; BasicCredentialVariables
-  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification type changed: \{ /\*\* resource.method of a safe identity read with no req... -&gt; \{ /\*\* resource.method of a safe identity read with no req...
-  - `body-field-type-changed`: request body.config.auth.identity\_verification intersection removed: \{ subject\_field: string; \} \| \{ account\_field: string; \} \|...
-  - **breaking** `body-field-type-changed`: request body.config.auth.identity\_verification intersection added: \{ subjectField: string; \} \| \{ accountField: string; \} \| \{...
-  - **breaking** `body-field-type-changed`: request body.config.cli.update\_notice removed \(was boolean\)
-  - **breaking** `body-field-type-changed`: request body.config.mcp.access type changed: \{ /\*\* \* Exact issuer allowed to sign MCP connection token... -&gt; \{ /\*\* \* Exact issuer allowed to sign MCP connection token...
-  - **breaking** `body-field-type-changed`: request body.config.mcp.reference\_resolvers.\*.\* type changed: \{ /\*\* OperationId, "METHOD /path", MCP tool name, or dott... -&gt; ReferenceResolver
-  - **breaking** `body-field-type-changed`: request body.config.retries.operations type changed: Record&lt;string, RetryTuning&gt; -&gt; \{ \[key: string\]: RetryTuning \}
-  - `body-field-type-changed`: request body.config.retries.idempotency\_header added: string \(optional\)
-  - `body-field-type-changed`: request body.config.naming added: NamingConfig \(optional\)
-  - **breaking** `body-field-removed`: request body.go\_sdk removed \(was GoSdkDescriptor\)
-  - **breaking** `return-type-changed`: response.claim.expires\_at type changed: string -&gt; Date
-  - **breaking** `return-type-changed`: response.coverage.generated removed \(was number\)
-  - **breaking** `return-type-changed`: response.coverage.omitted removed \(was number\)
-  - **breaking** `return-type-changed`: response.coverage.total removed \(was number\)
-  - `return-type-changed`: response.coverage.generated\_count added: number \(required\)
-  - `return-type-changed`: response.coverage.omitted\_count added: number \(required\)
-  - `return-type-changed`: response.coverage.total\_count added: number \(required\)
-  - **breaking** `return-type-changed`: response.download.expires\_at type changed: string -&gt; Date
-  - `documentation-changed`: summary or description changed
-  - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 401.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 403.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 409.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 413.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 422.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
-  - `error-schema-changed`: error default.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
 - `packages.download()`
+  - **breaking** `param-added`: request parameter.package\_id added: PackageId \(required\)
+  - `param-added`: request parameter.Package-Token added: string \(optional\)
+  - **breaking** `param-removed`: request parameter.token removed \(was string\)
+  - `http-changed`: GET /generate/download -&gt; GET /packages/\{package\_id\}/download
+  - `auth-changed`: none -&gt; optional
   - `documentation-changed`: summary or description changed
   - `error-schema-changed`: error 400.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
+  - **breaking** `error-added`: 401: UnauthorizedError
+  - **breaking** `error-added`: 403: ForbiddenError
   - `error-schema-changed`: error 404.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 429.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
   - `error-schema-changed`: error 500.errors\[\].code enum values removed: "dependency\_cross\_lineage", "dependency\_cross\_project", "dependency\_cycle", "dependency\_disabled", "dependency\_missing", "dependency\_module\_path\_missing", "dependency\_not\_found", "dependency\_revision\_mismatch", "dependency\_self", "dependency\_unreleased", "dependency\_wrong\_generator"
@@ -901,9 +894,7 @@
 - SDK declaration `ApiKeysResource.list` changed
 - SDK declaration `ApiKeysResource.revoke` changed
 - SDK declaration `ApiKeysRevokeError` changed
-- SDK declaration `ApiResponseError` changed
-- SDK declaration `ApiResponseError.body` changed
-- SDK declaration `ApiResponseError.new` changed
+- **Breaking:** SDK declaration `ApiResponseError` removed
 - **Breaking:** SDK declaration `AuthenticationConfig.approval_url` removed
 - **Breaking:** SDK declaration `AuthenticationConfig.credential_parameters` removed
 - **Breaking:** SDK declaration `AuthenticationConfig.credential_variables` removed
@@ -1100,12 +1091,9 @@
 - SDK declaration `FilesGetError` changed
 - SDK declaration `FilesResource.get` changed
 - **Breaking:** SDK declaration `GenerateProjectRequest.target_id` removed
-- **Breaking:** SDK declaration `GenerateRequest.go_sdk` removed
-- **Breaking:** SDK declaration `GenerateRequest.module_path` removed
-- **Breaking:** SDK declaration `GenerateRequest.package_name` removed
-- SDK declaration `GenerateRequest.target` changed
+- **Breaking:** SDK declaration `GenerateRequest` removed
 - **Breaking:** SDK declaration `GenerateRequestRead` removed
-- SDK declaration `GeneratedFile.mode` changed
+- **Breaking:** SDK declaration `GeneratedFile` removed
 - **Breaking:** SDK declaration `GeneratedFileRead` removed
 - **Breaking:** SDK declaration `Generation.created_at` removed
 - **Breaking:** SDK declaration `Generation.file_count` removed
@@ -1129,9 +1117,7 @@
 - **Breaking:** SDK declaration `GenerationCoverage.total` removed
 - **Breaking:** SDK declaration `GenerationCoverage.upgrade_url` removed
 - **Breaking:** SDK declaration `GenerationCoverageRead` removed
-- **Breaking:** SDK declaration `GenerationDownload.expires_at` removed
-- **Breaking:** SDK declaration `GenerationDownload.file_count` removed
-- **Breaking:** SDK declaration `GenerationDownload.size_bytes` removed
+- **Breaking:** SDK declaration `GenerationDownload` removed
 - **Breaking:** SDK declaration `GenerationList.has_more` removed
 - **Breaking:** SDK declaration `GenerationList.next_cursor` removed
 - SDK declaration `GenerationList.object` changed
@@ -1141,10 +1127,9 @@
 - **Breaking:** SDK declaration `GenerationRead` removed
 - **Breaking:** SDK declaration `GenerationResponseRead` removed
 - **Breaking:** SDK declaration `GenerationResponseWrite` removed
-- SDK declaration `GenerationResult.claim` changed
-- SDK declaration `GenerationResult.object` changed
-- **Breaking:** SDK declaration `GenerationResult.request_id` removed
+- **Breaking:** SDK declaration `GenerationResult` removed
 - **Breaking:** SDK declaration `GenerationResultRead` removed
+- SDK declaration `GenerationStatus` changed
 - **Breaking:** SDK declaration `GenerationWrite` removed
 - SDK declaration `GenerationsGetError` changed
 - SDK declaration `GenerationsListError` changed
@@ -1181,6 +1166,7 @@
 - **Breaking:** SDK declaration `InitialTargetFields.release_channel` removed
 - SDK declaration `InitialTargetFields.type` changed
 - **Breaking:** SDK declaration `InitialTargetFieldsRead` removed
+- **Breaking:** SDK declaration `InlineSpecInput` removed
 - **Breaking:** SDK declaration `InternalServerError` removed
 - SDK declaration `ListObject` changed
 - SDK declaration `McpBehavior.access` changed
@@ -1234,9 +1220,11 @@
 - SDK declaration `PackageCheck.status` changed
 - **Breaking:** SDK declaration `PackageCheckRead` removed
 - SDK declaration `PackagesDownloadError` changed
-- SDK declaration `PackagesGenerateError` changed
+- **Breaking:** SDK declaration `PackagesDownloadParams.token` removed
+- **Breaking:** SDK declaration `PackagesGenerateError` removed
+- **Breaking:** SDK declaration `PackagesGenerateParams` removed
 - SDK declaration `PackagesResource.download` changed
-- SDK declaration `PackagesResource.generate` changed
+- **Breaking:** SDK declaration `PackagesResource.generate` removed
 - SDK declaration `Page.new` changed
 - **Breaking:** SDK declaration `PaginationRule.cursor_param` removed
 - **Breaking:** SDK declaration `PaginationRule.has_more_field` removed
@@ -1394,7 +1382,9 @@
 - SDK declaration `Spec.source` changed
 - **Breaking:** SDK declaration `Spec.updated_at` removed
 - **Breaking:** SDK declaration `SpecFields.diagnostic_policy` removed
+- SDK declaration `SpecFields.source` changed
 - **Breaking:** SDK declaration `SpecFieldsRead` removed
+- **Breaking:** SDK declaration `SpecInput` removed
 - **Breaking:** SDK declaration `SpecInputRead` removed
 - **Breaking:** SDK declaration `SpecPatchRead` removed
 - SDK declaration `SpecPatchResponse.op` changed
@@ -1437,6 +1427,7 @@
 - SDK declaration `SpecRevisionsResource.list` changed
 - **Breaking:** SDK declaration `SpecRevisionsResource.listFiles` removed
 - SDK declaration `SpecSource` changed
+- SDK declaration `SpecSourceInput` changed
 - **Breaking:** SDK declaration `SpecSourceInputRead` removed
 - **Breaking:** SDK declaration `SpecSourceRead` removed
 - **Breaking:** SDK declaration `SpecSourceWrite` removed
@@ -1541,7 +1532,7 @@
 - SDK declaration `TypeshipClient.generations.wait` changed
 - SDK declaration `TypeshipClient.organization.get` changed
 - SDK declaration `TypeshipClient.packages.download` changed
-- SDK declaration `TypeshipClient.packages.generate` changed
+- **Breaking:** SDK declaration `TypeshipClient.packages.generate` removed
 - SDK declaration `TypeshipClient.projects.create` changed
 - SDK declaration `TypeshipClient.projects.delete` changed
 - SDK declaration `TypeshipClient.projects.generate` changed
@@ -1565,9 +1556,13 @@
 - SDK declaration `TypeshipClient.targets.update` changed
 - **Breaking:** SDK declaration `UpdateProjectRequest.auto_generate` removed
 - **Breaking:** SDK declaration `UpdateProjectRequestRead` removed
+- **Breaking:** SDK declaration `UrlSpecInput` removed
 - **Breaking:** SDK declaration `UrlSpecInputRead` removed
+- SDK declaration `UrlSpecRevisionSource.url` changed
 - **Breaking:** SDK declaration `UrlSpecSourceInputRead` removed
 - **Breaking:** SDK declaration `UrlSpecSourceSettings.headers_configured` removed
+- **Breaking:** SDK declaration `UrlSpecSourceSettings.url` removed
+- **Breaking:** SDK declaration `UrlSpecSourceSettingsInput.url` removed
 - **Breaking:** SDK declaration `UrlSpecSourceSettingsInputRead` removed
 - **Breaking:** SDK declaration `UrlSpecSourceSettingsWrite` removed
 - **Breaking:** SDK declaration `UrlSpecSourceWrite` removed
@@ -1589,15 +1584,6 @@
 - **Breaking:** SDK declaration `ApiKeyList.nextCursor` added
 - **Breaking:** SDK declaration `ApiKeyList.requestId` added
 - SDK declaration `ApiPromise` added
-- SDK declaration `ApiResponseError.attempts` added
-- SDK declaration `ApiResponseError.docsUrl` added
-- **Breaking:** SDK declaration `ApiResponseError.errors` added
-- SDK declaration `ApiResponseError.field` added
-- SDK declaration `ApiResponseError.idempotencyKey` added
-- SDK declaration `ApiResponseError.idempotent` added
-- SDK declaration `ApiResponseError.retryable` added
-- SDK declaration `ApiResponseError.suggestedAction` added
-- SDK declaration `ApiResponseError.type` added
 - SDK declaration `AuthenticationConfig.approvalUrl` added
 - SDK declaration `AuthenticationConfig.credentialParameters` added
 - SDK declaration `AuthenticationConfig.credentialVariables` added
@@ -1650,6 +1636,7 @@
 - SDK declaration `ConflictError.retryable` added
 - SDK declaration `ConflictError.suggestedAction` added
 - SDK declaration `ConflictError.type` added
+- SDK declaration `CreatePackageRequest` added
 - SDK declaration `CreateProjectRequest.autoGenerate` added
 - **Breaking:** SDK declaration `DeletedDelivery.requestId` added
 - **Breaking:** SDK declaration `DeletedProject.requestId` added
@@ -1722,6 +1709,7 @@
 - **Breaking:** SDK declaration `FileList.requestId` added
 - **Breaking:** SDK declaration `FileModel.createdAt` added
 - **Breaking:** SDK declaration `FileModel.sizeBytes` added
+- SDK declaration `FilesGetParams.packageToken` added
 - SDK declaration `ForbiddenError.attempts` added
 - SDK declaration `ForbiddenError.docsUrl` added
 - **Breaking:** SDK declaration `ForbiddenError.errors` added
@@ -1732,8 +1720,6 @@
 - SDK declaration `ForbiddenError.suggestedAction` added
 - SDK declaration `ForbiddenError.type` added
 - SDK declaration `GenerateProjectRequest.targetId` added
-- SDK declaration `GenerateRequest.modulePath` added
-- SDK declaration `GenerateRequest.packageName` added
 - **Breaking:** SDK declaration `Generation.createdAt` added
 - **Breaking:** SDK declaration `Generation.fileCount` added
 - **Breaking:** SDK declaration `Generation.projectId` added
@@ -1748,13 +1734,9 @@
 - SDK declaration `GenerationCoverage.signupUrl` added
 - **Breaking:** SDK declaration `GenerationCoverage.totalCount` added
 - SDK declaration `GenerationCoverage.upgradeUrl` added
-- **Breaking:** SDK declaration `GenerationDownload.expiresAt` added
-- **Breaking:** SDK declaration `GenerationDownload.fileCount` added
-- **Breaking:** SDK declaration `GenerationDownload.sizeBytes` added
 - **Breaking:** SDK declaration `GenerationList.hasMore` added
 - **Breaking:** SDK declaration `GenerationList.nextCursor` added
 - **Breaking:** SDK declaration `GenerationList.requestId` added
-- **Breaking:** SDK declaration `GenerationResult.requestId` added
 - SDK declaration `GenerationsFilesListError` added
 - SDK declaration `GenerationsFilesListParams` added
 - SDK declaration `GenerationsFilesResource` added
@@ -1776,6 +1758,7 @@
 - **Breaking:** SDK declaration `HostedMcpDelivery.updatedAt` added
 - **Breaking:** SDK declaration `HostedMcpDeliveryCreateRequest.targetId` added
 - SDK declaration `InitialTargetFields.releaseChannel` added
+- SDK declaration `InlineSpecSourceInput` added
 - SDK declaration `McpBehavior.referenceResolvers` added
 - SDK declaration `McpBehavior.registryName` added
 - SDK declaration `McpBehavior.toolDescriptions` added
@@ -1825,12 +1808,31 @@
 - **Breaking:** SDK declaration `Organization.createdAt` added
 - **Breaking:** SDK declaration `Organization.requestId` added
 - **Breaking:** SDK declaration `Organization.updatedAt` added
+- SDK declaration `Package` added
+- SDK declaration `PackageArchive` added
 - SDK declaration `PackageBehavior.goPackageName` added
 - SDK declaration `PackageBehavior.licenseText` added
 - SDK declaration `PackageBehaviorResponse.goPackageName` added
 - SDK declaration `PackageBehaviorResponse.licenseText` added
 - **Breaking:** SDK declaration `PackageCheck.commitSha` added
 - **Breaking:** SDK declaration `PackageCheck.observedAt` added
+- SDK declaration `PackageClaim` added
+- SDK declaration `PackageCreateResponse` added
+- SDK declaration `PackageId` added
+- SDK declaration `PackageIdentity` added
+- SDK declaration `PackageIdentityInput` added
+- SDK declaration `PackageResponse` added
+- SDK declaration `PackagesCreateError` added
+- SDK declaration `PackagesCreateParams` added
+- SDK declaration `PackagesDownloadParams.packageToken` added
+- SDK declaration `PackagesFilesListError` added
+- SDK declaration `PackagesFilesListParams` added
+- SDK declaration `PackagesFilesResource` added
+- SDK declaration `PackagesGetError` added
+- SDK declaration `PackagesGetParams` added
+- SDK declaration `PackagesResource.create` added
+- SDK declaration `PackagesResource.files` added
+- SDK declaration `PackagesResource.get` added
 - SDK declaration `PaginationRule.cursorParam` added
 - SDK declaration `PaginationRule.hasMoreField` added
 - SDK declaration `PaginationRule.idField` added
@@ -2048,6 +2050,9 @@
 - SDK declaration `TransportError.idempotent` added
 - SDK declaration `TypeshipClient.drafts.files` added
 - SDK declaration `TypeshipClient.generations.files` added
+- SDK declaration `TypeshipClient.packages.create` added
+- SDK declaration `TypeshipClient.packages.files` added
+- SDK declaration `TypeshipClient.packages.get` added
 - SDK declaration `TypeshipClient.request` added
 - SDK declaration `TypeshipClient.specRevisions.files` added
 - SDK declaration `TypeshipClient.specs.list` added
@@ -2081,6 +2086,8 @@
 - SDK declaration `UnprocessableEntityError.type` added
 - SDK declaration `UpdateProjectRequest.autoGenerate` added
 - **Breaking:** SDK declaration `UrlSpecSourceSettings.headersConfigured` added
+- **Breaking:** SDK declaration `UrlSpecSourceSettings.href` added
+- **Breaking:** SDK declaration `UrlSpecSourceSettingsInput.href` added
 
 ## 0.27.0 (2026-09-30) (7 breaking)
 

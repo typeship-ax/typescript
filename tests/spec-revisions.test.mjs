@@ -6,7 +6,7 @@ import { TypeshipClient } from "../dist/index.js";
 import { queryValues, startMock } from "./helper.mjs";
 
 test("specRevisions.list GET /spec-revisions", async () => {
-  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"list\",\"data\":[{\"id\":\"srev_6m1q8v4k2p9d7h3c\",\"object\":\"spec_revision\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"spec_id\":\"spec_2p8m4q7k1v9d6h3c\",\"format\":\"openapi\",\"file_count\":1,\"sha256\":\"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\",\"size_bytes\":1,\"source\":{\"type\":\"url\",\"url\":{\"url\":\"https://example.com\"}},\"created_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}],\"has_more\":true,\"next_cursor\":\"example\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
+  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"list\",\"data\":[{\"id\":\"srev_6m1q8v4k2p9d7h3c\",\"object\":\"spec_revision\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"spec_id\":\"spec_2p8m4q7k1v9d6h3c\",\"format\":\"openapi\",\"file_count\":1,\"sha256\":\"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\",\"size_bytes\":1,\"source\":{\"type\":\"url\",\"url\":{\"href\":\"https://example.com\"}},\"created_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}],\"has_more\":true,\"next_cursor\":\"example\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
     const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"apiKey":"test-token"} });
     const result = await client.specRevisions.list(undefined);
@@ -21,7 +21,7 @@ test("specRevisions.list GET /spec-revisions", async () => {
 });
 
 test("specRevisions.get GET /spec-revisions/{spec_revision_id}", async () => {
-  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"srev_6m1q8v4k2p9d7h3c\",\"object\":\"spec_revision\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"spec_id\":\"spec_2p8m4q7k1v9d6h3c\",\"format\":\"openapi\",\"file_count\":1,\"sha256\":\"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\",\"size_bytes\":1,\"source\":{\"type\":\"url\",\"url\":{\"url\":\"https://example.com\"}},\"created_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
+  const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"srev_6m1q8v4k2p9d7h3c\",\"object\":\"spec_revision\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"spec_id\":\"spec_2p8m4q7k1v9d6h3c\",\"format\":\"openapi\",\"file_count\":1,\"sha256\":\"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\",\"size_bytes\":1,\"source\":{\"type\":\"url\",\"url\":{\"href\":\"https://example.com\"}},\"created_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
     const client = new TypeshipClient({ baseUrl: mock.url, credentials: {"apiKey":"test-token"} });
     const result = await client.specRevisions.get("test-spec_revision_id");

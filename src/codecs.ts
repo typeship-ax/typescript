@@ -9,12 +9,13 @@ import type { CodecTable } from "./core/codec.js";
 
 export const CODECS: CodecTable = {
   "ResponseMetadata": { props: { request_id: "requestId" } },
-  "GenerateRequest": {
+  "PackageIdentityInput": { props: { package_name: "packageName", module_path: "modulePath" } },
+  "PackageIdentity": { props: { package_name: "packageName", module_path: "modulePath" } },
+  "CreatePackageRequest": {
     props: {
-      spec: "spec",
-      target: "target",
-      package_name: "packageName",
-      module_path: "modulePath",
+      type: "type",
+      source: "source",
+      identity: ["identity", "PackageIdentityInput"],
       config: ["config", "Config"],
     },
   },
@@ -61,30 +62,28 @@ export const CODECS: CodecTable = {
       request_id: "requestId",
     },
   },
-  "GenerationResult": {
+  "PackageArchive": { props: { sha256: "sha256", size_bytes: "sizeBytes" } },
+  "PackageClaim": { props: { url: "url", expires_at: ["expiresAt", { date: true }] } },
+  "Package": {
     props: {
+      id: "id",
       object: "object",
-      files: "files",
-      download: ["download", "GenerationDownload"],
+      type: "type",
+      status: "status",
+      identity: ["identity", "PackageIdentity"],
+      file_count: "fileCount",
+      archive: ["archive", "PackageArchive"],
       warnings: "warnings",
       coverage: ["coverage", "GenerationCoverage"],
-      claim: [
-        "claim",
-        { one: [{}, { props: { url: "url", expires_at: ["expiresAt", { date: true }] } }] },
-      ],
-      request_id: "requestId",
-    },
-  },
-  "GenerationDownload": {
-    props: {
-      url: "url",
+      claim: ["claim", { one: ["PackageClaim", {}] }],
       expires_at: ["expiresAt", { date: true }],
-      sha256: "sha256",
-      size_bytes: "sizeBytes",
-      file_count: "fileCount",
+      created_at: ["createdAt", { date: true }],
+      updated_at: ["updatedAt", { date: true }],
     },
   },
-  "UrlSpecSourceSettings": { props: { url: "url", headers_configured: "headersConfigured" } },
+  "PackageResponse": { all: ["Package", "ResponseMetadata"] },
+  "PackageCreateResponse": { all: ["Package", "ResponseMetadata", { props: { access_token: "accessToken" } }] },
+  "UrlSpecSourceSettings": { props: { href: "href", headers_configured: "headersConfigured" } },
   "UrlSpecSource": { props: { type: "type", url: ["url", "UrlSpecSourceSettings"] } },
   "SpecSource": {
     one: ["UrlSpecSource", { props: { type: "type", repository: "repository" } }],

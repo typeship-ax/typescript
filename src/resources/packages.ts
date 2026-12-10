@@ -8,7 +8,6 @@ import {
   TransportError,
   UnexpectedApiError,
   ValidationError,
-  ApiResponseError,
   BadRequestError,
   ConflictError,
   ForbiddenError,
@@ -18,53 +17,66 @@ import {
   UnauthorizedError,
   UnprocessableEntityError,
 } from "../errors.js";
-import type { ErrorModel, GenerateRequest, GenerationResult } from "../types.js";
+import type {
+  CreatePackageRequest,
+  ErrorModel,
+  PackageCreateResponse,
+  PackageId,
+  PackageResponse,
+} from "../types.js";
+import { PackagesFilesResource } from "./packages-files.js";
 
 export class PackagesResource {
-  constructor(private readonly _core: HttpCore) {}
+  readonly files: PackagesFilesResource;
+
+  constructor(private readonly _core: HttpCore) {
+    this.files = new PackagesFilesResource(_core);
+  }
   /**
-   * Generate a package
+   * Create a Package
    *
-   * Returns one generated package without creating a Project.
+   * Generates one package from a Spec without creating a Project and keeps it for 24 hours. Works
+   * without an API key.
    *
-   * Supports [idempotent retries](https://typeship.dev/docs/typeship-api/idempotency); keyed
-   * responses include generated files in the replay cache.
+   * The response includes `access_token`, which reads this Package and nothing else: send it in the
+   * `Package-Token` header to getPackage, listPackageFiles, downloadPackage, and getFile. An API
+   * key from the same organization works as well. Nothing is readable after `expires_at`.
    *
-   * Use `download.url` to save the complete ZIP, verify `download.sha256`, and extract it into an
-   * empty directory. The link expires at `download.expires_at` and grants access to anyone who has
-   * it. Generated clients supply an idempotency key automatically. `files` can be large; request
-   * `fields=["download","coverage","warnings","claim"]` for a compact response and download the ZIP
-   * instead of repeating generation to retrieve omitted files.
+   * Download the complete ZIP with downloadPackage, verify it against `archive.sha256`, and extract
+   * it into an empty directory. Create the Package again only to change its inputs, not to read its
+   * files again.
    *
    * Anonymous and Free requests include the first 25 operations. Paid plans include all operations.
    * Anonymous requests are rate limited by IP address. Check `coverage` for omitted operations; an
    * invalid API key returns `401`.
    *
-   * An anonymous URL request without source headers may return `claim.url`. Sign in through that
-   * link within seven days to save the recipe as a Project.
+   * An anonymous request for a public URL Spec without source headers returns `claim.url`. Sign in
+   * through that link within seven days to save the Spec, type, and config as a Project.
+   *
+   * Supports [idempotent retries](https://typeship.dev/docs/typeship-api/idempotency).
    *
    * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
-   * `POST /generate`
+   * `POST /packages`
    */
-  generate(
-    body: GenerateRequest,
-    params?: PackagesGenerateParams,
+  create(
+    body: CreatePackageRequest,
+    params?: PackagesCreateParams,
     options?: RequestOptions,
-  ): ApiPromise<GenerationResult> {
-    return this._core.requestData<GenerationResult, PackagesGenerateError>({
+  ): ApiPromise<PackageCreateResponse> {
+    return this._core.requestData<PackageCreateResponse, PackagesCreateError>({
       method: "POST",
-      path: "/generate",
+      path: "/packages",
       security: [{},{"apiKey":[]}],
       headers: {
         "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
       },
       body,
-      errors: { "413": PayloadTooLargeError, default: ApiResponseError },
+      errors: { "413": PayloadTooLargeError },
       idempotencyKey: "Idempotency-Key",
-      schemaKey: "packages.generate",
+      schemaKey: "packages.create",
       codec: {
-        body: "GenerateRequest",
-        response: "GenerationResult",
+        body: "CreatePackageRequest",
+        response: "PackageCreateResponse",
         errors: {
           "400": "ErrorModel",
           "401": "ErrorModel",
@@ -74,7 +86,6 @@ export class PackagesResource {
           "422": "ErrorModel",
           "429": "ErrorModel",
           "500": "ErrorModel",
-          default: "ErrorModel",
         },
       },
       options,
@@ -82,36 +93,79 @@ export class PackagesResource {
   }
 
   /**
-   * Download a generated package
+   * Get a Package
    *
-   * Download the complete ZIP referenced by the `download.url` that `generatePackage` returns. Pass
-   * the token from that URL. No API key is needed; the token grants access only to that exact
-   * package until its replay window expires. Keep the token private.
-   *
-   * The response is the ZIP's binary bytes; save them to a file. Verify the ZIP against
-   * `download.sha256` before extracting it into an empty directory. Expired or invalid tokens
-   * return `404`; a new generation creates a new download.
-   * `GET /generate/download`
+   * Returns one Package until it expires. Send the Package's access token in `Package-Token`, or an
+   * API key from the organization that created it.
+   * `GET /packages/{package_id}`
    */
-  download(params: PackagesDownloadParams, options?: RequestOptions): ApiPromise<Blob> {
+  get(
+    packageId: PackageId,
+    params?: PackagesGetParams,
+    options?: RequestOptions,
+  ): ApiPromise<PackageResponse> {
+    return this._core.requestData<PackageResponse, PackagesGetError>({
+      method: "GET",
+      path: `/packages/${encodeURIComponent(String(packageId))}`,
+      security: [{},{"apiKey":[]}],
+      headers: {
+        "Package-Token": params?.packageToken === undefined ? undefined : String(params?.packageToken),
+      },
+      idempotent: true,
+      schemaKey: "packages.get",
+      codec: {
+        response: "PackageResponse",
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
+      },
+      options,
+    });
+  }
+
+  /**
+   * Download a Package
+   *
+   * Returns the Package's files as one ZIP with package-relative paths. Save the bytes to a file,
+   * verify them against `archive.sha256`, and extract into an empty directory. Reading does not
+   * generate again or extend `expires_at`.
+   * `GET /packages/{package_id}/download`
+   */
+  download(
+    packageId: PackageId,
+    params?: PackagesDownloadParams,
+    options?: RequestOptions,
+  ): ApiPromise<Blob> {
     return this._core.requestData<Blob, PackagesDownloadError>({
       method: "GET",
-      path: "/generate/download",
-      security: [{}],
-      query: {
-        token: params.token,
+      path: `/packages/${encodeURIComponent(String(packageId))}/download`,
+      security: [{},{"apiKey":[]}],
+      headers: {
+        "Package-Token": params?.packageToken === undefined ? undefined : String(params?.packageToken),
       },
       idempotent: true,
       schemaKey: "packages.download",
       codec: {
-        errors: { "400": "ErrorModel", "404": "ErrorModel", "429": "ErrorModel", "500": "ErrorModel" },
+        errors: {
+          "400": "ErrorModel",
+          "401": "ErrorModel",
+          "403": "ErrorModel",
+          "404": "ErrorModel",
+          "429": "ErrorModel",
+          "500": "ErrorModel",
+        },
       },
       options,
     });
   }
 }
 
-export interface PackagesGenerateParams {
+export interface PackagesCreateParams {
   /**
    * Identifies one logical write for 24 hours. The key is scoped to the authenticated organization
    * and operation; generation without an organization uses a hashed network identity. Retrying the
@@ -121,8 +175,8 @@ export interface PackagesGenerateParams {
   idempotencyKey?: string;
 }
 
-/** Typed errors `generate` can throw. */
-export type PackagesGenerateError =
+/** Typed errors `create` can throw. */
+export type PackagesCreateError =
   | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
   | ForbiddenError<ErrorModel>
@@ -131,20 +185,47 @@ export type PackagesGenerateError =
   | UnprocessableEntityError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
-  | ApiResponseError
+  | UnexpectedApiError
+  | ResponseParseError
+  | TransportError
+  | ValidationError;
+
+export interface PackagesGetParams {
+  /**
+   * The access_token createPackage returned. Reads that one Package and its files without an API
+   * key until the Package expires. Not needed with an API key from the organization that created
+   * it.
+   */
+  packageToken?: string;
+}
+
+/** Typed errors `get` can throw. */
+export type PackagesGetError =
+  | BadRequestError<ErrorModel>
+  | UnauthorizedError<ErrorModel>
+  | ForbiddenError<ErrorModel>
+  | NotFoundError<ErrorModel>
+  | RateLimitError<ErrorModel>
+  | ServerError<ErrorModel>
   | UnexpectedApiError
   | ResponseParseError
   | TransportError
   | ValidationError;
 
 export interface PackagesDownloadParams {
-  /** Private download token from download.url in the generation result. */
-  token: string;
+  /**
+   * The access_token createPackage returned. Reads that one Package and its files without an API
+   * key until the Package expires. Not needed with an API key from the organization that created
+   * it.
+   */
+  packageToken?: string;
 }
 
 /** Typed errors `download` can throw. */
 export type PackagesDownloadError =
   | BadRequestError<ErrorModel>
+  | UnauthorizedError<ErrorModel>
+  | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>

@@ -119,12 +119,13 @@ const RAW_POLICY: RawPolicy = {"security":[{"apiKey":[]}],"schemes":["apiKey"],"
  * Resolve an OpenAPI or GraphQL Spec and keep every selected CLI, MCP,
  * and SDK Target current.
  *
- * Every operation but one requires a bearer credential: an organization
+ * Every operation outside Packages requires a bearer credential: an organization
  * API key from the console, or an OAuth access token carrying the operation's
  * read, generate, or write capability and the organization selected during
  * consent. OAuth grants cannot switch organizations after consent. A browser
- * session is not a credential for this API. The exception is POST /generate,
- * which works anonymously with the free plan's limits.
+ * session is not a credential for this API. The exceptions are Packages:
+ * createPackage works anonymously with the free plan's limits, and the
+ * access token it returns reads that one Package.
  *
  * Examples use Parcel, a fictional delivery service. Replace its domains,
  * repository names, and resource identifiers with your own. The hosted
@@ -292,5 +293,6 @@ export * from "./resources/drafts-files.js";
 export * from "./resources/releases.js";
 export * from "./resources/files.js";
 export * from "./resources/packages.js";
+export * from "./resources/packages-files.js";
 export * from "./resources/organization.js";
 export * from "./resources/api-keys.js";
