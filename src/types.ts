@@ -222,6 +222,11 @@ export interface Package {
   /** Generation finished; a Package is created only when it succeeds. */
   status: "completed" | (string & {});
   identity: PackageIdentity;
+  /**
+   * What Typeship read from the Spec it generated this package from. Null for a Package stored
+   * without it.
+   */
+  spec: PackageSpec | null;
   /** Files in the package. */
   fileCount: number;
   archive: PackageArchive;
@@ -244,6 +249,23 @@ export interface Package {
    * Format: date-time
    */
   updatedAt: Date;
+}
+
+/** What Typeship read from a Package's Spec. */
+export interface PackageSpec {
+  /** The Spec's title, or the configured GraphQL title. */
+  title: string;
+  /** The Spec's format. */
+  format: ("openapi" | "graphql") | (string & {});
+  /**
+   * The OpenAPI or Swagger major and minor version the Spec declares. A Swagger 2.0 Spec reports
+   * 2.0 and is converted to OpenAPI 3 before generation. Null for GraphQL.
+   */
+  openapiVersion: ("2.0" | "3.0" | "3.1" | null) | (string & {}) | null;
+  /** Resources in the generated package. */
+  resourceCount: number;
+  /** Named schemas in the Spec. */
+  schemaCount: number;
 }
 
 export type PackageResponse = Package & ResponseMetadata;

@@ -1822,6 +1822,7 @@
 - SDK declaration `PackageIdentity` added
 - SDK declaration `PackageIdentityInput` added
 - SDK declaration `PackageResponse` added
+- SDK declaration `PackageSpec` added
 - SDK declaration `PackagesCreateError` added
 - SDK declaration `PackagesCreateParams` added
 - SDK declaration `PackagesDownloadParams.packageToken` added

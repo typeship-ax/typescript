@@ -71,6 +71,7 @@ export const CODECS: CodecTable = {
       type: "type",
       status: "status",
       identity: ["identity", "PackageIdentity"],
+      spec: ["spec", { one: ["PackageSpec", {}] }],
       file_count: "fileCount",
       archive: ["archive", "PackageArchive"],
       warnings: "warnings",
@@ -79,6 +80,15 @@ export const CODECS: CodecTable = {
       expires_at: ["expiresAt", { date: true }],
       created_at: ["createdAt", { date: true }],
       updated_at: ["updatedAt", { date: true }],
+    },
+  },
+  "PackageSpec": {
+    props: {
+      title: "title",
+      format: "format",
+      openapi_version: "openapiVersion",
+      resource_count: "resourceCount",
+      schema_count: "schemaCount",
     },
   },
   "PackageResponse": { all: ["Package", "ResponseMetadata"] },
