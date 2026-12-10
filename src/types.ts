@@ -1705,6 +1705,10 @@ export type GenerationResponse = Generation & ResponseMetadata;
 export type GenerationBatch = {
   object: ListObject;
   data: Generation[];
+  /** Always false; the batch is one complete list. */
+  hasMore: boolean;
+  /** Always null; the batch has no further pages. */
+  nextCursor: string | null;
 } & ResponseMetadata;
 
 export interface ApiKey {

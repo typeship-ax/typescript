@@ -678,7 +678,18 @@ export const CODECS: CodecTable = {
     },
   },
   "GenerationResponse": { all: ["Generation", "ResponseMetadata"] },
-  "GenerationBatch": { all: [{ props: { data: ["data", { items: "Generation" }] } }, "ResponseMetadata"] },
+  "GenerationBatch": {
+    all: [
+      {
+        props: {
+          data: ["data", { items: "Generation" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
+      },
+      "ResponseMetadata",
+    ],
+  },
   "ApiKey": {
     props: {
       id: "id",

@@ -48,7 +48,7 @@ test("generation wait honors Retry-After and uses a three-second poll interval",
     return originalSetTimeout(callback, 0, ...args);
   };
   try {
-    const client = new TypeshipClient({ baseUrl: mock.url, credentials: { apiKey: "test-token" } });
+    const client = new TypeshipClient({ baseUrl: mock.url, bearerToken: "test-token" });
     const result = await client.generations.wait("gen_wait_test");
     assert.equal(result.status, "completed");
     assert.equal(mock.requests.length, 3);
