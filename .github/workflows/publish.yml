@@ -55,7 +55,12 @@ jobs:
         run: |
           package="$(node -p "require('./package.json').name")"
           version="$(node -p "require('./package.json').version")"
-          body="$(curl --fail --silent --show-error "https://registry.npmjs.org/$package/$version")"
+          # npm can take several minutes to serve a version it has accepted.
+          deadline=$((SECONDS + 900))
+          until body="$(curl --fail --silent --show-error --max-time 30 "https://registry.npmjs.org/$package/$version")"; do
+            [ "$SECONDS" -lt "$deadline" ] || { echo "npm did not serve $package $version within 15 minutes" >&2; exit 1; }
+            sleep 15
+          done
           node -e '
             const body = JSON.parse(process.argv[1]);
             if (body.name !== process.argv[2] || body.version !== process.argv[3]) process.exit(1);
