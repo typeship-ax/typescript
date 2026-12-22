@@ -214,6 +214,27 @@ export interface PackageClaim {
 }
 
 /**
+ * Whether the generated files compile. Typeship builds each package on its own after saving the
+ * files, so the result arrives shortly after generation completes. The files stay readable whatever
+ * the result.
+ */
+export interface PackageBuild {
+  /**
+   * queued and running: the build has not finished; read the resource again. passed: the package
+   * compiled. failed: it did not, and compiler_output says why. not_assessed: Typeship could not
+   * run the build, which says nothing about the package.
+   */
+  status: ("queued" | "running" | "passed" | "failed" | "not_assessed") | (string & {});
+  /** The start of what the compiler printed, when status is failed; null otherwise. */
+  compilerOutput: string | null;
+  /**
+   * When the build finished; null while queued or running.
+   * Format: date-time
+   */
+  completedAt: Date | null;
+}
+
+/**
  * One generated package, kept for 24 hours. List its files with listPackageFiles and download the
  * ZIP with downloadPackage. Nothing is readable after expires_at.
  */
@@ -221,8 +242,12 @@ export interface Package {
   id: PackageId;
   object: "package" | (string & {});
   type: TargetType | (string & {});
-  /** Generation finished; a Package is created only when it succeeds. */
+  /**
+   * Generation finished; a Package is created only when it succeeds. build says whether the package
+   * compiles.
+   */
   status: "completed" | (string & {});
+  build: PackageBuild;
   identity: PackageIdentity;
   spec: SpecSummary;
   /** Files in the package. */
@@ -243,7 +268,7 @@ export interface Package {
   /** Format: date-time */
   createdAt: Date;
   /**
-   * Equal to created_at; a Package does not change after it is created.
+   * When build last changed. Nothing else about a Package changes after it is created.
    * Format: date-time
    */
   updatedAt: Date;
@@ -2065,7 +2090,7 @@ export interface PaginationRuleInput {
 
 /**
  * A Generation moves from queued to running, then completes when its files are saved or fails.
- * Delivery and Draft status are separate.
+ * Whether the package compiles is in build. Delivery and Draft status are separate.
  */
 export const GenerationStatus = {
   QUEUED: "queued",
@@ -2089,6 +2114,11 @@ export interface Generation {
   projectId: ProjectId;
   specRevisionId: SpecRevisionId | null;
   status: GenerationStatus | (string & {});
+  /**
+   * Whether the generated files compile; null until they are saved, and for Generations made before
+   * Typeship built packages.
+   */
+  build: PackageBuild | null;
   trigger: GenerationTrigger | (string & {});
   targetId: TargetId | null;
   type: TargetType | (string & {});

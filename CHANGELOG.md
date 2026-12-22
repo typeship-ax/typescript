@@ -5,6 +5,36 @@
 
 
 
+## 0.30.0 (2026-12-22) (2 breaking)
+
+### Changed
+- `projects.generate()`
+  - `return-type-changed`: response.data\[\].build added: PackageBuild \| null \(required\)
+  - `documentation-changed`: summary or description changed
+- `generations.get()`
+  - `return-type-changed`: response.build added: PackageBuild \| null \(required\)
+  - `documentation-changed`: summary or description changed
+- `generations.list()`
+  - `return-type-changed`: response.data\[\].build added: PackageBuild \| null \(required\)
+- `packages.create()`
+  - `return-type-changed`: response.build added: PackageBuild \(required\)
+  - `documentation-changed`: summary or description changed
+- `packages.get()`
+  - `return-type-changed`: response.build added: PackageBuild \(required\)
+  - `documentation-changed`: summary or description changed
+
+### Package contract (breaking)
+- SDK declaration `AuthenticationCheckStatus` changed
+- SDK declaration `DraftCustomization.status` changed
+- SDK declaration `DraftStatus` changed
+- SDK declaration `GenerationStatus` changed
+- SDK declaration `PackageCheck.status` changed
+- SDK declaration `Publication.status` changed
+- SDK declaration `RepositoryDeliveryEvent.status` changed
+- **Breaking:** SDK declaration `Generation.build` added
+- **Breaking:** SDK declaration `Package.build` added
+- SDK declaration `PackageBuild` added
+
 ## 0.29.0 (2026-12-22) (1 breaking)
 
 ### Changed
