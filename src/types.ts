@@ -2200,7 +2200,10 @@ export type RepositoryList = {
 } & ResponseMetadata;
 
 export interface ApiKeyCreateRequest {
-  /** Where the key will be used. Leading and trailing spaces are removed. */
+  /**
+   * Where the key will be used. It must differ from the names of the organization's other keys,
+   * including revoked ones. Leading and trailing spaces are removed.
+   */
   name: string;
 }
 
@@ -2372,6 +2375,7 @@ export const ErrorCode = {
   PUBLICATION_FAILED: "publication_failed",
   DELIVERY_CONFLICT: "delivery_conflict",
   DELIVERY_EXISTS: "delivery_exists",
+  NAME_TAKEN: "name_taken",
   RELAY_SESSION_FULL: "relay_session_full",
   CUSTOMIZATION_CONFLICT: "customization_conflict",
   CHECKS_FAILED: "checks_failed",

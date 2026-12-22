@@ -10,6 +10,7 @@ import {
   UnexpectedApiError,
   ValidationError,
   BadRequestError,
+  ConflictError,
   ForbiddenError,
   NotFoundError,
   PreconditionFailedError,
@@ -81,8 +82,13 @@ export class ApiKeysResource {
    * narrower grant gets `403 insufficient_scope`. An organization API key cannot create another
    * key, so a leaked key cannot mint more; it gets `403 credential_unsupported`.
    *
-   * It takes no `Idempotency-Key`, because a replay would have to keep the secret. Repeating it
-   * creates another key; revoke a key you don't need with `revokeApiKey`.
+   * A name that another key in the organization already has gets `409 name_taken`, and no key is
+   * created. Revoked keys keep their names.
+   *
+   * It takes no `Idempotency-Key`, because a replay would have to keep the secret. If you lose the
+   * response, the key may exist without its secret: find it by name with `listApiKeys`, and revoke
+   * it with `revokeApiKey` only if its `created_at` matches your request, because an older key may
+   * be in use. Then create a key with a different name.
    * `POST /api-keys`
    */
   create(body: ApiKeyCreateRequest, options?: RequestOptions): ApiPromise<ApiKeyCreateResponse> {
@@ -98,6 +104,7 @@ export class ApiKeysResource {
           "400": "ErrorModel",
           "401": "ErrorModel",
           "403": "ErrorModel",
+          "409": "ErrorModel",
           "429": "ErrorModel",
           "500": "ErrorModel",
         },
@@ -215,6 +222,7 @@ export type ApiKeysCreateError =
   | BadRequestError<ErrorModel>
   | UnauthorizedError<ErrorModel>
   | ForbiddenError<ErrorModel>
+  | ConflictError<ErrorModel>
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
   | UnexpectedApiError
