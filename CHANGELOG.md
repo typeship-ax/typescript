@@ -5,11 +5,14 @@
 
 
 
-## 0.30.0 (2026-12-22) (2 breaking)
+## 0.30.0 (2026-12-22) (6 breaking)
 
 ### Changed
 - `projects.update()`
   - `documentation-changed`: summary or description changed
+- `projects.delete()`
+  - `documentation-changed`: summary or description changed
+  - **breaking** `error-added`: 409: ConflictError
 - `projects.generate()`
   - `return-type-changed`: response.data\[\].build added: PackageBuild \| null \(required\)
   - `documentation-changed`: summary or description changed
@@ -41,11 +44,15 @@
 - SDK declaration `DraftStatus` changed
 - SDK declaration `GenerationStatus` changed
 - SDK declaration `PackageCheck.status` changed
+- SDK declaration `ProjectsDeleteError` changed
 - SDK declaration `Publication.status` changed
 - SDK declaration `RepositoryDeliveryEvent.status` changed
 - **Breaking:** SDK declaration `Generation.build` added
+- **Breaking:** SDK declaration `GenerationResponse.build` added
 - **Breaking:** SDK declaration `Package.build` added
 - SDK declaration `PackageBuild` added
+- **Breaking:** SDK declaration `PackageCreateResponse.build` added
+- **Breaking:** SDK declaration `PackageResponse.build` added
 
 ## 0.29.0 (2026-12-22) (1 breaking)
 

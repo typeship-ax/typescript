@@ -220,9 +220,19 @@ export class ProjectsResource {
   /**
    * Delete a Project
    *
-   * A `502 repository_unavailable` means the Project was not deleted because its Draft pull
-   * requests could not be retired. Retry deletion to finish retiring the remaining reviews.
-   * Repeating a completed deletion returns `404`.
+   * Permanently deletes the Project with its Spec, Targets, Deliveries, Generations, Releases, and
+   * Drafts. Typeship closes the open Draft pull requests and stops serving the Project's hosted MCP
+   * URLs. Packages already published to a registry and code already in the repositories are not
+   * changed.
+   *
+   * A `409 target_busy` means a Generation of one of the Project's Targets is queued or running, or
+   * another operation, such as a publication, is updating one. The Project was not deleted, but
+   * some Draft pull requests may already be closed; retry after it finishes. If a Draft's
+   * repository was deleted or the GitHub App can no longer reach it, there is no pull request left
+   * to close, so the Draft is deleted with the Project. A `502 repository_unavailable` means GitHub
+   * failed while the repository still exists, or Typeship could not confirm it is gone. The Project
+   * was not deleted, but some Draft pull requests may already be closed; retry to close the rest
+   * and delete it. Repeating a completed deletion returns `404`.
    * See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag
    * and If-Match.
    * `DELETE /projects/{project_id}`
@@ -249,6 +259,7 @@ export class ProjectsResource {
           "401": "ErrorModel",
           "403": "ErrorModel",
           "404": "ErrorModel",
+          "409": "ErrorModel",
           "412": "ErrorModel",
           "429": "ErrorModel",
           "500": "ErrorModel",
@@ -433,6 +444,7 @@ export type ProjectsDeleteError =
   | UnauthorizedError<ErrorModel>
   | ForbiddenError<ErrorModel>
   | NotFoundError<ErrorModel>
+  | ConflictError<ErrorModel>
   | PreconditionFailedError
   | RateLimitError<ErrorModel>
   | ServerError<ErrorModel>
