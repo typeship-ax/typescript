@@ -70,12 +70,20 @@ export const CODECS: CodecTable = {
   },
   "PackageArchive": { props: { sha256: "sha256", size_bytes: "sizeBytes" } },
   "PackageClaim": { props: { url: "url", expires_at: ["expiresAt", { date: true }] } },
+  "PackageBuild": {
+    props: {
+      status: "status",
+      compiler_output: "compilerOutput",
+      completed_at: ["completedAt", { date: true }],
+    },
+  },
   "Package": {
     props: {
       id: "id",
       object: "object",
       type: "type",
       status: "status",
+      build: ["build", "PackageBuild"],
       identity: ["identity", "PackageIdentity"],
       spec: ["spec", "SpecSummary"],
       file_count: "fileCount",
@@ -822,6 +830,7 @@ export const CODECS: CodecTable = {
       project_id: "projectId",
       spec_revision_id: "specRevisionId",
       status: "status",
+      build: ["build", { one: ["PackageBuild", {}] }],
       trigger: "trigger",
       target_id: "targetId",
       type: "type",

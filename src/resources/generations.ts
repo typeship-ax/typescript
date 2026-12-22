@@ -40,7 +40,9 @@ export class GenerationsResource {
    *
    * Returns the status of that Generation. `queued` and `running` mean generation is still in
    * progress. `completed` means generated files are saved, not that repository delivery or a Draft
-   * is complete. List its files with listGenerationFiles and read each with getFile.
+   * is complete. `build` reports whether the package compiles; read the Generation again while
+   * `build.status` is `queued` or `running`. List its files with listGenerationFiles and read each
+   * with getFile.
    * `GET /generations/{generation_id}`
    */
   get(generationId: GenerationId, options?: RequestOptions): ApiPromise<GenerationResponse> {

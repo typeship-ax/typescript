@@ -318,6 +318,18 @@ function envelopeEntries(body: unknown): ApiErrorEntry[] {
   return errors.map(envelopeEntry).filter((entry): entry is ApiErrorEntry => entry !== undefined);
 }
 
+/** The API's own `retryable` flag, from the first error that states one: an
+ * entry of `errors`, a nested `error` object, or the body itself. The
+ * generated CLI and MCP server report the same flag. */
+function statedRetryable(body: unknown): boolean | undefined {
+  const { errors, error } = (body ?? {}) as { errors?: unknown; error?: unknown };
+  for (const entry of [...(Array.isArray(errors) ? errors : []), error, body]) {
+    const retryable = (entry as { retryable?: unknown } | null | undefined)?.retryable;
+    if (typeof retryable === "boolean") return retryable;
+  }
+  return undefined;
+}
+
 /** Base class for every HTTP error response. The message leads with the
  * status and the API's own message ("HTTP 404: No such customer"), then the
  * API's suggested action, or the status's generic step when the API said
@@ -566,6 +578,10 @@ export function validateAgainstSchema(value: unknown, schema: unknown, path: str
   if (out.length >= MAX_VIOLATIONS) return;
   if (!schema || typeof schema !== "object" || Array.isArray(schema)) return;
   const s = schema as Record<string, any>;
+
+  // Nullable covers the whole schema: a reference, allOf or union beside it
+  // does not have to accept null itself.
+  if (value === null && s.nullable === true) return;
 
   // Named components are deduplicated into the DEFS table (see schemas.ts);
   // recursion is bounded by the data's own depth, so cycles terminate.
@@ -1295,23 +1311,6 @@ export class HttpCore {
         await this.config.onError?.(original.error, { method: req.method, path: req.path });
         return { ok: false, error: original.error, ...(original.response ? { response: original.response } : {}) };
       }
-      if (attempt < maxRetries && retryableStatus && withinCeiling) {
-        const delay = requestedWait ?? backoff(attempt, policy);
-        let retryBody: unknown;
-        try {
-          retryBody = await parseBody(response, req.method);
-        } catch {
-          retryBody = undefined;
-        }
-        emitResponseDebug(response, retryBody);
-        if (autoIdempotencyKey && response.status >= 500) {
-          const failedMeta = meta(response, retryBody);
-          original = { error: errorFor(response, retryBody, failedMeta, limit), response: failedMeta };
-        }
-        await sleep(delay);
-        continue;
-      }
-
       // A rejected callback or cached token gets one fresh resolution; the
       // resend does not spend the retry budget. Static credentials do not.
       if (response.status === 401 && !credentialsRefreshed && this.refreshCredentials(req)) {
@@ -1330,6 +1329,14 @@ export class HttpCore {
       }
       emitResponseDebug(response, body);
       const responseMeta = meta(response, body);
+      // The API's own answer wins: a failure it calls not retryable is final.
+      if (attempt < maxRetries && retryableStatus && withinCeiling && statedRetryable(body) !== false) {
+        if (autoIdempotencyKey && response.status >= 500) {
+          original = { error: errorFor(response, body, responseMeta, limit), response: responseMeta };
+        }
+        await sleep(requestedWait ?? backoff(attempt, policy));
+        continue;
+      }
       req.options?.onResponse?.(responseMeta);
       // A rate limit is its own error whatever the status: a 403 that means
       // "wait" must not read as "your credential lacks access".
