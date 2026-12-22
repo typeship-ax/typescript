@@ -1039,11 +1039,13 @@ export interface Publication {
 }
 
 /**
- * idle: the open Draft has no pending change; generate the Target to start one. running: Typeship
- * is generating, carrying repository edits forward, applying decisions, or checking the Draft;
- * retrieve it again. action_required: use the typed reason to find the customer's next action.
- * ready: required checks passed on head_sha; merge the pull request. merged: the pull request
- * merged and the Draft is final; retrieve the Target for the draft_id of its next Draft.
+ * idle: nothing is in progress; generate the Target to start or update its Draft. It has no
+ * generated change yet, or settings changed after it was generated and its pull request is still
+ * open. running: Typeship is generating, carrying repository edits forward, applying decisions, or
+ * checking the Draft; retrieve it again. action_required: use the typed reason to find the
+ * customer's next action. ready: required checks passed on head_sha; merge the pull request.
+ * merged: the pull request merged and the Draft is final; retrieve the Target for the draft_id of
+ * its next Draft.
  */
 export const DraftStatus = {
   IDLE: "idle",

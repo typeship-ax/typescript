@@ -44,7 +44,7 @@ export class DeliveriesResource {
    *
    * A `409 delivery_conflict` means another Target owns the requested repository directory. A `409
    * target_busy` means the Target is publishing; wait for it to finish.
-   * A `502 follow_up_failed` means the Delivery was saved, but retiring an obsolete review or
+   * A `502 follow_up_failed` means the Delivery was saved, but updating its Draft pull request or
    * regenerating the Target failed. Get the Delivery and follow the error's retryable and
    * suggested_action fields.
    *
@@ -172,7 +172,7 @@ export class DeliveriesResource {
    *
    * A `409 delivery_conflict` means another Target owns the requested repository directory. A `409
    * target_busy` means the Target is publishing; wait for it to finish.
-   * A `502 follow_up_failed` means the Delivery was saved, but retiring an obsolete review or
+   * A `502 follow_up_failed` means the Delivery was saved, but updating its Draft pull request or
    * regenerating the Target failed. Get the Delivery and follow the error's retryable and
    * suggested_action fields.
    * See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag
@@ -228,7 +228,7 @@ export class DeliveriesResource {
    * later allocates a new ID and, for hosted MCP, a new URL.
    *
    * A `409 target_busy` means the Target is publishing; wait for it to finish. A `502
-   * follow_up_failed` means the Delivery was removed, but retiring an obsolete review or
+   * follow_up_failed` means the Delivery was removed, but updating its Draft pull request or
    * regenerating the Target failed.
    * See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag
    * and If-Match.
