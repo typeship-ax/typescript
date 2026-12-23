@@ -9,7 +9,7 @@ test("hostedOrigins.list GET /hosted-origins", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"list\",\"data\":[{\"id\":\"hor_6k2m9q4v1p8d3h7c\",\"object\":\"hosted_origin\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"url\":\"https://example.com\",\"type\":\"api\",\"status\":\"active\",\"verification\":{\"dns\":{\"name\":\"example\",\"value\":\"example\"},\"file\":{\"url\":\"https://example.com\",\"content\":\"Hello, world!\"}},\"verified_at\":\"2026-01-15T12:00:00Z\",\"checked_at\":\"2026-01-15T12:00:00Z\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\"}],\"has_more\":true,\"next_cursor\":\"example\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
     const client = new Typeship({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
-    const result = await client.hostedOrigins.list(undefined);
+    const result = await client.hostedOrigins.list();
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/hosted-origins");

@@ -74,6 +74,7 @@ export class DraftsFilesResource {
   }
 }
 
+/** The parameters of `list`. */
 export interface DraftsFilesListParams {
   /**
    * conflicted: conflicts only. customized: files that differ from the last merged package.

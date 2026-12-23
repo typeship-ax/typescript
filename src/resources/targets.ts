@@ -346,6 +346,7 @@ export type TargetsCreateError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `list`. */
 export interface TargetsListParams {
   /**
    * Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits
@@ -383,6 +384,7 @@ export type TargetsListError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `get`. */
 export interface TargetsGetParams {
   /**
    * Add related data to the response, comma-separated. authentication adds authentication, what an
@@ -438,6 +440,7 @@ export type TargetsUpdateError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `delete`. */
 export interface TargetsDeleteParams {
   /**
    * ETag from a preceding response. The write applies only if the resource still has that version;

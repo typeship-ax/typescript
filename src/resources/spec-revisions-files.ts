@@ -71,6 +71,7 @@ export class SpecRevisionsFilesResource {
   }
 }
 
+/** The parameters of `list`. */
 export interface SpecRevisionsFilesListParams {
   /**
    * Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits

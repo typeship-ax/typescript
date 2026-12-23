@@ -5,7 +5,7 @@
 
 
 
-## 0.31.0 (2026-12-23) (65 breaking)
+## 0.31.0 (2026-12-23) (86 breaking)
 
 ### Changed
 - `projects.create()`
@@ -26,6 +26,7 @@
   - **breaking** `error-type-changed`: error 500 type changed: InternalServerError&lt;ErrorModel&gt; -&gt; ServerError&lt;ErrorModel&gt;
   - **breaking** `error-type-changed`: error 502 type changed: BadGatewayError&lt;ErrorModel&gt; -&gt; ServerError&lt;ErrorModel&gt;
 - `projects.generate()`
+  - **breaking** `return-type-changed`: response.data\[\].spec.openapi\_version enum value added: "3.2"
   - **breaking** `error-type-changed`: error 429 type changed: RateLimitedError&lt;ErrorModel&gt; -&gt; RateLimitError&lt;ErrorModel&gt;
   - **breaking** `error-type-changed`: error 500 type changed: InternalServerError&lt;ErrorModel&gt; -&gt; ServerError&lt;ErrorModel&gt;
   - **breaking** `error-type-changed`: error 502 type changed: BadGatewayError&lt;ErrorModel&gt; -&gt; ServerError&lt;ErrorModel&gt;
@@ -92,9 +93,11 @@
   - **breaking** `error-type-changed`: error 500 type changed: InternalServerError&lt;ErrorModel&gt; -&gt; ServerError&lt;ErrorModel&gt;
   - **breaking** `error-type-changed`: error 502 type changed: BadGatewayError&lt;ErrorModel&gt; -&gt; ServerError&lt;ErrorModel&gt;
 - `generations.get()`
+  - **breaking** `return-type-changed`: response.spec.openapi\_version enum value added: "3.2"
   - **breaking** `error-type-changed`: error 429 type changed: RateLimitedError&lt;ErrorModel&gt; -&gt; RateLimitError&lt;ErrorModel&gt;
   - **breaking** `error-type-changed`: error 500 type changed: InternalServerError&lt;ErrorModel&gt; -&gt; ServerError&lt;ErrorModel&gt;
 - `generations.list()`
+  - **breaking** `return-type-changed`: response.data\[\].spec.openapi\_version enum value added: "3.2"
   - **breaking** `error-type-changed`: error 429 type changed: RateLimitedError&lt;ErrorModel&gt; -&gt; RateLimitError&lt;ErrorModel&gt;
   - **breaking** `error-type-changed`: error 500 type changed: InternalServerError&lt;ErrorModel&gt; -&gt; ServerError&lt;ErrorModel&gt;
 - `generations.files.list()`
@@ -152,9 +155,11 @@
   - **breaking** `error-type-changed`: error 429 type changed: RateLimitedError&lt;ErrorModel&gt; -&gt; RateLimitError&lt;ErrorModel&gt;
   - **breaking** `error-type-changed`: error 500 type changed: InternalServerError&lt;ErrorModel&gt; -&gt; ServerError&lt;ErrorModel&gt;
 - `packages.create()`
+  - **breaking** `return-type-changed`: response.spec.openapi\_version enum value added: "3.2"
   - **breaking** `error-type-changed`: error 429 type changed: RateLimitedError&lt;ErrorModel&gt; -&gt; RateLimitError&lt;ErrorModel&gt;
   - **breaking** `error-type-changed`: error 500 type changed: InternalServerError&lt;ErrorModel&gt; -&gt; ServerError&lt;ErrorModel&gt;
 - `packages.get()`
+  - **breaking** `return-type-changed`: response.spec.openapi\_version enum value added: "3.2"
   - **breaking** `error-type-changed`: error 429 type changed: RateLimitedError&lt;ErrorModel&gt; -&gt; RateLimitError&lt;ErrorModel&gt;
   - **breaking** `error-type-changed`: error 500 type changed: InternalServerError&lt;ErrorModel&gt; -&gt; ServerError&lt;ErrorModel&gt;
 - `packages.download()`
@@ -187,13 +192,21 @@
 - SDK declaration `ApiKeyCreateResponse.object` changed
 - SDK declaration `ApiKeyList.object` changed
 - SDK declaration `ApiKeyResponse.object` changed
+- SDK declaration `ApiKeysResource.create` changed
+- **Breaking:** SDK declaration `ApiKeysResource.get` changed
 - SDK declaration `AuthenticationCheck.object` changed
 - SDK declaration `AuthenticationCheckCreateResponse.object` changed
 - SDK declaration `AuthenticationCheckList.object` changed
 - SDK declaration `AuthenticationCheckResponse.object` changed
+- SDK declaration `AuthenticationChecksResource.create` changed
+- **Breaking:** SDK declaration `AuthenticationChecksResource.get` changed
 - SDK declaration `DeletedDelivery.object` changed
 - SDK declaration `DeletedProject.object` changed
 - SDK declaration `DeletedTarget.object` changed
+- SDK declaration `DeliveriesCreateParams` changed
+- **Breaking:** SDK declaration `DeliveriesCreateParams.idempotencyKey` removed
+- SDK declaration `DeliveriesResource.create` changed
+- **Breaking:** SDK declaration `DeliveriesResource.get` changed
 - SDK declaration `DeliveriesResource.update` changed
 - SDK declaration `DeliveriesUpdateParams` changed
 - SDK declaration `DeliveryList.object` changed
@@ -202,6 +215,8 @@
 - SDK declaration `DraftFileList.object` changed
 - SDK declaration `DraftList.object` changed
 - SDK declaration `DraftResponse.object` changed
+- SDK declaration `DraftsResource.recover` changed
+- SDK declaration `DraftsResource.resolve` changed
 - SDK declaration `DraftsResource.update` changed
 - SDK declaration `DraftsUpdateParams` changed
 - SDK declaration `FileList.object` changed
@@ -213,14 +228,18 @@
 - SDK declaration `GenerationList.object` changed
 - SDK declaration `GenerationResponse.object` changed
 - SDK declaration `GenerationResponse.type` changed
+- **Breaking:** SDK declaration `GenerationsResource.get` changed
 - SDK declaration `HostedMcpDelivery.object` changed
 - SDK declaration `HostedMcpDeliveryResponse.object` changed
 - SDK declaration `HostedOrigin.object` changed
 - SDK declaration `HostedOriginList.object` changed
 - SDK declaration `HostedOriginResponse.object` changed
+- **Breaking:** SDK declaration `HostedOriginsResource.get` changed
+- **Breaking:** SDK declaration `HostedOriginsResource.verify` changed
 - SDK declaration `ListObject` changed
 - SDK declaration `McpBehavior.referenceResolvers` changed
 - SDK declaration `Organization.object` changed
+- **Breaking:** SDK declaration `OrganizationResource.get` changed
 - SDK declaration `OrganizationResponse.object` changed
 - SDK declaration `Package.object` changed
 - SDK declaration `Package.status` changed
@@ -240,12 +259,14 @@
 - SDK declaration `ProjectsGenerateParams` changed
 - SDK declaration `ProjectsResource.create` changed
 - SDK declaration `ProjectsResource.generate` changed
+- **Breaking:** SDK declaration `ProjectsResource.get` changed
 - SDK declaration `ProjectsResource.update` changed
 - SDK declaration `ProjectsUpdateParams` changed
 - SDK declaration `Publication.type` changed
 - SDK declaration `Release.object` changed
 - SDK declaration `ReleaseList.object` changed
 - SDK declaration `ReleaseResponse.object` changed
+- **Breaking:** SDK declaration `ReleasesResource.get` changed
 - SDK declaration `Repository.object` changed
 - SDK declaration `RepositoryDelivery.object` changed
 - SDK declaration `RepositoryDeliveryResponse.object` changed
@@ -258,6 +279,8 @@
 - SDK declaration `SpecRevisionFileList.object` changed
 - SDK declaration `SpecRevisionList.object` changed
 - SDK declaration `SpecRevisionResponse.object` changed
+- **Breaking:** SDK declaration `SpecRevisionsResource.get` changed
+- SDK declaration `SpecSummary.openapiVersion` changed
 - SDK declaration `SpecWriteResponse.object` changed
 - SDK declaration `SpecsResource.update` changed
 - SDK declaration `SpecsUpdateParams` changed
@@ -272,18 +295,44 @@
 - SDK declaration `TargetsResource.create` changed
 - SDK declaration `TargetsResource.update` changed
 - SDK declaration `TargetsUpdateParams` changed
+- SDK declaration `Typeship.apiKeys.create` changed
+- **Breaking:** SDK declaration `Typeship.apiKeys.get` changed
+- SDK declaration `Typeship.authenticationChecks.create` changed
+- **Breaking:** SDK declaration `Typeship.authenticationChecks.get` changed
+- SDK declaration `Typeship.deliveries.create` changed
+- **Breaking:** SDK declaration `Typeship.deliveries.get` changed
 - SDK declaration `Typeship.deliveries.update` changed
+- SDK declaration `Typeship.drafts.recover` changed
+- SDK declaration `Typeship.drafts.resolve` changed
 - SDK declaration `Typeship.drafts.update` changed
+- **Breaking:** SDK declaration `Typeship.generations.get` changed
+- **Breaking:** SDK declaration `Typeship.hostedOrigins.get` changed
+- **Breaking:** SDK declaration `Typeship.hostedOrigins.verify` changed
+- **Breaking:** SDK declaration `Typeship.organization.get` changed
 - SDK declaration `Typeship.packages.create` changed
 - SDK declaration `Typeship.projects.create` changed
 - SDK declaration `Typeship.projects.generate` changed
+- **Breaking:** SDK declaration `Typeship.projects.get` changed
 - SDK declaration `Typeship.projects.update` changed
+- **Breaking:** SDK declaration `Typeship.releases.get` changed
+- **Breaking:** SDK declaration `Typeship.specRevisions.get` changed
 - SDK declaration `Typeship.specs.update` changed
 - SDK declaration `Typeship.targets.adopt` changed
 - SDK declaration `Typeship.targets.create` changed
 - SDK declaration `Typeship.targets.update` changed
+- SDK declaration `ApiKeysCreateParams` added
+- SDK declaration `ApiKeysGetParams` added
+- SDK declaration `AuthenticationChecksCreateParams` added
+- SDK declaration `AuthenticationChecksGetParams` added
+- SDK declaration `DeliveriesGetParams` added
 - **Breaking:** SDK declaration `DeliveriesUpdateParams.repository` added
+- SDK declaration `DraftsRecoverParams` added
+- SDK declaration `DraftsResolveParams` added
 - **Breaking:** SDK declaration `DraftsUpdateParams.versionNext` added
+- SDK declaration `GenerationsGetParams` added
+- SDK declaration `HostedOriginsGetParams` added
+- SDK declaration `HostedOriginsVerifyParams` added
+- SDK declaration `OrganizationGetParams` added
 - SDK declaration `PackagesCreateParams.config` added
 - SDK declaration `PackagesCreateParams.identity` added
 - **Breaking:** SDK declaration `PackagesCreateParams.source` added
@@ -294,9 +343,12 @@
 - **Breaking:** SDK declaration `ProjectsCreateParams.spec` added
 - **Breaking:** SDK declaration `ProjectsCreateParams.targets` added
 - SDK declaration `ProjectsGenerateParams.targetId` added
+- SDK declaration `ProjectsGetParams` added
 - SDK declaration `ProjectsUpdateParams.autoGenerate` added
 - SDK declaration `ProjectsUpdateParams.config` added
 - SDK declaration `ProjectsUpdateParams.name` added
+- SDK declaration `ReleasesGetParams` added
+- SDK declaration `SpecRevisionsGetParams` added
 - SDK declaration `SpecsUpdateParams.graphql` added
 - SDK declaration `SpecsUpdateParams.patches` added
 - SDK declaration `SpecsUpdateParams.source` added

@@ -21,7 +21,7 @@ test("a retryable response is retried before success", async () => {
   ]);
   try {
     const client = new Typeship({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"}, maxRetries: 1, retry: { initialDelayMs: 0, maxDelayMs: 0 } });
-    await client.projects.list(undefined);
+    await client.projects.list();
     assert.equal(mock.requests.length, 2);
   } finally { mock.close(); }
 });
@@ -70,7 +70,7 @@ test("cursor pagination walks more than one page", async () => {
   try {
     const client = new Typeship({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
     const items = [];
-    for await (const item of client.projects.list(undefined)) items.push(item);
+    for await (const item of client.projects.list()) items.push(item);
     assert.equal(items.length, 2);
     assert.equal(mock.requests.length, 2);
     assert.deepEqual(new URL(mock.url + mock.requests[1].path).searchParams.getAll("cursor"), ["cursor_test_2"]);
@@ -81,7 +81,7 @@ test("opt-in validation accepts a conforming success body", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "\"example\"" });
   try {
     const client = new Typeship({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"}, validate: true });
-    await client.packages.download("test-package_id", undefined);
+    await client.packages.download("test-package_id");
   } finally { mock.close(); }
 });
 
@@ -89,7 +89,7 @@ test("opt-in validation catches a drifted success body", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "7" });
   try {
     const client = new Typeship({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"}, validate: true });
-    await assert.rejects(client.packages.download("test-package_id", undefined), (error) => {
+    await assert.rejects(client.packages.download("test-package_id"), (error) => {
       assert.equal(error.constructor.name, "ValidationError");
       assert.equal(error.direction, "response");
       return true;

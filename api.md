@@ -45,7 +45,7 @@ Body `CreateProjectRequest` (required):
 Returns: `ProjectResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `ConflictError` (409), `PayloadTooLargeError` (413), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500)
 
-### `client.projects.list(params)`
+### `client.projects.list(params?)`
 
 List Projects
 
@@ -67,7 +67,7 @@ for await (const item of client.projects.list()) {
 Returns: `PagePromise<Project>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `RateLimitError` (429), `ServerError` (500)
 
-### `client.projects.get(projectId)`
+### `client.projects.get(projectId, params?)`
 
 Get a Project
 
@@ -127,7 +127,7 @@ Body `UpdateProjectRequest` (required):
 Returns: `ProjectResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
-### `client.projects.delete(projectId, params)`
+### `client.projects.delete(projectId, params?)`
 
 Delete a Project
 
@@ -153,7 +153,7 @@ console.log(result);
 Returns: `DeletedProject`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
-### `client.projects.generate(projectId, params)`
+### `client.projects.generate(projectId, params?)`
 
 Generate a Project's Targets
 
@@ -186,7 +186,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredErro
 
 ## specs
 
-### `client.specs.list(params)`
+### `client.specs.list(params?)`
 
 List Specs
 
@@ -211,7 +211,7 @@ for await (const item of client.specs.list()) {
 Returns: `PagePromise<Spec>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.specs.get(specId, params)`
+### `client.specs.get(specId, params?)`
 
 Get a Spec
 
@@ -277,7 +277,7 @@ Body `SpecUpdateRequest` (required):
 Returns: `SpecWriteResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `PayloadTooLargeError` (413), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
-### `client.specs.refresh(specId, params)`
+### `client.specs.refresh(specId, params?)`
 
 Refresh a Spec
 
@@ -302,7 +302,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## specRevisions
 
-### `client.specRevisions.list(params)`
+### `client.specRevisions.list(params?)`
 
 List Spec Revisions
 
@@ -328,7 +328,7 @@ for await (const item of client.specRevisions.list()) {
 Returns: `PagePromise<SpecRevision>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.specRevisions.get(specRevisionId)`
+### `client.specRevisions.get(specRevisionId, params?)`
 
 Get a Spec Revision
 
@@ -352,7 +352,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## specRevisions.files
 
-### `client.specRevisions.files.list(specRevisionId, params)`
+### `client.specRevisions.files.list(specRevisionId, params?)`
 
 List a Spec Revision's files
 
@@ -417,7 +417,7 @@ Body `TargetCreateRequest` (required):
 Returns: `TargetResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
-### `client.targets.list(params)`
+### `client.targets.list(params?)`
 
 List Targets
 
@@ -442,7 +442,7 @@ for await (const item of client.targets.list()) {
 Returns: `PagePromise<Target>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.targets.get(targetId, params)`
+### `client.targets.get(targetId, params?)`
 
 Get a Target
 
@@ -506,7 +506,7 @@ Body `TargetUpdateRequest` (required):
 Returns: `TargetResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
-### `client.targets.delete(targetId, params)`
+### `client.targets.delete(targetId, params?)`
 
 Delete a Target
 
@@ -566,7 +566,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## deliveries
 
-### `client.deliveries.create(body, params)`
+### `client.deliveries.create(params)`
 
 Create a Delivery
 
@@ -594,7 +594,7 @@ Body: `DeliveryCreateRequest` (required)
 Returns: `DeliveryResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
-### `client.deliveries.list(params)`
+### `client.deliveries.list(params?)`
 
 List Deliveries
 
@@ -620,7 +620,7 @@ for await (const item of client.deliveries.list()) {
 Returns: `PagePromise<Delivery>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.deliveries.get(deliveryId)`
+### `client.deliveries.get(deliveryId, params?)`
 
 Get a Delivery
 
@@ -678,7 +678,7 @@ Body `DeliveryUpdateRequest` (required):
 Returns: `DeliveryResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
-### `client.deliveries.delete(deliveryId, params)`
+### `client.deliveries.delete(deliveryId, params?)`
 
 Delete a Delivery
 
@@ -706,7 +706,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredErro
 
 ## generations
 
-### `client.generations.get(generationId)`
+### `client.generations.get(generationId, params?)`
 
 Get a Generation
 
@@ -728,7 +728,7 @@ console.log(result);
 Returns: `GenerationResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.generations.list(params)`
+### `client.generations.list(params?)`
 
 List Generations
 
@@ -757,7 +757,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## generations.files
 
-### `client.generations.files.list(generationId, params)`
+### `client.generations.files.list(generationId, params?)`
 
 List a Generation's files
 
@@ -784,7 +784,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## authenticationChecks
 
-### `client.authenticationChecks.list(params)`
+### `client.authenticationChecks.list(params?)`
 
 List authentication checks
 
@@ -812,7 +812,7 @@ for await (const item of client.authenticationChecks.list()) {
 Returns: `PagePromise<AuthenticationCheck>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.authenticationChecks.create(body)`
+### `client.authenticationChecks.create(params)`
 
 Check a Target's authentication
 
@@ -846,7 +846,7 @@ Body `AuthenticationCheckCreateRequest` (required):
 Returns: `AuthenticationCheckCreateResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `RateLimitError` (429), `ServerError` (500)
 
-### `client.authenticationChecks.get(authenticationCheckId)`
+### `client.authenticationChecks.get(authenticationCheckId, params?)`
 
 Get an authentication check
 
@@ -868,7 +868,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## hostedOrigins
 
-### `client.hostedOrigins.list(params)`
+### `client.hostedOrigins.list(params?)`
 
 List hosted origins
 
@@ -897,7 +897,7 @@ for await (const item of client.hostedOrigins.list()) {
 Returns: `PagePromise<HostedOrigin>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.hostedOrigins.get(hostedOriginId)`
+### `client.hostedOrigins.get(hostedOriginId, params?)`
 
 Get a hosted origin
 
@@ -919,7 +919,7 @@ console.log(result);
 Returns: `HostedOriginResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.hostedOrigins.verify(hostedOriginId)`
+### `client.hostedOrigins.verify(hostedOriginId, params?)`
 
 Verify a hosted origin
 
@@ -945,7 +945,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## drafts
 
-### `client.drafts.list(params)`
+### `client.drafts.list(params?)`
 
 List Drafts
 
@@ -972,7 +972,7 @@ for await (const item of client.drafts.list()) {
 Returns: `PagePromise<Draft>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.drafts.get(draftId, params)`
+### `client.drafts.get(draftId, params?)`
 
 Get a Draft
 
@@ -1031,7 +1031,7 @@ Body `DraftUpdateRequest` (required):
 Returns: `DraftResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `PreconditionFailedError` (412), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500), `ServerError` (502)
 
-### `client.drafts.resolve(draftId, body)`
+### `client.drafts.resolve(draftId, params)`
 
 Resolve Draft conflicts
 
@@ -1062,7 +1062,7 @@ Body `DraftResolveRequest` (required):
 Returns: `DraftResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `ConflictError` (409), `RateLimitError` (429), `ServerError` (500)
 
-### `client.drafts.recover(draftId, body)`
+### `client.drafts.recover(draftId, params)`
 
 Recover a Draft's history
 
@@ -1093,7 +1093,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## drafts.files
 
-### `client.drafts.files.list(draftId, params)`
+### `client.drafts.files.list(draftId, params?)`
 
 List a Draft's files
 
@@ -1123,7 +1123,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## releases
 
-### `client.releases.list(params)`
+### `client.releases.list(params?)`
 
 List Releases
 
@@ -1148,7 +1148,7 @@ for await (const item of client.releases.list()) {
 Returns: `PagePromise<Release>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.releases.get(releaseId)`
+### `client.releases.get(releaseId, params?)`
 
 Get a Release
 
@@ -1168,7 +1168,7 @@ console.log(result);
 Returns: `ReleaseResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.releases.retry(releaseId, params)`
+### `client.releases.retry(releaseId, params?)`
 
 Retry publishing a Release
 
@@ -1197,7 +1197,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## files
 
-### `client.files.get(fileId, params)`
+### `client.files.get(fileId, params?)`
 
 Get a File
 
@@ -1268,7 +1268,7 @@ Body `CreatePackageRequest` (required):
 Returns: `PackageCreateResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `ConflictError` (409), `PayloadTooLargeError` (413), `UnprocessableEntityError` (422), `RateLimitError` (429), `ServerError` (500)
 
-### `client.packages.get(packageId, params)`
+### `client.packages.get(packageId, params?)`
 
 Get a Package
 
@@ -1291,7 +1291,7 @@ console.log(result);
 Returns: `PackageResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.packages.download(packageId, params)`
+### `client.packages.download(packageId, params?)`
 
 Download a Package
 
@@ -1316,7 +1316,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## packages.files
 
-### `client.packages.files.list(packageId, params)`
+### `client.packages.files.list(packageId, params?)`
 
 List a Package's files
 
@@ -1344,7 +1344,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## organization
 
-### `client.organization.get()`
+### `client.organization.get(params?)`
 
 Get the Organization
 
@@ -1364,7 +1364,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## repositories
 
-### `client.repositories.list(params)`
+### `client.repositories.list(params?)`
 
 List repositories
 
@@ -1392,7 +1392,7 @@ Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (40
 
 ## apiKeys
 
-### `client.apiKeys.list(params)`
+### `client.apiKeys.list(params?)`
 
 List API keys
 
@@ -1417,7 +1417,7 @@ for await (const item of client.apiKeys.list()) {
 Returns: `PagePromise<ApiKey>` — auto-paginating (`for await` walks every page)
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `RateLimitError` (429), `ServerError` (500)
 
-### `client.apiKeys.create(body)`
+### `client.apiKeys.create(params)`
 
 Create an API key
 
@@ -1447,7 +1447,7 @@ Body `ApiKeyCreateRequest` (required):
 Returns: `ApiKeyCreateResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `ConflictError` (409), `RateLimitError` (429), `ServerError` (500)
 
-### `client.apiKeys.get(apiKeyId)`
+### `client.apiKeys.get(apiKeyId, params?)`
 
 Get an API key
 
@@ -1469,7 +1469,7 @@ console.log(result);
 Returns: `ApiKeyResponse`
 Errors: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403), `NotFoundError` (404), `RateLimitError` (429), `ServerError` (500)
 
-### `client.apiKeys.revoke(apiKeyId, params)`
+### `client.apiKeys.revoke(apiKeyId, params?)`
 
 Revoke an API key
 

@@ -192,12 +192,16 @@ export class DraftsResource {
    * continues the Draft and runs checks. Paths that already match the Draft change nothing.
    * `POST /drafts/{draft_id}/resolve`
    */
-  resolve(draftId: DraftId, body: DraftResolveRequest, options?: RequestOptions): ApiPromise<DraftResponse> {
+  resolve(
+    draftId: DraftId,
+    params: DraftsResolveParams,
+    options?: RequestOptions,
+  ): ApiPromise<DraftResponse> {
     return this._core.requestData<DraftResponse, DraftsResolveError>({
       method: "POST",
       path: `/drafts/${encodeURIComponent(String(draftId))}/resolve`,
       security: [{"bearerAuth":[]}],
-      body,
+      body: params,
       schemaKey: "drafts.resolve",
       codec: {
         body: "DraftResolveRequest",
@@ -227,12 +231,16 @@ export class DraftsResource {
    * code comes back as conflicts to resolve. A rewritten Draft branch alone needs no approval.
    * `POST /drafts/{draft_id}/recover`
    */
-  recover(draftId: DraftId, body: DraftRecoverRequest, options?: RequestOptions): ApiPromise<DraftResponse> {
+  recover(
+    draftId: DraftId,
+    params: DraftsRecoverParams,
+    options?: RequestOptions,
+  ): ApiPromise<DraftResponse> {
     return this._core.requestData<DraftResponse, DraftsRecoverError>({
       method: "POST",
       path: `/drafts/${encodeURIComponent(String(draftId))}/recover`,
       security: [{"bearerAuth":[]}],
-      body,
+      body: params,
       schemaKey: "drafts.recover",
       codec: {
         body: "DraftRecoverRequest",
@@ -252,6 +260,7 @@ export class DraftsResource {
   }
 }
 
+/** The parameters of `list`. */
 export interface DraftsListParams {
   /**
    * Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits
@@ -289,6 +298,7 @@ export type DraftsListError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `get`. */
 export interface DraftsGetParams {
   /**
    * Add related data to the response, comma-separated. changelog adds changes.changelog.
@@ -343,6 +353,9 @@ export type DraftsUpdateError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `resolve`: its request body's fields. */
+export interface DraftsResolveParams extends DraftResolveRequest {}
+
 /** Typed errors `resolve` can throw. */
 export type DraftsResolveError =
   | BadRequestError<ErrorModel>
@@ -356,6 +369,9 @@ export type DraftsResolveError =
   | ResponseParseError
   | TransportError
   | ValidationError;
+
+/** The parameters of `recover`: its request body's fields. */
+export interface DraftsRecoverParams extends DraftRecoverRequest {}
 
 /** Typed errors `recover` can throw. */
 export type DraftsRecoverError =

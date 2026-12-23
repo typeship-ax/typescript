@@ -25,7 +25,7 @@ test("packages.get GET /packages/{package_id}", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"pkg_8m3q7v1k5p2d9h4c\",\"object\":\"package\",\"type\":\"cli\",\"status\":\"completed\",\"build\":{\"status\":\"queued\",\"compiler_output\":\"example\",\"completed_at\":\"2026-01-15T12:00:00Z\"},\"identity\":{\"package_name\":\"example\",\"module_path\":\"path/to/file.txt\"},\"spec\":{\"title\":\"Hello, world\",\"format\":\"openapi\",\"openapi_version\":\"2.0\",\"resource_count\":1,\"schema_count\":1},\"file_count\":1,\"archive\":{\"sha256\":\"abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789\",\"size_bytes\":1},\"warnings\":[{\"code\":\"example\",\"message\":\"Hello, world!\",\"operation\":\"example\"}],\"coverage\":{\"generated_count\":1,\"omitted_count\":1,\"total_count\":1,\"omitted_operations\":[\"example\"],\"reason\":\"anonymous\",\"signup_url\":\"https://example.com\",\"upgrade_url\":\"https://example.com\"},\"claim\":{\"url\":\"https://example.com\",\"expires_at\":\"2026-01-15T12:00:00Z\"},\"expires_at\":\"2026-01-15T12:00:00Z\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
     const client = new Typeship({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
-    const result = await client.packages.get("test-package_id", undefined);
+    const result = await client.packages.get("test-package_id");
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/packages/test-package_id");
@@ -40,7 +40,7 @@ test("packages.download GET /packages/{package_id}/download", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "\"example\"" });
   try {
     const client = new Typeship({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
-    const result = await client.packages.download("test-package_id", undefined);
+    const result = await client.packages.download("test-package_id");
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/packages/test-package_id/download");

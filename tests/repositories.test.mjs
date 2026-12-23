@@ -9,7 +9,7 @@ test("repositories.list GET /repositories", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"list\",\"data\":[{\"object\":\"repository\",\"provider\":\"github\",\"identifier\":\"parcel-example/api\",\"default_branch\":\"main\",\"private\":true}],\"has_more\":true,\"next_cursor\":\"example\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
     const client = new Typeship({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
-    const result = await client.repositories.list(undefined);
+    const result = await client.repositories.list();
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/repositories");

@@ -9,7 +9,7 @@ test("authenticationChecks.list GET /authentication-checks", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"list\",\"data\":[{\"id\":\"achk_3v8q1m6k2p9d4h7c\",\"object\":\"authentication_check\",\"project_id\":\"prj_4f8k2m7x9q1v6b3n\",\"target_id\":\"tgt_5m8q2v7k1p9d4h6c\",\"environment\":\"example\",\"type\":\"credentials\",\"status\":\"running\",\"current\":true,\"operation\":\"example\",\"base_url\":\"https://example.com\",\"identities\":[{\"type\":\"account\",\"pointer\":\"example\"}],\"failure\":{\"reason\":\"anonymous_access\",\"message\":\"Hello, world!\"},\"expires_at\":\"2026-01-15T12:00:00Z\",\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\"}],\"has_more\":true,\"next_cursor\":\"example\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
     const client = new Typeship({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
-    const result = await client.authenticationChecks.list(undefined);
+    const result = await client.authenticationChecks.list();
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/authentication-checks");

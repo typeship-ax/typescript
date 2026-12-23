@@ -25,7 +25,7 @@ test("projects.list GET /projects", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"object\":\"list\",\"data\":[{\"id\":\"prj_4f8k2m7x9q1v6b3n\",\"object\":\"project\",\"name\":\"example\",\"spec_id\":\"spec_2p8m4q7k1v9d6h3c\",\"icon_url\":\"https://example.com\",\"auto_generate\":true,\"config\":{\"globals\":[\"example\"],\"include\":[\"example\"],\"exclude\":[\"example\"],\"retries\":{\"max_retries\":1,\"statuses\":[1],\"initial_delay_ms\":1,\"max_delay_ms\":1,\"retry_non_idempotent\":true,\"idempotency_header\":\"Idempotency-Key\",\"disabled\":true,\"operations\":{}},\"pagination\":{},\"naming\":{\"operations\":{},\"resources\":{},\"models\":{},\"client\":\"example\"},\"auth\":{\"oauth_server\":{\"issuer\":\"https://example.com\",\"discovery_url\":\"https://example.com\",\"authorization_url\":\"https://example.com\",\"token_url\":\"https://example.com\",\"device_authorization_url\":\"https://example.com\",\"scopes\":[\"S123\"],\"audience\":\"example\",\"resource\":\"https://example.com\"},\"oauth_applications\":{},\"oauth_application\":\"example\",\"identity_verification\":{\"subject_field\":\"/id\",\"account_field\":\"/account_id\",\"organization_field\":\"/organization_id\"},\"approval_url\":\"https://example.com\",\"environments\":{},\"credential_variables\":{},\"credential_parameters\":{}},\"cli\":{\"command_name\":\"example\",\"changelog_url\":\"https://example.com\",\"support_url\":\"https://example.com\",\"mcp_url\":\"https://example.com\",\"skills_repo\":\"example\"},\"mcp\":{\"registry_name\":\"example\",\"access\":{\"issuer\":\"https://example.com\",\"resource\":\"https://example.com\",\"jwks_url\":\"https://example.com\",\"scopes\":[\"example\"]},\"tool_mode\":\"auto\",\"instructions\":\"Hello, world!\",\"tool_descriptions\":{},\"reference_resolvers\":{}},\"readme\":{\"quickstart_operation\":\"example\"},\"package\":{\"title\":\"Hello, world\",\"homepage\":\"https://example.com\",\"license\":\"example\",\"license_text\":\"example\",\"copyright\":\"example\",\"go_package_name\":\"example\"},\"docs_url\":\"https://example.com\",\"docs_index_url\":\"https://example.com\"},\"created_at\":\"2026-01-15T12:00:00Z\",\"updated_at\":\"2026-01-15T12:00:00Z\"}],\"has_more\":true,\"next_cursor\":\"example\",\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
     const client = new Typeship({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
-    const result = await client.projects.list(undefined);
+    const result = await client.projects.list();
     const request = mock.requests[0];
     assert.equal(request.method, "GET");
     assert.equal(request.path.split("?")[0], "/projects");
@@ -71,7 +71,7 @@ test("projects.delete DELETE /projects/{project_id}", async () => {
   const mock = await startMock({ status: 200, contentType: "application/json", body: "{\"id\":\"prj_4f8k2m7x9q1v6b3n\",\"object\":\"project\",\"deleted\":true,\"request_id\":\"req_3k8m1v6q9p2d7h4c\"}" });
   try {
     const client = new Typeship({ baseUrl: mock.url, credentials: {"bearerAuth":"test-token"} });
-    const result = await client.projects.delete("test-project_id", undefined);
+    const result = await client.projects.delete("test-project_id");
     const request = mock.requests[0];
     assert.equal(request.method, "DELETE");
     assert.equal(request.path.split("?")[0], "/projects/test-project_id");

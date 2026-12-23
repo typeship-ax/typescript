@@ -224,6 +224,7 @@ export class SpecsResource {
   }
 }
 
+/** The parameters of `list`. */
 export interface SpecsListParams {
   /**
    * Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits
@@ -257,6 +258,7 @@ export type SpecsListError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `get`. */
 export interface SpecsGetParams {
   /**
    * Add related data to the response, comma-separated. authentication adds authentication, what
@@ -312,6 +314,7 @@ export type SpecsUpdateError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `refresh`. */
 export interface SpecsRefreshParams {
   /**
    * Identifies one logical write for 24 hours. The key is scoped to the authenticated organization

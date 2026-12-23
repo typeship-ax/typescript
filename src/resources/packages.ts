@@ -192,6 +192,7 @@ export type PackagesCreateError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `get`. */
 export interface PackagesGetParams {
   /**
    * The token createPackage returned. Reads that one Package and its files without an API key until
@@ -213,6 +214,7 @@ export type PackagesGetError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `download`. */
 export interface PackagesDownloadParams {
   /**
    * The token createPackage returned. Reads that one Package and its files without an API key until

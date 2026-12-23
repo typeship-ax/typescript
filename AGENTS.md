@@ -32,6 +32,7 @@ const client = new Typeship({ /* auth options above */ });
 ```
 - Awaiting a call returns the response data or throws a typed error. Catch `ApiError` for HTTP failures, `ResponseParseError` for malformed successful JSON, or `TransportError` for connection failures.
 - Paginated methods return a `PagePromise`: awaiting it returns the first `Page`; `for await (const item of client.x.list())` walks every page and throws the typed error if a page fails.
+- Every method takes its path arguments, then one `params` object, also when it has none yet: the query and header parameters and the body's fields. A body that is a list, a map, a file or text is its `body` field. Pass `{}` for it to reach the request options.
 - Every method takes a last `{ timeoutMs, maxRetries, headers, signal }` argument for per-call overrides, plus `extraQuery` and `extraBody` for a parameter or field the SDK does not list. `client.request({ method, path, query, body })` calls an endpoint it has no method for. Errors carry `code`, `status`, `requestId`, `body`, and an actionable message; pages carry response metadata.
 - Uploads take a `Blob` (a `File` for a filename).
 - Fields are camelCase: a snake_case wire name such as `created_at` is `createdAt` in arguments and results. Other names, map keys, and fields the spec does not declare stay as the API spells them. `api.md` shows TypeScript names; `api.json` shows wire names. `date-time` values are `Date`s; `(await call.withResponse()).response.rawBody` is the parsed JSON as the API sent it.

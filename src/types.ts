@@ -284,7 +284,7 @@ export interface SpecSummary {
    * The OpenAPI or Swagger major and minor version the Spec declares. A Swagger 2.0 Spec reports
    * 2.0 and is converted to OpenAPI 3 before generation. Null for GraphQL.
    */
-  openapiVersion: ("2.0" | "3.0" | "3.1" | null) | (string & {}) | null;
+  openapiVersion: ("2.0" | "3.0" | "3.1" | "3.2" | null) | (string & {}) | null;
   /** Resources in the generated package. */
   resourceCount: number;
   /** Named schemas in the Spec. */
