@@ -33,7 +33,7 @@ export interface ResponseMetadata {
 }
 
 /** Identifies a cursor-paginated collection. */
-export type ListObject = "list" | (string & {});
+export type ListObject = "list";
 
 /** Stable identifier for one configured generated product. */
 export type TargetId = string;
@@ -145,7 +145,7 @@ export type FileId = string;
 
 export interface FileModel {
   id: FileId;
-  object: "file" | (string & {});
+  object: "file";
   /** Path within the Spec Revision, Generation package, or Target package. */
   path: string;
   sizeBytes: number;
@@ -240,13 +240,13 @@ export interface PackageBuild {
  */
 export interface Package {
   id: PackageId;
-  object: "package" | (string & {});
+  object: "package";
   type: TargetType | (string & {});
   /**
    * Generation finished; a Package is created only when it succeeds. build says whether the package
    * compiles.
    */
-  status: "completed" | (string & {});
+  status: "completed";
   build: PackageBuild;
   identity: PackageIdentity;
   spec: SpecSummary;
@@ -490,7 +490,7 @@ export interface DeliveryUpdateRequest {
 
 export type DeletedDelivery = {
   id: DeliveryId;
-  object: "delivery" | (string & {});
+  object: "delivery";
   deleted: true;
 } & ResponseMetadata;
 
@@ -513,7 +513,7 @@ export interface HostedMcpDeliverySettings {
 
 export interface RepositoryDelivery {
   id: DeliveryId;
-  object: "delivery" | (string & {});
+  object: "delivery";
   targetId: TargetId;
   type: "repository";
   /**
@@ -559,7 +559,7 @@ export interface RepositoryDeliveryEvent {
 
 export interface HostedMcpDelivery {
   id: DeliveryId;
-  object: "delivery" | (string & {});
+  object: "delivery";
   targetId: TargetId;
   type: "hosted_mcp";
   /**
@@ -652,7 +652,7 @@ export interface TargetUpdateRequest {
  */
 export interface Target {
   id: TargetId;
-  object: "target" | (string & {});
+  object: "target";
   projectId: ProjectId;
   specId: SpecId;
   name: string;
@@ -707,7 +707,7 @@ export type AuthenticationCheckStatus = (typeof AuthenticationCheckStatus)[keyof
  */
 export interface AuthenticationCheck {
   id: AuthenticationCheckId;
-  object: "authentication_check" | (string & {});
+  object: "authentication_check";
   projectId: ProjectId;
   targetId: TargetId;
   /** The declared API environment checked; null is the default API. */
@@ -872,7 +872,7 @@ export type HostedOriginStatus = (typeof HostedOriginStatus)[keyof typeof Hosted
  */
 export interface HostedOrigin {
   id: HostedOriginId;
-  object: "hosted_origin" | (string & {});
+  object: "hosted_origin";
   projectId: ProjectId;
   /**
    * The origin as scheme and host only.
@@ -941,7 +941,7 @@ export type TargetList = {
 
 export interface Release {
   id: ReleaseId;
-  object: "release" | (string & {});
+  object: "release";
   targetId: TargetId;
   /** Null only for a verified release imported during package adoption. */
   generationId: GenerationId | null;
@@ -1099,7 +1099,7 @@ export interface DraftCompatibility {
  */
 export interface Draft {
   id: DraftId;
-  object: "draft" | (string & {});
+  object: "draft";
   targetId: TargetId;
   projectId: ProjectId;
   status: DraftStatus | (string & {});
@@ -1278,7 +1278,7 @@ export interface SpecFields {
 
 export interface Spec {
   id: SpecId;
-  object: "spec" | (string & {});
+  object: "spec";
   projectId: ProjectId;
   source: SpecSource;
   format: ("openapi" | "graphql" | null) | (string & {}) | null;
@@ -1396,7 +1396,7 @@ export interface SpecUpdateRequest {
  */
 export interface Project {
   id: ProjectId;
-  object: "project" | (string & {});
+  object: "project";
   name: string;
   specId: SpecId;
   /**
@@ -1461,7 +1461,7 @@ export interface Organization {
    * provider's organization ID.
    */
   id: string;
-  object: "organization" | (string & {});
+  object: "organization";
   /** The organization's display name. */
   name: string;
   /**
@@ -1745,9 +1745,9 @@ export interface McpBehaviorInput {
     scopes?: string[];
   };
   /**
-   * MCP tool shape. meta collapses per-operation tools into search_docs, read_docs, and execute so
-   * large APIs don't flood an agent's context window. Auto considers the serialized tool schemas,
-   * switching near 10k tokens or above 100 operations.
+   * MCP tool shape. meta collapses per-operation tools into four tools named after the API (search,
+   * details, read, and write) so large APIs don't flood an agent's context window. Auto considers
+   * the serialized tool schemas, switching near 10k tokens or above 100 operations.
    */
   toolMode?: "auto" | "operations" | "meta";
   /**
@@ -2113,7 +2113,7 @@ export type GenerationTrigger = (typeof GenerationTrigger)[keyof typeof Generati
 
 export interface Generation {
   id: GenerationId;
-  object: "generation" | (string & {});
+  object: "generation";
   projectId: ProjectId;
   specRevisionId: SpecRevisionId | null;
   status: GenerationStatus | (string & {});
@@ -2157,7 +2157,7 @@ export type GenerationResponse = Generation & ResponseMetadata;
 
 export interface ApiKey {
   id: string;
-  object: "api_key" | (string & {});
+  object: "api_key";
   name: string;
   /** Last four characters of the secret; the secret itself is never stored. */
   last4: string;
@@ -2182,7 +2182,7 @@ export interface ApiKey {
  * provider and identifier name one.
  */
 export interface Repository {
-  object: "repository" | (string & {});
+  object: "repository";
   provider: RepositoryProvider | (string & {});
   identifier: RepositoryIdentifier;
   /** The branch GitHub treats as the repository's default. */
@@ -2242,7 +2242,7 @@ export type SpecRevisionSource = UrlSpecRevisionSource
 
 export interface SpecRevision {
   id: SpecRevisionId;
-  object: "spec_revision" | (string & {});
+  object: "spec_revision";
   projectId: ProjectId;
   specId: SpecId;
   format: ("openapi" | "graphql") | (string & {});
@@ -2297,13 +2297,13 @@ export type ApiKeyList = {
 
 export type DeletedProject = {
   id: ProjectId;
-  object: "project" | (string & {});
+  object: "project";
   deleted: true;
 } & ResponseMetadata;
 
 export type DeletedTarget = {
   id: TargetId;
-  object: "target" | (string & {});
+  object: "target";
   deleted: true;
 } & ResponseMetadata;
 
@@ -2707,9 +2707,9 @@ export interface McpBehavior {
     scopes?: string[];
   };
   /**
-   * MCP tool shape. meta collapses per-operation tools into search_docs, read_docs, and execute so
-   * large APIs don't flood an agent's context window. Auto considers the serialized tool schemas,
-   * switching near 10k tokens or above 100 operations.
+   * MCP tool shape. meta collapses per-operation tools into four tools named after the API (search,
+   * details, read, and write) so large APIs don't flood an agent's context window. Auto considers
+   * the serialized tool schemas, switching near 10k tokens or above 100 operations.
    */
   toolMode?: ("auto" | "operations" | "meta") | (string & {});
   /**
@@ -2730,7 +2730,7 @@ export interface McpBehavior {
    * then by its wire argument name. A resolver names one read collection operation plus 1-4 item
    * fields to match case-insensitively; false opts that argument out of strict inference.
    */
-  referenceResolvers?: Record<string, Record<string, false | (string & {}) | ReferenceResolver>>;
+  referenceResolvers?: Record<string, Record<string, boolean | ReferenceResolver>>;
 }
 
 /** Generated README behavior. Part of Config. */
@@ -3080,7 +3080,7 @@ export interface DraftFileHistory {
 }
 
 export interface DraftFile {
-  object: "draft_file" | (string & {});
+  object: "draft_file";
   /** Path relative to the Target's package directory. */
   path: string;
   /** How the Draft differs from the last merged package at this path; null when it does not. */

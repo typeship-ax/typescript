@@ -54,17 +54,14 @@ export class ProjectsResource {
    * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `POST /projects`
    */
-  create(
-    body: CreateProjectRequest,
-    params?: ProjectsCreateParams,
-    options?: RequestOptions,
-  ): ApiPromise<ProjectResponse> {
+  create(params: ProjectsCreateParams, options?: RequestOptions): ApiPromise<ProjectResponse> {
+    const { idempotencyKey: idempotencyKeyParam, ...body } = params;
     return this._core.requestData<ProjectResponse, ProjectsCreateError>({
       method: "POST",
       path: "/projects",
       security: [{"bearerAuth":[]}],
       headers: {
-        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
+        "Idempotency-Key": idempotencyKeyParam === undefined ? undefined : String(idempotencyKeyParam),
       },
       body,
       errors: { "402": PaymentRequiredError, "413": PayloadTooLargeError },
@@ -180,17 +177,17 @@ export class ProjectsResource {
    */
   update(
     projectId: ProjectId,
-    body: UpdateProjectRequest,
-    params?: ProjectsUpdateParams,
+    params: ProjectsUpdateParams,
     options?: RequestOptions,
   ): ApiPromise<ProjectResponse> {
+    const { ifMatch: ifMatchParam, idempotencyKey: idempotencyKeyParam, ...body } = params;
     return this._core.requestData<ProjectResponse, ProjectsUpdateError>({
       method: "PATCH",
       path: `/projects/${encodeURIComponent(String(projectId))}`,
       security: [{"bearerAuth":[]}],
       headers: {
-        "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
-        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
+        "If-Match": ifMatchParam === undefined ? undefined : String(ifMatchParam),
+        "Idempotency-Key": idempotencyKeyParam === undefined ? undefined : String(idempotencyKeyParam),
       },
       body,
       errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
@@ -290,18 +287,18 @@ export class ProjectsResource {
    */
   generate(
     projectId: ProjectId,
-    body?: GenerateProjectRequest,
     params?: ProjectsGenerateParams,
     options?: RequestOptions,
   ): ApiPromise<GenerationList> {
+    const { idempotencyKey: idempotencyKeyParam, ...body } = params ?? ({} as ProjectsGenerateParams);
     return this._core.requestData<GenerationList, ProjectsGenerateError>({
       method: "POST",
       path: `/projects/${encodeURIComponent(String(projectId))}/generate`,
       security: [{"bearerAuth":[]}],
       headers: {
-        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
+        "Idempotency-Key": idempotencyKeyParam === undefined ? undefined : String(idempotencyKeyParam),
       },
-      body,
+      body: Object.keys(body).length > 0 ? body : undefined,
       errors: { "402": PaymentRequiredError, "413": PayloadTooLargeError },
       idempotencyKey: "Idempotency-Key",
       schemaKey: "projects.generate",
@@ -327,7 +324,8 @@ export class ProjectsResource {
   }
 }
 
-export interface ProjectsCreateParams {
+/** The parameters of `create`: its request body's fields and its query and header parameters. */
+export type ProjectsCreateParams = CreateProjectRequest & {
   /**
    * Identifies one logical write for 24 hours. The key is scoped to the authenticated organization
    * and operation; generation without an organization uses a hashed network identity. Retrying the
@@ -335,7 +333,7 @@ export interface ProjectsCreateParams {
    * the key with changed intent returns 409. After expiry the key starts a new write.
    */
   idempotencyKey?: string;
-}
+};
 
 /** Typed errors `create` can throw. */
 export type ProjectsCreateError =
@@ -396,7 +394,8 @@ export type ProjectsGetError =
   | TransportError
   | ValidationError;
 
-export interface ProjectsUpdateParams {
+/** The parameters of `update`: its request body's fields and its query and header parameters. */
+export type ProjectsUpdateParams = UpdateProjectRequest & {
   /**
    * ETag from a preceding response. The write applies only if the resource still has that version;
    * otherwise it returns 412 precondition_failed without changes. Omit to write the current
@@ -410,7 +409,7 @@ export interface ProjectsUpdateParams {
    * the key with changed intent returns 409. After expiry the key starts a new write.
    */
   idempotencyKey?: string;
-}
+};
 
 /** Typed errors `update` can throw. */
 export type ProjectsUpdateError =
@@ -453,7 +452,8 @@ export type ProjectsDeleteError =
   | TransportError
   | ValidationError;
 
-export interface ProjectsGenerateParams {
+/** The parameters of `generate`: its request body's fields and its query and header parameters. */
+export type ProjectsGenerateParams = GenerateProjectRequest & {
   /**
    * Identifies one logical write for 24 hours. The key is scoped to the authenticated organization
    * and operation; generation without an organization uses a hashed network identity. Retrying the
@@ -461,7 +461,7 @@ export interface ProjectsGenerateParams {
    * the key with changed intent returns 409. After expiry the key starts a new write.
    */
   idempotencyKey?: string;
-}
+};
 
 /** Typed errors `generate` can throw. */
 export type ProjectsGenerateError =

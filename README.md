@@ -33,12 +33,12 @@ console.log(result);
 
 ## Request types
 
-Each request body has an exported type, so a body can be built in a variable or a helper:
+Each method's params have an exported type, so they can be built in a variable or a helper:
 
 ```ts
-import type { CreatePackageRequest } from "@typeship-ax/sdk";
+import type { PackagesCreateParams } from "@typeship-ax/sdk";
 
-const params: CreatePackageRequest = { type: "cli", source: { type: "url", url: { href: "https://typeship.dev/examples/petstore/openapi.yaml" } } };
+const params: PackagesCreateParams = { type: "cli", source: { type: "url", url: { href: "https://typeship.dev/examples/petstore/openapi.yaml" } } };
 const result = await client.packages.create(params);
 ```
 

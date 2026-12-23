@@ -145,19 +145,15 @@ export class DraftsResource {
    * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `PATCH /drafts/{draft_id}`
    */
-  update(
-    draftId: DraftId,
-    body: DraftUpdateRequest,
-    params?: DraftsUpdateParams,
-    options?: RequestOptions,
-  ): ApiPromise<DraftResponse> {
+  update(draftId: DraftId, params: DraftsUpdateParams, options?: RequestOptions): ApiPromise<DraftResponse> {
+    const { ifMatch: ifMatchParam, idempotencyKey: idempotencyKeyParam, ...body } = params;
     return this._core.requestData<DraftResponse, DraftsUpdateError>({
       method: "PATCH",
       path: `/drafts/${encodeURIComponent(String(draftId))}`,
       security: [{"bearerAuth":[]}],
       headers: {
-        "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
-        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
+        "If-Match": ifMatchParam === undefined ? undefined : String(ifMatchParam),
+        "Idempotency-Key": idempotencyKeyParam === undefined ? undefined : String(idempotencyKeyParam),
       },
       body,
       errors: { "412": PreconditionFailedError },
@@ -314,7 +310,8 @@ export type DraftsGetError =
   | TransportError
   | ValidationError;
 
-export interface DraftsUpdateParams {
+/** The parameters of `update`: its request body's fields and its query and header parameters. */
+export type DraftsUpdateParams = DraftUpdateRequest & {
   /**
    * ETag from a preceding response. The write applies only if the resource still has that version;
    * otherwise it returns 412 precondition_failed without changes. Omit to write the current
@@ -328,7 +325,7 @@ export interface DraftsUpdateParams {
    * the key with changed intent returns 409. After expiry the key starts a new write.
    */
   idempotencyKey?: string;
-}
+};
 
 /** Typed errors `update` can throw. */
 export type DraftsUpdateError =

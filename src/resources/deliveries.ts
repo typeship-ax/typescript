@@ -183,17 +183,17 @@ export class DeliveriesResource {
    */
   update(
     deliveryId: DeliveryId,
-    body: DeliveryUpdateRequest,
-    params?: DeliveriesUpdateParams,
+    params: DeliveriesUpdateParams,
     options?: RequestOptions,
   ): ApiPromise<DeliveryResponse> {
+    const { ifMatch: ifMatchParam, idempotencyKey: idempotencyKeyParam, ...body } = params;
     return this._core.requestData<DeliveryResponse, DeliveriesUpdateError>({
       method: "PATCH",
       path: `/deliveries/${encodeURIComponent(String(deliveryId))}`,
       security: [{"bearerAuth":[]}],
       headers: {
-        "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
-        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
+        "If-Match": ifMatchParam === undefined ? undefined : String(ifMatchParam),
+        "Idempotency-Key": idempotencyKeyParam === undefined ? undefined : String(idempotencyKeyParam),
       },
       body,
       errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
@@ -348,7 +348,8 @@ export type DeliveriesGetError =
   | TransportError
   | ValidationError;
 
-export interface DeliveriesUpdateParams {
+/** The parameters of `update`: its request body's fields and its query and header parameters. */
+export type DeliveriesUpdateParams = DeliveryUpdateRequest & {
   /**
    * ETag from a preceding response. The write applies only if the resource still has that version;
    * otherwise it returns 412 precondition_failed without changes. Omit to write the current
@@ -362,7 +363,7 @@ export interface DeliveriesUpdateParams {
    * the key with changed intent returns 409. After expiry the key starts a new write.
    */
   idempotencyKey?: string;
-}
+};
 
 /** Typed errors `update` can throw. */
 export type DeliveriesUpdateError =

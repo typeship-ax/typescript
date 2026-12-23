@@ -142,19 +142,15 @@ export class SpecsResource {
    * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `PATCH /specs/{spec_id}`
    */
-  update(
-    specId: SpecId,
-    body: SpecUpdateRequest,
-    params?: SpecsUpdateParams,
-    options?: RequestOptions,
-  ): ApiPromise<SpecWriteResponse> {
+  update(specId: SpecId, params: SpecsUpdateParams, options?: RequestOptions): ApiPromise<SpecWriteResponse> {
+    const { ifMatch: ifMatchParam, idempotencyKey: idempotencyKeyParam, ...body } = params;
     return this._core.requestData<SpecWriteResponse, SpecsUpdateError>({
       method: "PATCH",
       path: `/specs/${encodeURIComponent(String(specId))}`,
       security: [{"bearerAuth":[]}],
       headers: {
-        "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
-        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
+        "If-Match": ifMatchParam === undefined ? undefined : String(ifMatchParam),
+        "Idempotency-Key": idempotencyKeyParam === undefined ? undefined : String(idempotencyKeyParam),
       },
       body,
       errors: { "412": PreconditionFailedError, "413": PayloadTooLargeError },
@@ -282,7 +278,8 @@ export type SpecsGetError =
   | TransportError
   | ValidationError;
 
-export interface SpecsUpdateParams {
+/** The parameters of `update`: its request body's fields and its query and header parameters. */
+export type SpecsUpdateParams = SpecUpdateRequest & {
   /**
    * ETag from a preceding response. The write applies only if the resource still has that version;
    * otherwise it returns 412 precondition_failed without changes. Omit to write the current
@@ -296,7 +293,7 @@ export interface SpecsUpdateParams {
    * the key with changed intent returns 409. After expiry the key starts a new write.
    */
   idempotencyKey?: string;
-}
+};
 
 /** Typed errors `update` can throw. */
 export type SpecsUpdateError =
