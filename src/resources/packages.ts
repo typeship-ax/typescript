@@ -61,17 +61,14 @@ export class PackagesResource {
    * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `POST /packages`
    */
-  create(
-    body: CreatePackageRequest,
-    params?: PackagesCreateParams,
-    options?: RequestOptions,
-  ): ApiPromise<PackageCreateResponse> {
+  create(params: PackagesCreateParams, options?: RequestOptions): ApiPromise<PackageCreateResponse> {
+    const { idempotencyKey: idempotencyKeyParam, ...body } = params;
     return this._core.requestData<PackageCreateResponse, PackagesCreateError>({
       method: "POST",
       path: "/packages",
       security: [{},{"bearerAuth":[]}],
       headers: {
-        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
+        "Idempotency-Key": idempotencyKeyParam === undefined ? undefined : String(idempotencyKeyParam),
       },
       body,
       errors: { "413": PayloadTooLargeError },
@@ -169,7 +166,8 @@ export class PackagesResource {
   }
 }
 
-export interface PackagesCreateParams {
+/** The parameters of `create`: its request body's fields and its query and header parameters. */
+export type PackagesCreateParams = CreatePackageRequest & {
   /**
    * Identifies one logical write for 24 hours. The key is scoped to the authenticated organization
    * and operation; generation without an organization uses a hashed network identity. Retrying the
@@ -177,7 +175,7 @@ export interface PackagesCreateParams {
    * the key with changed intent returns 409. After expiry the key starts a new write.
    */
   idempotencyKey?: string;
-}
+};
 
 /** Typed errors `create` can throw. */
 export type PackagesCreateError =
@@ -194,6 +192,7 @@ export type PackagesCreateError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `get`. */
 export interface PackagesGetParams {
   /**
    * The token createPackage returned. Reads that one Package and its files without an API key until
@@ -215,6 +214,7 @@ export type PackagesGetError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `download`. */
 export interface PackagesDownloadParams {
   /**
    * The token createPackage returned. Reads that one Package and its files without an API key until

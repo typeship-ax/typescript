@@ -14,7 +14,7 @@ npm test
 
 ## Name and version
 
-`package.json` names this package `@typeship-ax/sdk` at version `0.30.0`. Raise `version` for every release.
+`package.json` names this package `@typeship-ax/sdk` at version `0.31.0`. Raise `version` for every release.
 
 ## Publish
 

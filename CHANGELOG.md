@@ -5,6 +5,27 @@
 
 
 
+## 0.31.0 (2026-12-23)
+
+### Breaking changes
+
+- The body and the other parameters share one object:
+
+```ts
+// Before
+client.drafts.update(id, { versionNext }, { ifMatch });
+// Now
+client.drafts.update(id, { versionNext, ifMatch });
+```
+
+- Every method takes `params` before `options`, including methods with no parameters yet. Where you passed options in that place, pass `undefined` first: `client.organization.get(undefined, options)`.
+- `object` fields and some `status` fields have exact literal types.
+
+### Changed
+
+- A Spec's `openapi_version` can now be `3.2`.
+- The reference text says what happens to open Draft pull requests when you delete a Project or Target.
+
 ## 0.30.0 (2026-12-22) (58 breaking)
 
 ### Changed

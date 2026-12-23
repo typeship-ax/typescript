@@ -37,7 +37,8 @@ export interface CodecNode {
   one?: Codec[];
   /** The wire name of a tagged union's tag property. */
   tag?: string;
-  /** Tag value -> member, for a tagged union. */
+  /** Tag value -> member, for a tagged union; the positions in `one` of the
+   * members ("1 2") when several share the value. */
   variants?: Record<string, Codec>;
   /** A `date-time` string: a `Date` in TypeScript, ISO 8601 on the wire. */
   date?: true;
@@ -86,14 +87,14 @@ function convert(value: unknown, codec: Codec | undefined, table: CodecTable, to
     return items === undefined ? value : value.map((item) => convert(item, items, table, toWire));
   }
   if (!isRecord(value)) return value;
-  const member = chooseMember(node, value, table, toWire);
+  const parts = partsOf(node, value, table, toWire, new Map());
   const out: Record<string, unknown> = {};
   for (const [key, item] of Object.entries(value)) {
-    const field = (member && lookup(member, key, table, toWire, new Set())) ?? lookup(node, key, table, toWire, new Set());
+    const field = lookup(parts, key, toWire);
     if (field) {
       set(out, field[0], convert(item, field[1], table, toWire));
     } else {
-      const values = (member && first(member, table, (n) => n.values)) ?? first(node, table, (n) => n.values);
+      const values = parts.find((part) => part.values)?.values ?? first(node, table, (n) => n.values);
       set(out, key, convert(item, values, table, toWire));
     }
   }
@@ -106,28 +107,49 @@ function set(target: Record<string, unknown>, key: string, value: unknown): void
   else target[key] = value;
 }
 
-/** The union member an object is, or undefined when the node is no union. */
-function chooseMember(node: CodecNode, value: Record<string, unknown>, table: CodecTable, toWire: boolean): CodecNode | undefined {
-  if (!node.one || node.one.length === 0) return undefined;
+/** The nodes whose fields an object has: the union member it is, the node
+ * itself, then its allOf parts, each followed the same way, so a member may
+ * be a union too. `known` keeps each node's answer for this object, and stops
+ * a schema that leads back to itself. */
+function partsOf(node: CodecNode, value: Record<string, unknown>, table: CodecTable, toWire: boolean, known: Map<CodecNode, CodecNode[]>): CodecNode[] {
+  const found = known.get(node);
+  if (found) return found;
+  known.set(node, []);
+  const parts = new Set([...chooseMember(node, value, table, toWire, known), node]);
+  for (const part of node.all ?? []) {
+    const resolved = resolve(part, table);
+    if (resolved) for (const inner of partsOf(resolved, value, table, toWire, known)) parts.add(inner);
+  }
+  const list = [...parts];
+  known.set(node, list);
+  return list;
+}
+
+/** The parts of the union member an object is; none when the node is no union. */
+function chooseMember(node: CodecNode, value: Record<string, unknown>, table: CodecTable, toWire: boolean, known: Map<CodecNode, CodecNode[]>): CodecNode[] {
+  if (!node.one || node.one.length === 0) return [];
+  let candidates = node.one;
   if (node.tag !== undefined && node.variants) {
     const key = toWire ? tagName(node, table) : node.tag;
     const tag = value[key];
     if (typeof tag === "string" || typeof tag === "number" || typeof tag === "boolean") {
       const variant = node.variants[String(tag)];
-      if (variant !== undefined) return resolve(variant, table) ?? {};
+      if (typeof variant === "string" && /^\d/.test(variant)) candidates = variant.split(" ").map((index) => node.one![Number(index)]!);
+      else if (variant !== undefined) return partsOf(resolve(variant, table) ?? {}, value, table, toWire, known);
     }
   }
-  // Untagged, or a tag this SDK does not know: the member that declares the
-  // most of the object's keys, the first on a tie.
-  let best: CodecNode | undefined;
+  // Untagged, a tag this SDK does not know, or one several members share: the
+  // member that declares the most of the object's keys, the first on a tie.
+  let best: CodecNode[] = [];
   let bestScore = 0;
-  for (const candidate of node.one) {
+  for (const candidate of candidates) {
     const member = resolve(candidate, table);
     if (!member) continue;
+    const parts = partsOf(member, value, table, toWire, known);
     let score = 0;
-    for (const key of Object.keys(value)) if (lookup(member, key, table, toWire, new Set())) score++;
+    for (const key of Object.keys(value)) if (lookup(parts, key, toWire)) score++;
     if (score > bestScore) {
-      best = member;
+      best = parts;
       bestScore = score;
     }
   }
@@ -136,22 +158,18 @@ function chooseMember(node: CodecNode, value: Record<string, unknown>, table: Co
 
 /** The TypeScript name of a tagged union's tag property. */
 function tagName(node: CodecNode, table: CodecTable): string {
-  for (const member of node.one ?? []) {
-    const resolved = resolve(member, table);
-    const field = resolved && lookup(resolved, node.tag!, table, false, new Set());
-    if (field) return field[0];
-  }
-  return node.tag!;
+  return first(node, table, (n) => lookup([n], node.tag!, false)?.[0]) ?? node.tag!;
 }
 
 const inverses = new WeakMap<object, Map<string, Field>>();
 
-/** A declared property by its name on the side being read, with the name and
- * codec for the other side. */
-function lookup(node: CodecNode, key: string, table: CodecTable, toWire: boolean, seen: Set<CodecNode>): Field | undefined {
-  if (seen.has(node)) return undefined;
-  seen.add(node);
-  if (node.props) {
+/** A property by its name on the side being read, with the name and codec for
+ * the other side: from the first of `parts` that converts its value, else the
+ * first that declares it. */
+function lookup(parts: CodecNode[], key: string, toWire: boolean): Field | undefined {
+  let plain: Field | undefined;
+  for (const node of parts) {
+    if (!node.props) continue;
     if (toWire) {
       let inverse = inverses.get(node.props);
       if (!inverse) {
@@ -162,22 +180,19 @@ function lookup(node: CodecNode, key: string, table: CodecTable, toWire: boolean
         inverses.set(node.props, inverse);
       }
       const found = inverse.get(key);
-      if (found) return found;
+      if (found?.[1] !== undefined) return found;
+      plain ??= found;
     } else if (Object.hasOwn(node.props, key)) {
       const entry = node.props[key]!;
-      return typeof entry === "string" ? [entry, undefined] : [entry[0], entry[1]];
+      if (typeof entry !== "string") return entry;
+      plain ??= [entry, undefined];
     }
   }
-  for (const part of node.all ?? []) {
-    const resolved = resolve(part, table);
-    const found = resolved && lookup(resolved, key, table, toWire, seen);
-    if (found) return found;
-  }
-  return undefined;
+  return plain;
 }
 
 /** The first value `pick` finds on the node or its composed parts. */
-function first(node: CodecNode, table: CodecTable, pick: (node: CodecNode) => Codec | undefined, seen = new Set<CodecNode>()): Codec | undefined {
+function first<T extends Codec>(node: CodecNode, table: CodecTable, pick: (node: CodecNode) => T | undefined, seen = new Set<CodecNode>()): T | undefined {
   if (seen.has(node)) return undefined;
   seen.add(node);
   const own = pick(node);

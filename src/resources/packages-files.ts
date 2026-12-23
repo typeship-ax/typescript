@@ -69,6 +69,7 @@ export class PackagesFilesResource {
   }
 }
 
+/** The parameters of `list`. */
 export interface PackagesFilesListParams {
   /**
    * Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits

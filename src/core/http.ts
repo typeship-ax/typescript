@@ -1688,6 +1688,13 @@ export function mediaTypeForPath(path: string): string {
   return types[extension] ?? "application/octet-stream";
 }
 
+/** Refuse a value for a method that has no params: request options passed one
+ * argument early, which plain JavaScript would otherwise drop in silence. */
+export function noSettings(params: Record<string, unknown> | undefined, method: string): void {
+  const names = Object.keys(params ?? {});
+  if (names.length > 0) throw new TypeError(`${method} has no parameters, but was given ${names.join(", ")}. Pass request options such as timeoutMs as the next argument.`);
+}
+
 /**
  * Join a query array into one delimited value (`ids=1,2`) for parameters
  * whose spec says `explode: false`. Other values pass through unchanged.

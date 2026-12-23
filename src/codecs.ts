@@ -42,11 +42,18 @@ export const CODECS: CodecTable = {
       created_at: ["createdAt", { date: true }],
     },
   },
-  "FileResponse": { all: ["FileModel", { props: { next_cursor: "nextCursor" } }, "ResponseMetadata"] },
+  "FileResponse": {
+    all: [
+      "FileModel",
+      { props: { content: "content", offset: "offset", next_cursor: "nextCursor" } },
+      "ResponseMetadata",
+    ],
+  },
   "FileList": {
     all: [
       {
         props: {
+          object: "object",
           data: ["data", { items: "FileModel" }],
           has_more: "hasMore",
           next_cursor: "nextCursor",
@@ -55,11 +62,12 @@ export const CODECS: CodecTable = {
       "ResponseMetadata",
     ],
   },
-  "SpecRevisionFile": { all: ["FileModel"] },
+  "SpecRevisionFile": { all: ["FileModel", { props: { role: "role" } }] },
   "SpecRevisionFileList": {
     all: [
       {
         props: {
+          object: "object",
           data: ["data", { items: "SpecRevisionFile" }],
           has_more: "hasMore",
           next_cursor: "nextCursor",
@@ -106,7 +114,7 @@ export const CODECS: CodecTable = {
     },
   },
   "PackageResponse": { all: ["Package", "ResponseMetadata"] },
-  "PackageCreateResponse": { all: ["Package", "ResponseMetadata"] },
+  "PackageCreateResponse": { all: ["Package", "ResponseMetadata", { props: { token: "token" } }] },
   "UrlSpecSourceSettings": { props: { href: "href", headers_configured: "headersConfigured" } },
   "UrlSpecSource": { props: { type: "type", url: ["url", "UrlSpecSourceSettings"] } },
   "RepositorySpecSourceSettings": {
@@ -158,7 +166,7 @@ export const CODECS: CodecTable = {
     },
   },
   "DeliveryUpdateRequest": { props: { repository: ["repository", "RepositoryDeliverySettingsInput"] } },
-  "DeletedDelivery": { all: ["ResponseMetadata"] },
+  "DeletedDelivery": { all: [{ props: { id: "id", object: "object", deleted: "deleted" } }, "ResponseMetadata"] },
   "RepositoryDeliverySettings": {
     props: {
       provider: "provider",
@@ -301,6 +309,7 @@ export const CODECS: CodecTable = {
     all: [
       {
         props: {
+          object: "object",
           data: ["data", { items: "AuthenticationCheck" }],
           has_more: "hasMore",
           next_cursor: "nextCursor",
@@ -351,6 +360,7 @@ export const CODECS: CodecTable = {
     all: [
       {
         props: {
+          object: "object",
           data: ["data", { items: "HostedOrigin" }],
           has_more: "hasMore",
           next_cursor: "nextCursor",
@@ -363,6 +373,7 @@ export const CODECS: CodecTable = {
     all: [
       {
         props: {
+          object: "object",
           data: ["data", { items: "Delivery" }],
           has_more: "hasMore",
           next_cursor: "nextCursor",
@@ -374,7 +385,12 @@ export const CODECS: CodecTable = {
   "DraftList": {
     all: [
       {
-        props: { data: ["data", { items: "Draft" }], has_more: "hasMore", next_cursor: "nextCursor" },
+        props: {
+          object: "object",
+          data: ["data", { items: "Draft" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
       },
       "ResponseMetadata",
     ],
@@ -382,7 +398,12 @@ export const CODECS: CodecTable = {
   "TargetList": {
     all: [
       {
-        props: { data: ["data", { items: "Target" }], has_more: "hasMore", next_cursor: "nextCursor" },
+        props: {
+          object: "object",
+          data: ["data", { items: "Target" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
       },
       "ResponseMetadata",
     ],
@@ -420,7 +441,12 @@ export const CODECS: CodecTable = {
   "ReleaseList": {
     all: [
       {
-        props: { data: ["data", { items: "Release" }], has_more: "hasMore", next_cursor: "nextCursor" },
+        props: {
+          object: "object",
+          data: ["data", { items: "Release" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
       },
       "ResponseMetadata",
     ],
@@ -563,7 +589,12 @@ export const CODECS: CodecTable = {
   "SpecList": {
     all: [
       {
-        props: { data: ["data", { items: "Spec" }], has_more: "hasMore", next_cursor: "nextCursor" },
+        props: {
+          object: "object",
+          data: ["data", { items: "Spec" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
       },
       "ResponseMetadata",
     ],
@@ -652,6 +683,7 @@ export const CODECS: CodecTable = {
     all: [
       {
         props: {
+          operation: "operation",
           subject_field: "subjectField",
           account_field: "accountField",
           organization_field: "organizationField",
@@ -873,6 +905,7 @@ export const CODECS: CodecTable = {
     all: [
       {
         props: {
+          object: "object",
           data: ["data", { items: "Repository" }],
           has_more: "hasMore",
           next_cursor: "nextCursor",
@@ -881,7 +914,7 @@ export const CODECS: CodecTable = {
       "ResponseMetadata",
     ],
   },
-  "ApiKeyCreateResponse": { all: ["ApiKey", "ResponseMetadata"] },
+  "ApiKeyCreateResponse": { all: ["ApiKey", "ResponseMetadata", { props: { secret: "secret" } }] },
   "ApiKeyResponse": { all: ["ApiKey", "ResponseMetadata"] },
   "RepositorySpecRevisionSource": {
     props: { type: "type", repository: ["repository", { props: { commit_sha: "commitSha" } }] },
@@ -909,7 +942,12 @@ export const CODECS: CodecTable = {
   "ProjectList": {
     all: [
       {
-        props: { data: ["data", { items: "Project" }], has_more: "hasMore", next_cursor: "nextCursor" },
+        props: {
+          object: "object",
+          data: ["data", { items: "Project" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
       },
       "ResponseMetadata",
     ],
@@ -918,6 +956,7 @@ export const CODECS: CodecTable = {
     all: [
       {
         props: {
+          object: "object",
           data: ["data", { items: "Generation" }],
           has_more: "hasMore",
           next_cursor: "nextCursor",
@@ -930,6 +969,7 @@ export const CODECS: CodecTable = {
     all: [
       {
         props: {
+          object: "object",
           data: ["data", { items: "SpecRevision" }],
           has_more: "hasMore",
           next_cursor: "nextCursor",
@@ -941,13 +981,18 @@ export const CODECS: CodecTable = {
   "ApiKeyList": {
     all: [
       {
-        props: { data: ["data", { items: "ApiKey" }], has_more: "hasMore", next_cursor: "nextCursor" },
+        props: {
+          object: "object",
+          data: ["data", { items: "ApiKey" }],
+          has_more: "hasMore",
+          next_cursor: "nextCursor",
+        },
       },
       "ResponseMetadata",
     ],
   },
-  "DeletedProject": { all: ["ResponseMetadata"] },
-  "DeletedTarget": { all: ["ResponseMetadata"] },
+  "DeletedProject": { all: [{ props: { id: "id", object: "object", deleted: "deleted" } }, "ResponseMetadata"] },
+  "DeletedTarget": { all: [{ props: { id: "id", object: "object", deleted: "deleted" } }, "ResponseMetadata"] },
   "ErrorDetail": {
     props: {
       type: "type",
@@ -990,6 +1035,7 @@ export const CODECS: CodecTable = {
     all: [
       {
         props: {
+          operation: "operation",
           subject_field: "subjectField",
           account_field: "accountField",
           organization_field: "organizationField",
@@ -1159,6 +1205,7 @@ export const CODECS: CodecTable = {
     all: [
       {
         props: {
+          object: "object",
           data: ["data", { items: "DraftFile" }],
           has_more: "hasMore",
           next_cursor: "nextCursor",
@@ -1169,7 +1216,7 @@ export const CODECS: CodecTable = {
   },
   "DraftResolveRequest": { props: { expected_head_sha: "expectedHeadSha", resolutions: "resolutions" } },
   "GenerateProjectRequest": { props: { target_id: "targetId" } },
-  "DomainError": { all: ["ErrorDetail"] },
+  "DomainError": { all: ["ErrorDetail", { props: { phase: "phase" } }] },
   "DraftRecoverRequest": {
     props: { expected_default_sha: "expectedDefaultSha", expected_head_sha: "expectedHeadSha" },
   },

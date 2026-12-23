@@ -58,6 +58,7 @@ export class FilesResource {
   }
 }
 
+/** The parameters of `get`. */
 export interface FilesGetParams {
   /** next_cursor from the preceding chunk of this file. */
   cursor?: string;

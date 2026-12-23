@@ -815,7 +815,7 @@
   "operations": [
     {
       "operation": "projects.create",
-      "signature": "client.projects.create(body, params)",
+      "signature": "client.projects.create(params)",
       "method": "POST",
       "path": "/projects",
       "summary": "Create a Project",
@@ -897,7 +897,7 @@
                         "type": "string"
                       },
                       "inline": {
-                        "description": "Raw Spec text (OpenAPI JSON or YAML, or GraphQL SDL). Up to 4 MB, because the request body carries it; send Specs up to 10 MB by URL. An inline Spec cannot reference other documents.",
+                        "description": "Raw Spec text (OpenAPI JSON or YAML, or GraphQL SDL). Up to 4 MB, because the request body carries it; send Specs up to 20 MB by URL. An inline Spec cannot reference other documents.",
                         "minLength": 1,
                         "type": "string"
                       }
@@ -1639,7 +1639,7 @@
                           "operations",
                           "meta"
                         ],
-                        "description": "MCP tool shape. meta collapses per-operation tools into search_docs, read_docs, and execute so large APIs don't flood an agent's context window. Auto considers the serialized tool schemas, switching near 10k tokens or above 100 operations.",
+                        "description": "MCP tool shape. meta collapses per-operation tools into four tools named after the API (search, details, read, and write) so large APIs don't flood an agent's context window. Auto considers the serialized tool schemas, switching near 10k tokens or above 100 operations.",
                         "type": "string"
                       },
                       "instructions": {
@@ -1935,7 +1935,7 @@
     },
     {
       "operation": "projects.list",
-      "signature": "client.projects.list(params)",
+      "signature": "client.projects.list(params?)",
       "method": "GET",
       "path": "/projects",
       "summary": "List Projects",
@@ -2120,7 +2120,7 @@
     },
     {
       "operation": "projects.get",
-      "signature": "client.projects.get(projectId)",
+      "signature": "client.projects.get(projectId, params?)",
       "method": "GET",
       "path": "/projects/{project_id}",
       "summary": "Get a Project",
@@ -2290,7 +2290,7 @@
     },
     {
       "operation": "projects.update",
-      "signature": "client.projects.update(projectId, body, params)",
+      "signature": "client.projects.update(projectId, params)",
       "method": "PATCH",
       "path": "/projects/{project_id}",
       "summary": "Update a Project",
@@ -2669,7 +2669,7 @@
                           "operations",
                           "meta"
                         ],
-                        "description": "MCP tool shape. meta collapses per-operation tools into search_docs, read_docs, and execute so large APIs don't flood an agent's context window. Auto considers the serialized tool schemas, switching near 10k tokens or above 100 operations.",
+                        "description": "MCP tool shape. meta collapses per-operation tools into four tools named after the API (search, details, read, and write) so large APIs don't flood an agent's context window. Auto considers the serialized tool schemas, switching near 10k tokens or above 100 operations.",
                         "type": "string"
                       },
                       "instructions": {
@@ -2939,11 +2939,11 @@
     },
     {
       "operation": "projects.delete",
-      "signature": "client.projects.delete(projectId, params)",
+      "signature": "client.projects.delete(projectId, params?)",
       "method": "DELETE",
       "path": "/projects/{project_id}",
       "summary": "Delete a Project",
-      "description": "Permanently deletes the Project with its Spec, Targets, Deliveries, Generations, Releases, and Drafts. Typeship closes the open Draft pull requests and stops serving the Project's hosted MCP URLs. Packages already published to a registry and code already in the repositories are not changed.\n\nA `409 target_busy` means a Generation of one of the Project's Targets is queued or running, or another operation, such as a publication, is updating one. The Project was not deleted, but some Draft pull requests may already be closed; retry after it finishes. If a Draft's repository was deleted or the GitHub App can no longer reach it, there is no pull request left to close, so the Draft is deleted with the Project. A `502 repository_unavailable` means GitHub failed while the repository still exists, or Typeship could not confirm it is gone. The Project was not deleted, but some Draft pull requests may already be closed; retry to close the rest and delete it. Repeating a completed deletion returns `404`.\nSee [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag and If-Match.",
+      "description": "Permanently deletes the Project with its Spec, Targets, Deliveries, Generations, Releases, and Drafts. Typeship closes the open Draft pull requests and stops serving the Project's hosted MCP URLs. Packages already published to a registry and code already in the repositories are not changed.\n\nA `409 target_busy` means a Generation of one of the Project's Targets is queued or running, or another operation, such as a publication, is updating one. The Project was not deleted, but some Draft pull requests may already be closed; retry after it finishes. If a Draft's repository was deleted or the GitHub App can no longer reach it, the Draft is deleted with the Project and Typeship does not close its pull request. If the repository still exists, close that pull request on GitHub. A `502 repository_unavailable` means GitHub failed while the repository still exists, or Typeship could not confirm it is gone. The Project was not deleted, but some Draft pull requests may already be closed; retry to close the rest and delete it. Repeating a completed deletion returns `404`.\nSee [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag and If-Match.",
       "safety": "destructive",
       "confirmation_required": true,
       "auth": "required",
@@ -3010,7 +3010,7 @@
     },
     {
       "operation": "projects.generate",
-      "signature": "client.projects.generate(projectId, body, params)",
+      "signature": "client.projects.generate(projectId, params?)",
       "method": "POST",
       "path": "/projects/{project_id}/generate",
       "summary": "Generate a Project's Targets",
@@ -3268,7 +3268,7 @@
     },
     {
       "operation": "specs.list",
-      "signature": "client.specs.list(params)",
+      "signature": "client.specs.list(params?)",
       "method": "GET",
       "path": "/specs",
       "summary": "List Specs",
@@ -3529,7 +3529,7 @@
     },
     {
       "operation": "specs.get",
-      "signature": "client.specs.get(specId, params)",
+      "signature": "client.specs.get(specId, params?)",
       "method": "GET",
       "path": "/specs/{spec_id}",
       "summary": "Get a Spec",
@@ -3858,7 +3858,7 @@
     },
     {
       "operation": "specs.update",
-      "signature": "client.specs.update(specId, body, params)",
+      "signature": "client.specs.update(specId, params)",
       "method": "PATCH",
       "path": "/specs/{spec_id}",
       "summary": "Update a Spec",
@@ -3946,7 +3946,7 @@
                     "type": "string"
                   },
                   "inline": {
-                    "description": "Raw Spec text (OpenAPI JSON or YAML, or GraphQL SDL). Up to 4 MB, because the request body carries it; send Specs up to 10 MB by URL. An inline Spec cannot reference other documents.",
+                    "description": "Raw Spec text (OpenAPI JSON or YAML, or GraphQL SDL). Up to 4 MB, because the request body carries it; send Specs up to 20 MB by URL. An inline Spec cannot reference other documents.",
                     "minLength": 1,
                     "type": "string"
                   }
@@ -4468,7 +4468,7 @@
     },
     {
       "operation": "specs.refresh",
-      "signature": "client.specs.refresh(specId, params)",
+      "signature": "client.specs.refresh(specId, params?)",
       "method": "POST",
       "path": "/specs/{spec_id}/refresh",
       "summary": "Refresh a Spec",
@@ -4802,7 +4802,7 @@
     },
     {
       "operation": "specRevisions.list",
-      "signature": "client.specRevisions.list(params)",
+      "signature": "client.specRevisions.list(params?)",
       "method": "GET",
       "path": "/spec-revisions",
       "summary": "List Spec Revisions",
@@ -4955,7 +4955,7 @@
     },
     {
       "operation": "specRevisions.get",
-      "signature": "client.specRevisions.get(specRevisionId)",
+      "signature": "client.specRevisions.get(specRevisionId, params?)",
       "method": "GET",
       "path": "/spec-revisions/{spec_revision_id}",
       "summary": "Get a Spec Revision",
@@ -5095,7 +5095,7 @@
     },
     {
       "operation": "specRevisions.files.list",
-      "signature": "client.specRevisions.files.list(specRevisionId, params)",
+      "signature": "client.specRevisions.files.list(specRevisionId, params?)",
       "method": "GET",
       "path": "/spec-revisions/{spec_revision_id}/files",
       "summary": "List a Spec Revision's files",
@@ -5235,7 +5235,7 @@
     },
     {
       "operation": "targets.create",
-      "signature": "client.targets.create(body, params)",
+      "signature": "client.targets.create(params)",
       "method": "POST",
       "path": "/targets",
       "summary": "Create a Target",
@@ -5624,7 +5624,7 @@
                           "operations",
                           "meta"
                         ],
-                        "description": "MCP tool shape. meta collapses per-operation tools into search_docs, read_docs, and execute so large APIs don't flood an agent's context window. Auto considers the serialized tool schemas, switching near 10k tokens or above 100 operations.",
+                        "description": "MCP tool shape. meta collapses per-operation tools into four tools named after the API (search, details, read, and write) so large APIs don't flood an agent's context window. Auto considers the serialized tool schemas, switching near 10k tokens or above 100 operations.",
                         "type": "string"
                       },
                       "instructions": {
@@ -6156,7 +6156,7 @@
     },
     {
       "operation": "targets.list",
-      "signature": "client.targets.list(params)",
+      "signature": "client.targets.list(params?)",
       "method": "GET",
       "path": "/targets",
       "summary": "List Targets",
@@ -6457,7 +6457,7 @@
     },
     {
       "operation": "targets.get",
-      "signature": "client.targets.get(targetId, params)",
+      "signature": "client.targets.get(targetId, params?)",
       "method": "GET",
       "path": "/targets/{target_id}",
       "summary": "Get a Target",
@@ -6780,7 +6780,7 @@
     },
     {
       "operation": "targets.update",
-      "signature": "client.targets.update(targetId, body, params)",
+      "signature": "client.targets.update(targetId, params)",
       "method": "PATCH",
       "path": "/targets/{target_id}",
       "summary": "Update a Target",
@@ -7159,7 +7159,7 @@
                           "operations",
                           "meta"
                         ],
-                        "description": "MCP tool shape. meta collapses per-operation tools into search_docs, read_docs, and execute so large APIs don't flood an agent's context window. Auto considers the serialized tool schemas, switching near 10k tokens or above 100 operations.",
+                        "description": "MCP tool shape. meta collapses per-operation tools into four tools named after the API (search, details, read, and write) so large APIs don't flood an agent's context window. Auto considers the serialized tool schemas, switching near 10k tokens or above 100 operations.",
                         "type": "string"
                       },
                       "instructions": {
@@ -7571,11 +7571,11 @@
     },
     {
       "operation": "targets.delete",
-      "signature": "client.targets.delete(targetId, params)",
+      "signature": "client.targets.delete(targetId, params?)",
       "method": "DELETE",
       "path": "/targets/{target_id}",
       "summary": "Delete a Target",
-      "description": "Permanently deletes the Target with its Deliveries, Generations, Releases, and Draft. Typeship closes the Target's open Draft pull request and stops serving its hosted MCP URL. Packages already published to a registry and code already in the repository are not changed. To pause a Target and keep it, update its status to `disabled` instead.\n\nWith OAuth or a Console session, only organization admins can delete Targets; members get `403 role_insufficient`. Organization API keys can delete any Target in their organization.\n\nA `409 target_busy` means a Generation of the Target is queued or running, or another operation, such as a publication, is updating it; nothing was deleted, so retry after it finishes. If the Draft's repository was deleted or the GitHub App can no longer reach it, there is no pull request left to close, so the Draft is deleted with the Target. A `502 repository_unavailable` means GitHub failed while the repository still exists, or Typeship could not confirm it is gone, so nothing was deleted; retry. Repeating a completed deletion returns `404`.\nSee [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag and If-Match.",
+      "description": "Permanently deletes the Target with its Deliveries, Generations, Releases, and Draft. Typeship closes the Target's open Draft pull request and stops serving its hosted MCP URL. Packages already published to a registry and code already in the repository are not changed. To pause a Target and keep it, update its status to `disabled` instead.\n\nWith OAuth or a Console session, only organization admins can delete Targets; members get `403 role_insufficient`. Organization API keys can delete any Target in their organization.\n\nA `409 target_busy` means a Generation of the Target is queued or running, or another operation, such as a publication, is updating it. The Target was not deleted, but its Draft pull request may already be closed; retry after it finishes. If the Draft's repository was deleted or the GitHub App can no longer reach it, the Draft is deleted with the Target and Typeship does not close its pull request. If the repository still exists, close that pull request on GitHub. A `502 repository_unavailable` means GitHub failed while the repository still exists, or Typeship could not confirm it is gone. The Target was not deleted, but its Draft pull request may already be closed; retry to delete it. Repeating a completed deletion returns `404`.\nSee [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag and If-Match.",
       "safety": "destructive",
       "confirmation_required": true,
       "auth": "required",
@@ -7642,7 +7642,7 @@
     },
     {
       "operation": "targets.adopt",
-      "signature": "client.targets.adopt(targetId, body, params)",
+      "signature": "client.targets.adopt(targetId, params)",
       "method": "POST",
       "path": "/targets/{target_id}/adopt",
       "summary": "Adopt a package release",
@@ -8047,7 +8047,7 @@
     },
     {
       "operation": "deliveries.create",
-      "signature": "client.deliveries.create(body, params)",
+      "signature": "client.deliveries.create(params)",
       "method": "POST",
       "path": "/deliveries",
       "summary": "Create a Delivery",
@@ -8426,7 +8426,7 @@
     },
     {
       "operation": "deliveries.list",
-      "signature": "client.deliveries.list(params)",
+      "signature": "client.deliveries.list(params?)",
       "method": "GET",
       "path": "/deliveries",
       "summary": "List Deliveries",
@@ -8687,7 +8687,7 @@
     },
     {
       "operation": "deliveries.get",
-      "signature": "client.deliveries.get(deliveryId)",
+      "signature": "client.deliveries.get(deliveryId, params?)",
       "method": "GET",
       "path": "/deliveries/{delivery_id}",
       "summary": "Get a Delivery",
@@ -8948,7 +8948,7 @@
     },
     {
       "operation": "deliveries.update",
-      "signature": "client.deliveries.update(deliveryId, body, params)",
+      "signature": "client.deliveries.update(deliveryId, params)",
       "method": "PATCH",
       "path": "/deliveries/{delivery_id}",
       "summary": "Update a Delivery",
@@ -9285,7 +9285,7 @@
     },
     {
       "operation": "deliveries.delete",
-      "signature": "client.deliveries.delete(deliveryId, params)",
+      "signature": "client.deliveries.delete(deliveryId, params?)",
       "method": "DELETE",
       "path": "/deliveries/{delivery_id}",
       "summary": "Delete a Delivery",
@@ -9354,7 +9354,7 @@
     },
     {
       "operation": "generations.get",
-      "signature": "client.generations.get(generationId)",
+      "signature": "client.generations.get(generationId, params?)",
       "method": "GET",
       "path": "/generations/{generation_id}",
       "summary": "Get a Generation",
@@ -9571,7 +9571,7 @@
     },
     {
       "operation": "generations.list",
-      "signature": "client.generations.list(params)",
+      "signature": "client.generations.list(params?)",
       "method": "GET",
       "path": "/generations",
       "summary": "List Generations",
@@ -9849,7 +9849,7 @@
     },
     {
       "operation": "generations.files.list",
-      "signature": "client.generations.files.list(generationId, params)",
+      "signature": "client.generations.files.list(generationId, params?)",
       "method": "GET",
       "path": "/generations/{generation_id}/files",
       "summary": "List a Generation's files",
@@ -9980,7 +9980,7 @@
     },
     {
       "operation": "authenticationChecks.list",
-      "signature": "client.authenticationChecks.list(params)",
+      "signature": "client.authenticationChecks.list(params?)",
       "method": "GET",
       "path": "/authentication-checks",
       "summary": "List authentication checks",
@@ -10205,7 +10205,7 @@
     },
     {
       "operation": "authenticationChecks.create",
-      "signature": "client.authenticationChecks.create(body)",
+      "signature": "client.authenticationChecks.create(params)",
       "method": "POST",
       "path": "/authentication-checks",
       "summary": "Check a Target's authentication",
@@ -10492,7 +10492,7 @@
     },
     {
       "operation": "authenticationChecks.get",
-      "signature": "client.authenticationChecks.get(authenticationCheckId)",
+      "signature": "client.authenticationChecks.get(authenticationCheckId, params?)",
       "method": "GET",
       "path": "/authentication-checks/{authentication_check_id}",
       "summary": "Get an authentication check",
@@ -10666,7 +10666,7 @@
     },
     {
       "operation": "hostedOrigins.list",
-      "signature": "client.hostedOrigins.list(params)",
+      "signature": "client.hostedOrigins.list(params?)",
       "method": "GET",
       "path": "/hosted-origins",
       "summary": "List hosted origins",
@@ -10845,7 +10845,7 @@
     },
     {
       "operation": "hostedOrigins.get",
-      "signature": "client.hostedOrigins.get(hostedOriginId)",
+      "signature": "client.hostedOrigins.get(hostedOriginId, params?)",
       "method": "GET",
       "path": "/hosted-origins/{hosted_origin_id}",
       "summary": "Get a hosted origin",
@@ -10983,7 +10983,7 @@
     },
     {
       "operation": "hostedOrigins.verify",
-      "signature": "client.hostedOrigins.verify(hostedOriginId)",
+      "signature": "client.hostedOrigins.verify(hostedOriginId, params?)",
       "method": "POST",
       "path": "/hosted-origins/{hosted_origin_id}/verify",
       "summary": "Verify a hosted origin",
@@ -11121,7 +11121,7 @@
     },
     {
       "operation": "drafts.list",
-      "signature": "client.drafts.list(params)",
+      "signature": "client.drafts.list(params?)",
       "method": "GET",
       "path": "/drafts",
       "summary": "List Drafts",
@@ -11476,7 +11476,7 @@
     },
     {
       "operation": "drafts.get",
-      "signature": "client.drafts.get(draftId, params)",
+      "signature": "client.drafts.get(draftId, params?)",
       "method": "GET",
       "path": "/drafts/{draft_id}",
       "summary": "Get a Draft",
@@ -11801,7 +11801,7 @@
     },
     {
       "operation": "drafts.update",
-      "signature": "client.drafts.update(draftId, body, params)",
+      "signature": "client.drafts.update(draftId, params)",
       "method": "PATCH",
       "path": "/drafts/{draft_id}",
       "summary": "Update a Draft",
@@ -12136,7 +12136,7 @@
     },
     {
       "operation": "drafts.resolve",
-      "signature": "client.drafts.resolve(draftId, body)",
+      "signature": "client.drafts.resolve(draftId, params)",
       "method": "POST",
       "path": "/drafts/{draft_id}/resolve",
       "summary": "Resolve Draft conflicts",
@@ -12577,7 +12577,7 @@
     },
     {
       "operation": "drafts.recover",
-      "signature": "client.drafts.recover(draftId, body)",
+      "signature": "client.drafts.recover(draftId, params)",
       "method": "POST",
       "path": "/drafts/{draft_id}/recover",
       "summary": "Recover a Draft's history",
@@ -12920,7 +12920,7 @@
     },
     {
       "operation": "drafts.files.list",
-      "signature": "client.drafts.files.list(draftId, params)",
+      "signature": "client.drafts.files.list(draftId, params?)",
       "method": "GET",
       "path": "/drafts/{draft_id}/files",
       "summary": "List a Draft's files",
@@ -13172,7 +13172,7 @@
     },
     {
       "operation": "releases.list",
-      "signature": "client.releases.list(params)",
+      "signature": "client.releases.list(params?)",
       "method": "GET",
       "path": "/releases",
       "summary": "List Releases",
@@ -13588,7 +13588,7 @@
     },
     {
       "operation": "releases.get",
-      "signature": "client.releases.get(releaseId)",
+      "signature": "client.releases.get(releaseId, params?)",
       "method": "GET",
       "path": "/releases/{release_id}",
       "summary": "Get a Release",
@@ -13967,7 +13967,7 @@
     },
     {
       "operation": "releases.retry",
-      "signature": "client.releases.retry(releaseId, params)",
+      "signature": "client.releases.retry(releaseId, params?)",
       "method": "POST",
       "path": "/releases/{release_id}/retry",
       "summary": "Retry publishing a Release",
@@ -14355,7 +14355,7 @@
     },
     {
       "operation": "files.get",
-      "signature": "client.files.get(fileId, params)",
+      "signature": "client.files.get(fileId, params?)",
       "method": "GET",
       "path": "/files/{file_id}",
       "summary": "Get a File",
@@ -14487,7 +14487,7 @@
     },
     {
       "operation": "packages.create",
-      "signature": "client.packages.create(body, params)",
+      "signature": "client.packages.create(params)",
       "method": "POST",
       "path": "/packages",
       "summary": "Create a Package",
@@ -14574,7 +14574,7 @@
                     "type": "string"
                   },
                   "inline": {
-                    "description": "Raw Spec text (OpenAPI JSON or YAML, or GraphQL SDL). Up to 4 MB, because the request body carries it; send Specs up to 10 MB by URL. An inline Spec cannot reference other documents.",
+                    "description": "Raw Spec text (OpenAPI JSON or YAML, or GraphQL SDL). Up to 4 MB, because the request body carries it; send Specs up to 20 MB by URL. An inline Spec cannot reference other documents.",
                     "minLength": 1,
                     "type": "string"
                   }
@@ -15316,7 +15316,7 @@
                       "operations",
                       "meta"
                     ],
-                    "description": "MCP tool shape. meta collapses per-operation tools into search_docs, read_docs, and execute so large APIs don't flood an agent's context window. Auto considers the serialized tool schemas, switching near 10k tokens or above 100 operations.",
+                    "description": "MCP tool shape. meta collapses per-operation tools into four tools named after the API (search, details, read, and write) so large APIs don't flood an agent's context window. Auto considers the serialized tool schemas, switching near 10k tokens or above 100 operations.",
                     "type": "string"
                   },
                   "instructions": {
@@ -15559,6 +15559,7 @@
                   "2.0",
                   "3.0",
                   "3.1",
+                  "3.2",
                   null
                 ],
                 "description": "The OpenAPI or Swagger major and minor version the Spec declares. A Swagger 2.0 Spec reports 2.0 and is converted to OpenAPI 3 before generation. Null for GraphQL.",
@@ -15729,7 +15730,7 @@
     },
     {
       "operation": "packages.get",
-      "signature": "client.packages.get(packageId, params)",
+      "signature": "client.packages.get(packageId, params?)",
       "method": "GET",
       "path": "/packages/{package_id}",
       "summary": "Get a Package",
@@ -15868,6 +15869,7 @@
                   "2.0",
                   "3.0",
                   "3.1",
+                  "3.2",
                   null
                 ],
                 "description": "The OpenAPI or Swagger major and minor version the Spec declares. A Swagger 2.0 Spec reports 2.0 and is converted to OpenAPI 3 before generation. Null for GraphQL.",
@@ -16027,7 +16029,7 @@
     },
     {
       "operation": "packages.download",
-      "signature": "client.packages.download(packageId, params)",
+      "signature": "client.packages.download(packageId, params?)",
       "method": "GET",
       "path": "/packages/{package_id}/download",
       "summary": "Download a Package",
@@ -16068,7 +16070,7 @@
     },
     {
       "operation": "packages.files.list",
-      "signature": "client.packages.files.list(packageId, params)",
+      "signature": "client.packages.files.list(packageId, params?)",
       "method": "GET",
       "path": "/packages/{package_id}/files",
       "summary": "List a Package's files",
@@ -16205,7 +16207,7 @@
     },
     {
       "operation": "organization.get",
-      "signature": "client.organization.get()",
+      "signature": "client.organization.get(params?)",
       "method": "GET",
       "path": "/organization",
       "summary": "Get the Organization",
@@ -16321,7 +16323,7 @@
     },
     {
       "operation": "repositories.list",
-      "signature": "client.repositories.list(params)",
+      "signature": "client.repositories.list(params?)",
       "method": "GET",
       "path": "/repositories",
       "summary": "List repositories",
@@ -16411,7 +16413,7 @@
     },
     {
       "operation": "apiKeys.list",
-      "signature": "client.apiKeys.list(params)",
+      "signature": "client.apiKeys.list(params?)",
       "method": "GET",
       "path": "/api-keys",
       "summary": "List API keys",
@@ -16520,7 +16522,7 @@
     },
     {
       "operation": "apiKeys.create",
-      "signature": "client.apiKeys.create(body)",
+      "signature": "client.apiKeys.create(params)",
       "method": "POST",
       "path": "/api-keys",
       "summary": "Create an API key",
@@ -16610,7 +16612,7 @@
     },
     {
       "operation": "apiKeys.get",
-      "signature": "client.apiKeys.get(apiKeyId)",
+      "signature": "client.apiKeys.get(apiKeyId, params?)",
       "method": "GET",
       "path": "/api-keys/{api_key_id}",
       "summary": "Get an API key",
@@ -16696,7 +16698,7 @@
     },
     {
       "operation": "apiKeys.revoke",
-      "signature": "client.apiKeys.revoke(apiKeyId, params)",
+      "signature": "client.apiKeys.revoke(apiKeyId, params?)",
       "method": "POST",
       "path": "/api-keys/{api_key_id}/revoke",
       "summary": "Revoke an API key",

@@ -145,19 +145,15 @@ export class DraftsResource {
    * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `PATCH /drafts/{draft_id}`
    */
-  update(
-    draftId: DraftId,
-    body: DraftUpdateRequest,
-    params?: DraftsUpdateParams,
-    options?: RequestOptions,
-  ): ApiPromise<DraftResponse> {
+  update(draftId: DraftId, params: DraftsUpdateParams, options?: RequestOptions): ApiPromise<DraftResponse> {
+    const { ifMatch: ifMatchParam, idempotencyKey: idempotencyKeyParam, ...body } = params;
     return this._core.requestData<DraftResponse, DraftsUpdateError>({
       method: "PATCH",
       path: `/drafts/${encodeURIComponent(String(draftId))}`,
       security: [{"bearerAuth":[]}],
       headers: {
-        "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
-        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
+        "If-Match": ifMatchParam === undefined ? undefined : String(ifMatchParam),
+        "Idempotency-Key": idempotencyKeyParam === undefined ? undefined : String(idempotencyKeyParam),
       },
       body,
       errors: { "412": PreconditionFailedError },
@@ -196,12 +192,16 @@ export class DraftsResource {
    * continues the Draft and runs checks. Paths that already match the Draft change nothing.
    * `POST /drafts/{draft_id}/resolve`
    */
-  resolve(draftId: DraftId, body: DraftResolveRequest, options?: RequestOptions): ApiPromise<DraftResponse> {
+  resolve(
+    draftId: DraftId,
+    params: DraftsResolveParams,
+    options?: RequestOptions,
+  ): ApiPromise<DraftResponse> {
     return this._core.requestData<DraftResponse, DraftsResolveError>({
       method: "POST",
       path: `/drafts/${encodeURIComponent(String(draftId))}/resolve`,
       security: [{"bearerAuth":[]}],
-      body,
+      body: params,
       schemaKey: "drafts.resolve",
       codec: {
         body: "DraftResolveRequest",
@@ -231,12 +231,16 @@ export class DraftsResource {
    * code comes back as conflicts to resolve. A rewritten Draft branch alone needs no approval.
    * `POST /drafts/{draft_id}/recover`
    */
-  recover(draftId: DraftId, body: DraftRecoverRequest, options?: RequestOptions): ApiPromise<DraftResponse> {
+  recover(
+    draftId: DraftId,
+    params: DraftsRecoverParams,
+    options?: RequestOptions,
+  ): ApiPromise<DraftResponse> {
     return this._core.requestData<DraftResponse, DraftsRecoverError>({
       method: "POST",
       path: `/drafts/${encodeURIComponent(String(draftId))}/recover`,
       security: [{"bearerAuth":[]}],
-      body,
+      body: params,
       schemaKey: "drafts.recover",
       codec: {
         body: "DraftRecoverRequest",
@@ -256,6 +260,7 @@ export class DraftsResource {
   }
 }
 
+/** The parameters of `list`. */
 export interface DraftsListParams {
   /**
    * Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits
@@ -293,6 +298,7 @@ export type DraftsListError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `get`. */
 export interface DraftsGetParams {
   /**
    * Add related data to the response, comma-separated. changelog adds changes.changelog.
@@ -314,7 +320,8 @@ export type DraftsGetError =
   | TransportError
   | ValidationError;
 
-export interface DraftsUpdateParams {
+/** The parameters of `update`: its request body's fields and its query and header parameters. */
+export type DraftsUpdateParams = DraftUpdateRequest & {
   /**
    * ETag from a preceding response. The write applies only if the resource still has that version;
    * otherwise it returns 412 precondition_failed without changes. Omit to write the current
@@ -328,7 +335,7 @@ export interface DraftsUpdateParams {
    * the key with changed intent returns 409. After expiry the key starts a new write.
    */
   idempotencyKey?: string;
-}
+};
 
 /** Typed errors `update` can throw. */
 export type DraftsUpdateError =
@@ -346,6 +353,9 @@ export type DraftsUpdateError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `resolve`: its request body's fields. */
+export interface DraftsResolveParams extends DraftResolveRequest {}
+
 /** Typed errors `resolve` can throw. */
 export type DraftsResolveError =
   | BadRequestError<ErrorModel>
@@ -359,6 +369,9 @@ export type DraftsResolveError =
   | ResponseParseError
   | TransportError
   | ValidationError;
+
+/** The parameters of `recover`: its request body's fields. */
+export interface DraftsRecoverParams extends DraftRecoverRequest {}
 
 /** Typed errors `recover` can throw. */
 export type DraftsRecoverError =

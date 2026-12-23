@@ -51,17 +51,14 @@ export class TargetsResource {
    * A `Idempotency-Key` UUID is generated per call (stable across retries) unless you pass one.
    * `POST /targets`
    */
-  create(
-    body: TargetCreateRequest,
-    params?: TargetsCreateParams,
-    options?: RequestOptions,
-  ): ApiPromise<TargetResponse> {
+  create(params: TargetsCreateParams, options?: RequestOptions): ApiPromise<TargetResponse> {
+    const { idempotencyKey: idempotencyKeyParam, ...body } = params;
     return this._core.requestData<TargetResponse, TargetsCreateError>({
       method: "POST",
       path: "/targets",
       security: [{"bearerAuth":[]}],
       headers: {
-        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
+        "Idempotency-Key": idempotencyKeyParam === undefined ? undefined : String(idempotencyKeyParam),
       },
       body,
       errors: { "402": PaymentRequiredError },
@@ -186,17 +183,17 @@ export class TargetsResource {
    */
   update(
     targetId: TargetId,
-    body: TargetUpdateRequest,
-    params?: TargetsUpdateParams,
+    params: TargetsUpdateParams,
     options?: RequestOptions,
   ): ApiPromise<TargetResponse> {
+    const { ifMatch: ifMatchParam, idempotencyKey: idempotencyKeyParam, ...body } = params;
     return this._core.requestData<TargetResponse, TargetsUpdateError>({
       method: "PATCH",
       path: `/targets/${encodeURIComponent(String(targetId))}`,
       security: [{"bearerAuth":[]}],
       headers: {
-        "If-Match": params?.ifMatch === undefined ? undefined : String(params?.ifMatch),
-        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
+        "If-Match": ifMatchParam === undefined ? undefined : String(ifMatchParam),
+        "Idempotency-Key": idempotencyKeyParam === undefined ? undefined : String(idempotencyKeyParam),
       },
       body,
       errors: { "402": PaymentRequiredError, "412": PreconditionFailedError },
@@ -235,11 +232,13 @@ export class TargetsResource {
    * role_insufficient`. Organization API keys can delete any Target in their organization.
    *
    * A `409 target_busy` means a Generation of the Target is queued or running, or another
-   * operation, such as a publication, is updating it; nothing was deleted, so retry after it
-   * finishes. If the Draft's repository was deleted or the GitHub App can no longer reach it, there
-   * is no pull request left to close, so the Draft is deleted with the Target. A `502
-   * repository_unavailable` means GitHub failed while the repository still exists, or Typeship
-   * could not confirm it is gone, so nothing was deleted; retry. Repeating a completed deletion
+   * operation, such as a publication, is updating it. The Target was not deleted, but its Draft
+   * pull request may already be closed; retry after it finishes. If the Draft's repository was
+   * deleted or the GitHub App can no longer reach it, the Draft is deleted with the Target and
+   * Typeship does not close its pull request. If the repository still exists, close that pull
+   * request on GitHub. A `502 repository_unavailable` means GitHub failed while the repository
+   * still exists, or Typeship could not confirm it is gone. The Target was not deleted, but its
+   * Draft pull request may already be closed; retry to delete it. Repeating a completed deletion
    * returns `404`.
    * See [conditional writes](https://typeship.dev/docs/typeship-api#conditional-writes) for ETag
    * and If-Match.
@@ -290,16 +289,16 @@ export class TargetsResource {
    */
   adopt(
     targetId: TargetId,
-    body: TargetAdoption,
-    params?: TargetsAdoptParams,
+    params: TargetsAdoptParams,
     options?: RequestOptions,
   ): ApiPromise<ReleaseResponse> {
+    const { idempotencyKey: idempotencyKeyParam, ...body } = params;
     return this._core.requestData<ReleaseResponse, TargetsAdoptError>({
       method: "POST",
       path: `/targets/${encodeURIComponent(String(targetId))}/adopt`,
       security: [{"bearerAuth":[]}],
       headers: {
-        "Idempotency-Key": params?.idempotencyKey === undefined ? undefined : String(params?.idempotencyKey),
+        "Idempotency-Key": idempotencyKeyParam === undefined ? undefined : String(idempotencyKeyParam),
       },
       body,
       idempotencyKey: "Idempotency-Key",
@@ -322,7 +321,8 @@ export class TargetsResource {
   }
 }
 
-export interface TargetsCreateParams {
+/** The parameters of `create`: its request body's fields and its query and header parameters. */
+export type TargetsCreateParams = TargetCreateRequest & {
   /**
    * Identifies one logical write for 24 hours. The key is scoped to the authenticated organization
    * and operation; generation without an organization uses a hashed network identity. Retrying the
@@ -330,7 +330,7 @@ export interface TargetsCreateParams {
    * the key with changed intent returns 409. After expiry the key starts a new write.
    */
   idempotencyKey?: string;
-}
+};
 
 /** Typed errors `create` can throw. */
 export type TargetsCreateError =
@@ -348,6 +348,7 @@ export type TargetsCreateError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `list`. */
 export interface TargetsListParams {
   /**
    * Maximum number of resources to return. Omit for 20; otherwise supply base-10 digits
@@ -385,6 +386,7 @@ export type TargetsListError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `get`. */
 export interface TargetsGetParams {
   /**
    * Add related data to the response, comma-separated. authentication adds authentication, what an
@@ -406,7 +408,8 @@ export type TargetsGetError =
   | TransportError
   | ValidationError;
 
-export interface TargetsUpdateParams {
+/** The parameters of `update`: its request body's fields and its query and header parameters. */
+export type TargetsUpdateParams = TargetUpdateRequest & {
   /**
    * ETag from a preceding response. The write applies only if the resource still has that version;
    * otherwise it returns 412 precondition_failed without changes. Omit to write the current
@@ -420,7 +423,7 @@ export interface TargetsUpdateParams {
    * the key with changed intent returns 409. After expiry the key starts a new write.
    */
   idempotencyKey?: string;
-}
+};
 
 /** Typed errors `update` can throw. */
 export type TargetsUpdateError =
@@ -439,6 +442,7 @@ export type TargetsUpdateError =
   | TransportError
   | ValidationError;
 
+/** The parameters of `delete`. */
 export interface TargetsDeleteParams {
   /**
    * ETag from a preceding response. The write applies only if the resource still has that version;
@@ -463,7 +467,8 @@ export type TargetsDeleteError =
   | TransportError
   | ValidationError;
 
-export interface TargetsAdoptParams {
+/** The parameters of `adopt`: its request body's fields and its query and header parameters. */
+export type TargetsAdoptParams = TargetAdoption & {
   /**
    * Identifies one logical write for 24 hours. The key is scoped to the authenticated organization
    * and operation; generation without an organization uses a hashed network identity. Retrying the
@@ -471,7 +476,7 @@ export interface TargetsAdoptParams {
    * the key with changed intent returns 409. After expiry the key starts a new write.
    */
   idempotencyKey?: string;
-}
+};
 
 /** Typed errors `adopt` can throw. */
 export type TargetsAdoptError =

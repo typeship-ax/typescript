@@ -37,8 +37,8 @@ import { RepositoriesResource } from "./resources/repositories.js";
 import { ApiKeysResource } from "./resources/api-keys.js";
 
 /** This package's version, also sent as the `User-Agent`. */
-export const VERSION = "0.30.0";
-const USER_AGENT = "@typeship-ax/sdk/0.30.0";
+export const VERSION = "0.31.0";
+const USER_AGENT = "@typeship-ax/sdk/0.31.0";
 
 /** The first of these environment variables that is set, outside browsers.
  * Read through globalThis so the source compiles without Node's types. */
@@ -117,7 +117,7 @@ export interface ClientOptions {
 const RAW_POLICY: RawPolicy = {"security":[{"bearerAuth":[]}],"schemes":["bearerAuth"],"credentialHeaders":["authorization","cookie","cookie2","proxy-authorization","www-authenticate"],"credentialQuery":[]};
 
 /**
- * Typeship — v0.30.0
+ * Typeship — v0.31.0
  *
  * Resolve an OpenAPI or GraphQL Spec and keep every selected CLI, MCP,
  * and SDK Target current.
@@ -175,7 +175,7 @@ export class Typeship {
     // for another.
     const fromEnvironment = readsEnvironmentCredentials()
       && ["bearerToken","credentials"].every((key) => (options as Record<string, unknown>)[key] === undefined);
-    const credentialEnv = (...names: string[]) => fromEnvironment ? env(...names) : undefined;
+    const credentialEnv = (name: string) => fromEnvironment ? env(name) : undefined;
 
     let bearerCredential: AuthValue | undefined;
 
